@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="mr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>PAN Card Services | Online Sarkar</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            padding: 0;
+
+            background: #ffffff;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            color: #111;
+
+        }
+
+
+        /* =========================================
+           MAIN PAGE
+        ========================================= */
+
+        .pan-page {
+
+            width: 100%;
+
+            min-height: 100vh;
+
+            padding: 0 20px 35px;
+
+        }
+
+
+        /* =========================================
+           PAGE TITLE
+        ========================================= */
+
+        .page-title {
+
+            text-align: center;
+
+            margin-top: 5px;
+
+        }
+
+
+        .page-title .small-title {
+
+            margin: 0;
+
+            color: #f05a28;
+
+            font-size: 16px;
+
+            font-weight: 600;
+
+        }
+
+
+        .page-title h1 {
+
+            margin: 2px 0 0;
+
+            color: #173f86;
+
+            font-size: 27px;
+
+            font-weight: 700;
+
+        }
+
+
+        .page-title p {
+
+            margin: 5px 0 0;
+
+            color: #777;
+
+            font-size: 16px;
+
+        }
+
+
+        /* =========================================
+           SERVICES GRID
+        ========================================= */
+
+        .pan-services {
+
+            width: 95%;
+
+            max-width: 1150px;
+
+            margin: 32px auto 0;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 28px 24px;
+
+        }
+
+
+        /* =========================================
+           SERVICE CARD
+        ========================================= */
+
+        .pan-card {
+
+            min-height: 265px;
+
+            background:
+                linear-gradient(
+                    to bottom,
+                    #ffffff 0%,
+                    #f1f8ff 35%,
+                    #cfe5f8 100%
+                );
+
+            border-top:
+                3px solid #c8e2f8;
+
+            box-shadow:
+                0 2px 8px
+                rgba(
+                    0,
+                    0,
+                    0,
+                    0.10
+                );
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            text-align: center;
+
+            padding: 28px 15px 22px;
+
+            cursor: pointer;
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+
+        }
+
+
+        .pan-card:hover {
+
+            transform:
+                translateY(-4px);
+
+            box-shadow:
+                0 7px 18px
+                rgba(
+                    0,
+                    0,
+                    0,
+                    0.16
+                );
+
+        }
+
+
+        /* =========================================
+           ICON CIRCLE
+        ========================================= */
+
+        .pan-icon {
+
+            width: 90px;
+
+            height: 90px;
+
+            border:
+                2px solid #f47700;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            margin-bottom: 20px;
+
+            background: #ffffff;
+
+            position: relative;
+
+        }
+
+
+        .pan-icon span {
+
+            font-size: 42px;
+
+            line-height: 1;
+
+        }
+
+
+        /* =========================================
+           BLUE ICON
+        ========================================= */
+
+        .pan-card.blue .pan-icon {
+
+            background: #4b46a5;
+
+            border-color: #4b46a5;
+
+        }
+
+
+        /* =========================================
+           CARD TITLE
+        ========================================= */
+
+        .pan-card h2 {
+
+            margin: 0;
+
+            color: #162c63;
+
+            font-size: 18px;
+
+            line-height: 1.35;
+
+            font-weight: 700;
+
+        }
+
+
+        /* =========================================
+           DESCRIPTION
+        ========================================= */
+
+        .pan-card p {
+
+            margin: 12px 0 20px;
+
+            color: #111;
+
+            font-size: 14px;
+
+            line-height: 1.5;
+
+        }
+
+
+        /* =========================================
+           ACTION
+        ========================================= */
+
+        .pan-action {
+
+            margin-top: auto;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 9px;
+
+            color: #555;
+
+            font-size: 15px;
+
+        }
+
+
+        .action-icon {
+
+            width: 25px;
+
+            height: 25px;
+
+            border-radius: 50%;
+
+            background: #2c275e;
+
+            color: #ffffff;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+        }
+
+
+        /* =========================================
+           BOTTOM MESSAGE
+        ========================================= */
+
+        .bottom-message {
+
+            width: 90%;
+
+            max-width: 850px;
+
+            margin: 30px auto 0;
+
+            padding: 13px 20px;
+
+            border:
+                1px solid #c6ddf8;
+
+            background: #f5faff;
+
+            color: #173f86;
+
+            border-radius: 6px;
+
+            text-align: center;
+
+            font-size: 15px;
+
+        }
+
+
+        /* =========================================
+           MOBILE
+        ========================================= */
+
+        @media (max-width: 1000px) {
+
+            .pan-services {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .pan-page {
+
+                padding:
+                    0 12px 25px;
+
+            }
+
+
+            .page-title h1 {
+
+                font-size: 23px;
+
+            }
+
+
+            .page-title p {
+
+                font-size: 14px;
+
+            }
+
+
+            .pan-services {
+
+                width: 100%;
+
+                grid-template-columns:
+                    1fr;
+
+                gap: 18px;
+
+                margin-top: 25px;
+
+            }
+
+
+            .pan-card {
+
+                min-height: 245px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <main class="pan-page">
+
+
+        <!-- =====================================
+             PAGE TITLE
+        ====================================== -->
+
+        <section class="page-title">
+
+            <p class="small-title">
+                PAN Card सेवा
+            </p>
+
+            <h1>
+                PAN Card संबंधित सेवा
+            </h1>
+
+            <p>
+                PAN Card डाउनलोड, Reprint, New आणि Update संबंधित सेवा
+            </p>
+
+        </section>
+
+
+
+        <!-- =====================================
+             PAN SERVICES
+        ====================================== -->
+
+        <section class="pan-services">
+
+
+            <!-- =================================
+                 1. DOWNLOAD E-PAN
+            ================================== -->
+
+            <div
+                class="pan-card"
+                onclick="downloadEPan()"
+            >
+
+                <div class="pan-icon">
+
+                    <span>
+                        ⬇️
+                    </span>
+
+                </div>
+
+
+                <h2>
+                    Download e-PAN
+                </h2>
+
+
+                <p>
+                    PAN Card dispatched cases
+                    किंवा e-PAN issued cases साठी
+                    e-PAN Download करा.
+                </p>
+
+
+                <div class="pan-action">
+
+                    <div class="action-icon">
+                        →
+                    </div>
+
+                    <span>
+                        20 Points - Download
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================
+                 2. REPRINT PAN CARD
+            ================================== -->
+
+            <div
+                class="pan-card"
+                onclick="reprintPan()"
+            >
+
+                <div class="pan-icon">
+
+                    <span>
+                        🖨️
+                    </span>
+
+                </div>
+
+
+                <h2>
+                    Reprint PAN Card
+                </h2>
+
+
+                <p>
+                    PAN Card dispatched cases
+                    साठी PAN Card ची Reprint
+                    request करा.
+                </p>
+
+
+                <div class="pan-action">
+
+                    <div class="action-icon">
+                        →
+                    </div>
+
+                    <span>
+                        20 Points - Reprint
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================
+                 3. ADDRESS UPDATE
+            ================================== -->
+
+            <div
+                class="pan-card"
+                onclick="addressUpdate()"
+            >
+
+                <div class="pan-icon">
+
+                    <span>
+                        📝
+                    </span>
+
+                </div>
+
+
+                <h2>
+                    Facility for address update
+                    in PAN Card through eKYC mode
+                </h2>
+
+
+                <p>
+                    eKYC च्या माध्यमातून PAN Card
+                    मधील Address Update करा.
+                </p>
+
+
+                <div class="pan-action">
+
+                    <div class="action-icon">
+                        →
+                    </div>
+
+                    <span>
+                        20 Points - Update
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================
+                 4. TRACK PAN CARD
+            ================================== -->
+
+            <div
+                class="pan-card"
+                onclick="trackPan()"
+            >
+
+                <div class="pan-icon">
+
+                    <span>
+                        🔍
+                    </span>
+
+                </div>
+
+
+                <h2>
+                    Track PAN Card
+                </h2>
+
+
+                <p>
+                    तुमच्या PAN Card application
+                    ची स्थिती Track करा.
+                </p>
+
+
+                <div class="pan-action">
+
+                    <div class="action-icon">
+                        →
+                    </div>
+
+                    <span>
+                        20 Points - Track
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================
+                 5. NEW PAN CARD
+            ================================== -->
+
+            <div
+                class="pan-card blue"
+                onclick="newPanCard()"
+            >
+
+                <div class="pan-icon">
+
+                    <span>
+                        🆕
+                    </span>
+
+                </div>
+
+
+                <h2>
+                    New PAN Card
+                </h2>
+
+
+                <p>
+                    नवीन PAN Card साठी
+                    अर्ज करण्यासाठी ही सेवा वापरा.
+                </p>
+
+
+                <div class="pan-action">
+
+                    <div class="action-icon">
+                        →
+                    </div>
+
+                    <span>
+                        20 Points - Apply
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================
+                 6. UPDATE PAN CARD
+            ================================== -->
+
+            <div
+                class="pan-card"
+                onclick="updatePanCard()"
+            >
+
+                <div class="pan-icon">
+
+                    <span>
+                        🔄
+                    </span>
+
+                </div>
+
+
+                <h2>
+                    Update PAN Card
+                </h2>
+
+
+                <p>
+                    PAN Card मधील नाव, पत्ता
+                    किंवा इतर माहिती Update करा.
+                </p>
+
+
+                <div class="pan-action">
+
+                    <div class="action-icon">
+                        →
+                    </div>
+
+                    <span>
+                        20 Points - Update
+                    </span>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =====================================
+             BOTTOM MESSAGE
+        ====================================== -->
+
+        <div class="bottom-message">
+
+            PAN Card संबंधित प्रत्येक सेवा वापरण्यासाठी
+            <strong>20 Points</strong> लागतील.
+
+        </div>
+
+
+    </main>
+
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script>
+
+
+        /* =================================================
+           MAIN SERVICE PAYMENT FUNCTION
+           =================================================
+
+           प्रत्येक PAN Service सुरू करण्याआधी
+           /api/service/use ला call केला जातो.
+
+           Server:
+           - Login तपासतो
+           - Wallet तपासतो
+           - 20 Points कट करतो
+           - Transaction History मध्ये entry करतो
+
+        ================================================= */
+
+
+        async function usePanService(
+            serviceKey,
+            successAction
+        ) {
+
+            try {
+
+                /*
+                 * Service payment API
+                 */
+
+                const response =
+                    await fetch(
+                        "/api/service/use",
+                        {
+
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type":
+                                    "application/json"
+                            },
+
+                            body:
+                                JSON.stringify({
+                                    service:
+                                        serviceKey
+                                })
+
+                        }
+                    );
+
+
+                const data =
+                    await response.json();
+
+
+                /* =========================================
+                   LOGIN REQUIRED
+                ========================================= */
+
+                if (
+                    data.loginRequired
+                ) {
+
+                    alert(
+                        "कृपया आधी Login करा."
+                    );
+
+                    window.location.href =
+                        "/login/";
+
+                    return;
+
+                }
+
+
+                /* =========================================
+                   WALLET POINTS कमी
+                ========================================= */
+
+                if (
+                    !data.success
+                ) {
+
+                    if (
+                        data.wallet !== undefined
+                    ) {
+
+                        alert(
+                            "❌ Wallet मध्ये पुरेसे Points नाहीत.\n\n" +
+
+                            "Service : " +
+                            (
+                                data.serviceName ||
+                                "PAN Service"
+                            ) +
+
+                            "\n\n" +
+
+                            "आवश्यक Points : " +
+                            data.required +
+
+                            "\n" +
+
+                            "तुमचे Wallet : " +
+                            data.wallet +
+
+                            "\n\n" +
+
+                            "कृपया आधी Wallet मध्ये Points Add करा."
+                        );
+
+                    }
+
+                    else {
+
+                        alert(
+                            data.message ||
+                            "Service वापरता आली नाही."
+                        );
+
+                    }
+
+                    return;
+
+                }
+
+
+                /* =========================================
+                   PAYMENT SUCCESS
+                ========================================= */
+
+                console.log(
+                    "PAN SERVICE PAYMENT SUCCESS",
+                    data
+                );
+
+
+                /*
+                 * Server ने 20 Points कट केले.
+                 *
+                 * आता पुढील service उघडायची.
+                 */
+
+                if (
+                    typeof successAction ===
+                    "function"
+                ) {
+
+                    successAction();
+
+                }
+
+            }
+
+            catch (error) {
+
+                console.error(
+                    "PAN SERVICE ERROR:",
+                    error
+                );
+
+                alert(
+                    "Service सुरू करताना Server Error आला.\n\n" +
+                    "कृपया पुन्हा प्रयत्न करा."
+                );
+
+            }
+
+        }
+
+
+
+        /* =================================================
+           1. DOWNLOAD E-PAN
+        ================================================= */
+
+        function downloadEPan() {
+
+            usePanService(
+                "pan",
+                function () {
+
+                    window.location.href =
+                        "https://www.pan.utiitsl.com/PAN_ONLINE/ePANCardHome";
+
+                }
+            );
+
+        }
+
+
+
+        /* =================================================
+           2. REPRINT PAN CARD
+        ================================================= */
+
+        function reprintPan() {
+
+            usePanService(
+                "pan",
+                function () {
+
+                    window.location.href =
+                        "https://www.pan.utiitsl.com/PAN_ONLINE/reprintHome";
+
+                }
+            );
+
+        }
+
+
+
+        /* =================================================
+           3. ADDRESS UPDATE
+        ================================================= */
+
+        function addressUpdate() {
+
+            usePanService(
+                "pan",
+                function () {
+
+                    window.location.href =
+                        "https://www.pan.utiitsl.com/PAN_ONLINE/addresschangeHome";
+
+                }
+            );
+
+        }
+
+
+
+        /* =================================================
+           4. TRACK PAN
+        ================================================= */
+
+        function trackPan() {
+
+            usePanService(
+                "pan",
+                function () {
+
+                    window.location.href =
+                        "https://tin.tin.proteantech.in/pantan/StatusTrack.html";
+
+                }
+            );
+
+        }
+
+
+
+        /* =================================================
+           5. NEW PAN CARD
+        ================================================= */
+
+        function newPanCard() {
+
+            usePanService(
+                "pan",
+                function () {
+
+                    alert(
+                        "New PAN Card सेवा निवडली आहे.\n\n" +
+                        "20 Points कट झाले आहेत.\n\n" +
+                        "ही सेवा लवकरच उपलब्ध होईल."
+                    );
+
+                }
+            );
+
+        }
+
+
+
+        /* =================================================
+           6. UPDATE PAN CARD
+        ================================================= */
+
+        function updatePanCard() {
+
+            usePanService(
+                "pan",
+                function () {
+
+                    alert(
+                        "Update PAN Card सेवा निवडली आहे.\n\n" +
+                        "20 Points कट झाले आहेत.\n\n" +
+                        "ही सेवा लवकरच उपलब्ध होईल."
+                    );
+
+                }
+            );
+
+        }
+
+
+    </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="mr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Create Account - APANI ONLINE SARKAR
+    </title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+
+            margin: 0;
+
+            min-height: 100vh;
+
+            font-family:
+                Arial,
+                "Noto Sans Devanagari",
+                sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef4ff,
+                    #ffffff
+                );
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 20px;
+        }
+
+        .register-container {
+
+            width: 100%;
+
+            max-width: 430px;
+
+            background: #ffffff;
+
+            border-radius: 18px;
+
+            padding: 35px;
+
+            box-shadow:
+                0 15px 45px
+                rgba(0, 0, 0, 0.12);
+        }
+
+        .logo {
+
+            text-align: center;
+
+            margin-bottom: 10px;
+        }
+
+        .logo h1 {
+
+            margin: 0;
+
+            color: #082f68;
+
+            font-size: 28px;
+
+            font-weight: 800;
+        }
+
+        .logo p {
+
+            margin-top: 7px;
+
+            color: #666;
+
+            font-size: 14px;
+        }
+
+        .title {
+
+            text-align: center;
+
+            color: #082f68;
+
+            margin-top: 25px;
+
+            margin-bottom: 25px;
+        }
+
+        .title h2 {
+
+            margin: 0 0 7px;
+
+            font-size: 25px;
+        }
+
+        .title p {
+
+            margin: 0;
+
+            color: #777;
+
+            font-size: 14px;
+        }
+
+        .form-group {
+
+            margin-bottom: 18px;
+        }
+
+        label {
+
+            display: block;
+
+            margin-bottom: 7px;
+
+            font-weight: 600;
+
+            color: #333;
+
+            font-size: 14px;
+        }
+
+        input {
+
+            width: 100%;
+
+            padding: 14px;
+
+            border: 1px solid #d5dce8;
+
+            border-radius: 9px;
+
+            font-size: 16px;
+
+            outline: none;
+
+            transition: 0.2s;
+        }
+
+        input:focus {
+
+            border-color: #0b4a9e;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(11, 74, 158, 0.10);
+        }
+
+        input.input-error {
+
+            border-color: #d32f2f;
+
+            background: #fff8f8;
+        }
+
+        input.input-success {
+
+            border-color: #2e7d32;
+
+            background: #f7fff8;
+        }
+
+        .register-btn {
+
+            width: 100%;
+
+            border: none;
+
+            padding: 14px;
+
+            border-radius: 9px;
+
+            background: #082f68;
+
+            color: white;
+
+            font-size: 17px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        .register-btn:hover {
+
+            background: #0b4a9e;
+        }
+
+        .register-btn:disabled {
+
+            background: #8a9bb5;
+
+            cursor: not-allowed;
+        }
+
+        .message {
+
+            display: none;
+
+            margin-top: 18px;
+
+            padding: 12px;
+
+            border-radius: 8px;
+
+            text-align: center;
+
+            font-size: 14px;
+
+            line-height: 1.5;
+        }
+
+        .message.success {
+
+            display: block;
+
+            background: #e8f8ee;
+
+            color: #16743c;
+
+            border: 1px solid #b9e8c9;
+        }
+
+        .message.error {
+
+            display: block;
+
+            background: #fff0f0;
+
+            color: #c62828;
+
+            border: 1px solid #f0bcbc;
+        }
+
+        .login-link {
+
+            text-align: center;
+
+            margin-top: 22px;
+
+            font-size: 14px;
+
+            color: #666;
+        }
+
+        .login-link a {
+
+            color: #082f68;
+
+            font-weight: 700;
+
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+
+            text-decoration: underline;
+        }
+
+        .home-link {
+
+            text-align: center;
+
+            margin-top: 15px;
+        }
+
+        .home-link a {
+
+            color: #555;
+
+            text-decoration: none;
+
+            font-size: 13px;
+        }
+
+        .home-link a:hover {
+
+            text-decoration: underline;
+        }
+
+        .password-note {
+
+            margin-top: 6px;
+
+            font-size: 12px;
+
+            color: #777;
+        }
+
+        .loading {
+
+            opacity: 0.7;
+
+            pointer-events: none;
+        }
+
+        @media (max-width: 500px) {
+
+            body {
+
+                padding: 12px;
+            }
+
+            .register-container {
+
+                padding: 25px 20px;
+
+                border-radius: 14px;
+            }
+
+            .logo h1 {
+
+                font-size: 23px;
+            }
+
+            .title h2 {
+
+                font-size: 22px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="register-container">
+
+
+    <!-- =====================================================
+         LOGO / BRAND
+    ====================================================== -->
+
+    <div class="logo">
+
+        <h1>
+            APANI ONLINE SARKAR
+        </h1>
+
+        <p>
+            Online Digital Services
+        </p>
+
+    </div>
+
+
+    <!-- =====================================================
+         TITLE
+    ====================================================== -->
+
+    <div class="title">
+
+        <h2>
+            Create Account
+        </h2>
+
+        <p>
+            नवीन ग्राहक खाते तयार करा
+        </p>
+
+    </div>
+
+
+    <!-- =====================================================
+         REGISTER FORM
+    ====================================================== -->
+
+    <form
+        id="registerForm"
+        autocomplete="off"
+    >
+
+
+        <!-- MOBILE -->
+
+        <div class="form-group">
+
+            <label for="mobile">
+
+                Mobile Number
+
+            </label>
+
+            <input
+                type="tel"
+                id="mobile"
+                name="mobile"
+                maxlength="10"
+                minlength="10"
+                inputmode="numeric"
+                autocomplete="tel"
+                placeholder="10 अंकी Mobile Number"
+                required
+            >
+
+        </div>
+
+
+        <!-- PASSWORD -->
+
+        <div class="form-group">
+
+            <label for="password">
+
+                Password
+
+            </label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                minlength="6"
+                autocomplete="new-password"
+                placeholder="किमान 6 अक्षरे"
+                required
+            >
+
+            <div class="password-note">
+
+                Password किमान 6 अक्षरांचा असावा.
+
+            </div>
+
+        </div>
+
+
+        <!-- CONFIRM PASSWORD -->
+
+        <div class="form-group">
+
+            <label for="confirmPassword">
+
+                Confirm Password
+
+            </label>
+
+            <input
+                type="password"
+                id="confirmPassword"
+                name="confirmPassword"
+                minlength="6"
+                autocomplete="new-password"
+                placeholder="Password पुन्हा टाका"
+                required
+            >
+
+        </div>
+
+
+        <!-- REGISTER BUTTON -->
+
+        <button
+            type="submit"
+            class="register-btn"
+            id="registerBtn"
+        >
+
+            Create Account
+
+        </button>
+
+
+    </form>
+
+
+    <!-- =====================================================
+         MESSAGE
+    ====================================================== -->
+
+    <div
+        id="message"
+        class="message"
+    ></div>
+
+
+    <!-- =====================================================
+         LOGIN LINK
+    ====================================================== -->
+
+    <div class="login-link">
+
+        आधीच Account आहे?
+
+        <a href="/login/">
+
+            Login करा
+
+        </a>
+
+    </div>
+
+
+    <!-- =====================================================
+         HOME LINK
+    ====================================================== -->
+
+    <div class="home-link">
+
+        <a href="/home/">
+
+            ← Home Page
+
+        </a>
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+
+// ============================================================
+// ELEMENTS
+// ============================================================
+
+const form =
+    document.getElementById("registerForm");
+
+const mobileInput =
+    document.getElementById("mobile");
+
+const passwordInput =
+    document.getElementById("password");
+
+const confirmPasswordInput =
+    document.getElementById("confirmPassword");
+
+const registerBtn =
+    document.getElementById("registerBtn");
+
+const message =
+    document.getElementById("message");
+
+
+// ============================================================
+// SHOW MESSAGE
+// ============================================================
+
+function showMessage(text, type) {
+
+    message.textContent = text;
+
+    message.className =
+        "message " + type;
+
+}
+
+
+// ============================================================
+// CLEAR MESSAGE
+// ============================================================
+
+function clearMessage() {
+
+    message.textContent = "";
+
+    message.className =
+        "message";
+
+}
+
+
+// ============================================================
+// MOBILE ONLY NUMBERS
+// ============================================================
+
+mobileInput.addEventListener(
+    "input",
+    function () {
+
+        this.value =
+            this.value
+                .replace(/\D/g, "")
+                .slice(0, 10);
+
+        if (
+            /^[0-9]{10}$/.test(
+                this.value
+            )
+        ) {
+
+            this.classList.remove(
+                "input-error"
+            );
+
+            this.classList.add(
+                "input-success"
+            );
+
+        } else {
+
+            this.classList.remove(
+                "input-success"
+            );
+
+        }
+
+    }
+);
+
+
+// ============================================================
+// PASSWORD VALIDATION
+// ============================================================
+
+passwordInput.addEventListener(
+    "input",
+    function () {
+
+        if (
+            this.value.length >= 6
+        ) {
+
+            this.classList.remove(
+                "input-error"
+            );
+
+            this.classList.add(
+                "input-success"
+            );
+
+        } else {
+
+            this.classList.remove(
+                "input-success"
+            );
+
+        }
+
+    }
+);
+
+
+// ============================================================
+// CONFIRM PASSWORD CHECK
+// ============================================================
+
+confirmPasswordInput.addEventListener(
+    "input",
+    function () {
+
+        if (
+            this.value.length > 0 &&
+            this.value ===
+            passwordInput.value
+        ) {
+
+            this.classList.remove(
+                "input-error"
+            );
+
+            this.classList.add(
+                "input-success"
+            );
+
+        } else {
+
+            this.classList.remove(
+                "input-success"
+            );
+
+        }
+
+    }
+);
+
+
+// ============================================================
+// REGISTER FORM SUBMIT
+// ============================================================
+
+form.addEventListener(
+    "submit",
+    async function (event) {
+
+        event.preventDefault();
+
+        clearMessage();
+
+
+        // ====================================================
+        // GET VALUES
+        // ====================================================
+
+        const mobile =
+            mobileInput.value.trim();
+
+        const password =
+            passwordInput.value;
+
+        const confirmPassword =
+            confirmPasswordInput.value;
+
+
+        // ====================================================
+        // MOBILE CHECK
+        // ====================================================
+
+        if (
+            !/^[0-9]{10}$/.test(
+                mobile
+            )
+        ) {
+
+            mobileInput.classList.add(
+                "input-error"
+            );
+
+            showMessage(
+                "कृपया 10 अंकी Mobile Number टाका.",
+                "error"
+            );
+
+            mobileInput.focus();
+
+            return;
+        }
+
+
+        // ====================================================
+        // PASSWORD CHECK
+        // ====================================================
+
+        if (
+            password.length < 6
+        ) {
+
+            passwordInput.classList.add(
+                "input-error"
+            );
+
+            showMessage(
+                "Password कमीत कमी 6 अक्षरांचा असावा.",
+                "error"
+            );
+
+            passwordInput.focus();
+
+            return;
+        }
+
+
+        // ====================================================
+        // CONFIRM PASSWORD
+        // ====================================================
+
+        if (
+            password !==
+            confirmPassword
+        ) {
+
+            confirmPasswordInput.classList.add(
+                "input-error"
+            );
+
+            showMessage(
+                "दोन्ही Password सारखे नाहीत.",
+                "error"
+            );
+
+            confirmPasswordInput.focus();
+
+            return;
+        }
+
+
+        // ====================================================
+        // BUTTON LOADING
+        // ====================================================
+
+        registerBtn.disabled =
+            true;
+
+        registerBtn.textContent =
+            "Account तयार होत आहे...";
+
+        document
+            .querySelector(".register-container")
+            .classList.add("loading");
+
+
+        try {
+
+
+            // =================================================
+            // SEND REQUEST TO SERVER
+            // =================================================
+
+            const response =
+                await fetch(
+                    "/api/register",
+                    {
+
+                        method:
+                            "POST",
+
+                        headers: {
+
+                            "Content-Type":
+                                "application/json",
+
+                            "Accept":
+                                "application/json"
+
+                        },
+
+                        credentials:
+                            "same-origin",
+
+                        body:
+                            JSON.stringify({
+
+                                mobile:
+                                    mobile,
+
+                                password:
+                                    password
+
+                            })
+
+                    }
+                );
+
+
+            // =================================================
+            // RESPONSE TEXT
+            // =================================================
+
+            const responseText =
+                await response.text();
+
+
+            let data;
+
+
+            try {
+
+                data =
+                    JSON.parse(
+                        responseText
+                    );
+
+            }
+
+            catch (jsonError) {
+
+                console.error(
+                    "INVALID SERVER RESPONSE:",
+                    responseText
+                );
+
+                throw new Error(
+                    "Server ने JSON response दिला नाही."
+                );
+
+            }
+
+
+            // =================================================
+            // SUCCESS
+            // =================================================
+
+            if (
+                response.ok &&
+                data.success
+            ) {
+
+                showMessage(
+                    data.message ||
+                    "Account तयार झाले. Login होत आहे...",
+                    "success"
+                );
+
+
+                registerBtn.textContent =
+                    "Account तयार झाले ✓";
+
+
+                // =============================================
+                // DASHBOARD REDIRECT
+                // =============================================
+
+                setTimeout(
+                    function () {
+
+                        window.location.href =
+                            data.redirect ||
+                            "/dashboard/";
+
+                    },
+                    800
+                );
+
+
+                return;
+
+            }
+
+
+            // =================================================
+            // SERVER ERROR
+            // =================================================
+
+            showMessage(
+                data.message ||
+                "Account तयार करता आले नाही.",
+                "error"
+            );
+
+
+            registerBtn.disabled =
+                false;
+
+            registerBtn.textContent =
+                "Create Account";
+
+            document
+                .querySelector(".register-container")
+                .classList.remove("loading");
+
+
+        }
+
+        catch (error) {
+
+            console.error(
+                "REGISTER ERROR:",
+                error
+            );
+
+
+            showMessage(
+                "Server शी connection होत नाही. कृपया server चालू आहे का ते तपासा.",
+                "error"
+            );
+
+
+            registerBtn.disabled =
+                false;
+
+            registerBtn.textContent =
+                "Create Account";
+
+            document
+                .querySelector(".register-container")
+                .classList.remove("loading");
+
+        }
+
+    }
+);
+
+
+// ============================================================
+// PAGE LOAD CHECK
+// ============================================================
+
+window.addEventListener(
+    "load",
+    function () {
+
+        console.log(
+            "APANI ONLINE SARKAR - Register Page Loaded"
+        );
+
+        console.log(
+            "Register API: /api/register"
+        );
+
+    }
+);
+
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="mr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Customer Login | APANI ONLINE SARKAR</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+
+            margin: 0;
+
+            font-family:
+                Arial,
+                "Noto Sans Devanagari",
+                sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef5ff,
+                    #f8fbff
+                );
+
+            min-height: 100vh;
+
+            color: #082f68;
+
+        }
+
+
+        /* =====================================================
+           HEADER
+        ===================================================== */
+
+        .header {
+
+            width: 100%;
+
+            background: #083f82;
+
+            color: white;
+
+            padding: 15px 25px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            box-shadow:
+                0 3px 12px
+                rgba(0, 0, 0, 0.15);
+
+        }
+
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+        }
+
+
+        .logo {
+
+            width: 45px;
+
+            height: 45px;
+
+            background: white;
+
+            color: #083f82;
+
+            border-radius: 10px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 25px;
+
+            font-weight: bold;
+
+        }
+
+
+        .brand-text h1 {
+
+            margin: 0;
+
+            font-size: 21px;
+
+        }
+
+
+        .brand-text p {
+
+            margin: 3px 0 0;
+
+            font-size: 12px;
+
+            opacity: 0.9;
+
+        }
+
+
+        .home-btn {
+
+            text-decoration: none;
+
+            color: white;
+
+            background:
+                rgba(255,255,255,0.12);
+
+            padding: 10px 18px;
+
+            border-radius: 7px;
+
+            font-size: 14px;
+
+        }
+
+
+        .home-btn:hover {
+
+            background:
+                rgba(255,255,255,0.22);
+
+        }
+
+
+        /* =====================================================
+           LOGIN AREA
+        ===================================================== */
+
+        .page {
+
+            min-height:
+                calc(100vh - 75px);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 35px 15px;
+
+        }
+
+
+        .login-card {
+
+            width: 100%;
+
+            max-width: 430px;
+
+            background: white;
+
+            border-radius: 16px;
+
+            padding: 32px;
+
+            box-shadow:
+                0 10px 35px
+                rgba(0, 50, 120, 0.12);
+
+            border:
+                1px solid #e1eaf5;
+
+        }
+
+
+        .login-title {
+
+            text-align: center;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .login-icon {
+
+            width: 65px;
+
+            height: 65px;
+
+            margin:
+                0 auto 15px;
+
+            border-radius: 50%;
+
+            background: #eaf3ff;
+
+            color: #0866d6;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 30px;
+
+        }
+
+
+        .login-title h2 {
+
+            margin: 0;
+
+            font-size: 25px;
+
+            color: #082f68;
+
+        }
+
+
+        .login-title p {
+
+            margin: 8px 0 0;
+
+            color: #64748b;
+
+            font-size: 14px;
+
+        }
+
+
+        /* =====================================================
+           FORM
+        ===================================================== */
+
+        .form-group {
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .form-group label {
+
+            display: block;
+
+            margin-bottom: 7px;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            color: #173f70;
+
+        }
+
+
+        .input-box {
+
+            width: 100%;
+
+            padding: 13px 14px;
+
+            border:
+                1px solid #cbd8e8;
+
+            border-radius: 8px;
+
+            font-size: 15px;
+
+            outline: none;
+
+            transition: 0.2s;
+
+            background: #fff;
+
+        }
+
+
+        .input-box:focus {
+
+            border-color: #0866d6;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(8, 102, 214, 0.10);
+
+        }
+
+
+        .password-wrapper {
+
+            position: relative;
+
+        }
+
+
+        .password-wrapper .input-box {
+
+            padding-right: 65px;
+
+        }
+
+
+        .show-password {
+
+            position: absolute;
+
+            right: 10px;
+
+            top: 50%;
+
+            transform:
+                translateY(-50%);
+
+            border: none;
+
+            background: none;
+
+            color: #0866d6;
+
+            cursor: pointer;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+        }
+
+
+        /* =====================================================
+           LOGIN BUTTON
+        ===================================================== */
+
+        .login-btn {
+
+            width: 100%;
+
+            border: none;
+
+            padding: 14px;
+
+            border-radius: 8px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #0866d6,
+                    #084a9b
+                );
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            margin-top: 5px;
+
+            transition: 0.2s;
+
+        }
+
+
+        .login-btn:hover {
+
+            transform:
+                translateY(-1px);
+
+            box-shadow:
+                0 5px 15px
+                rgba(8, 102, 214, 0.25);
+
+        }
+
+
+        .login-btn:disabled {
+
+            opacity: 0.65;
+
+            cursor: not-allowed;
+
+            transform: none;
+
+        }
+
+
+        /* =====================================================
+           MESSAGE
+        ===================================================== */
+
+        .message {
+
+            display: none;
+
+            padding: 11px 13px;
+
+            border-radius: 7px;
+
+            margin-bottom: 17px;
+
+            font-size: 14px;
+
+            line-height: 1.4;
+
+        }
+
+
+        .message.error {
+
+            display: block;
+
+            background: #fff1f2;
+
+            color: #b42318;
+
+            border:
+                1px solid #fecdd3;
+
+        }
+
+
+        .message.success {
+
+            display: block;
+
+            background: #ecfdf3;
+
+            color: #067647;
+
+            border:
+                1px solid #a7f3d0;
+
+        }
+
+
+        /* =====================================================
+           REGISTER
+        ===================================================== */
+
+        .register-box {
+
+            text-align: center;
+
+            margin-top: 22px;
+
+            padding-top: 20px;
+
+            border-top:
+                1px solid #e5eaf0;
+
+        }
+
+
+        .register-box p {
+
+            margin: 0 0 10px;
+
+            color: #64748b;
+
+            font-size: 14px;
+
+        }
+
+
+        .register-btn {
+
+            display: inline-block;
+
+            text-decoration: none;
+
+            color: #0866d6;
+
+            font-weight: bold;
+
+            font-size: 14px;
+
+        }
+
+
+        .register-btn:hover {
+
+            text-decoration: underline;
+
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        .footer {
+
+            text-align: center;
+
+            margin-top: 20px;
+
+            color: #7a8da5;
+
+            font-size: 12px;
+
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media (max-width: 600px) {
+
+            .header {
+
+                padding: 12px 15px;
+
+            }
+
+
+            .brand-text h1 {
+
+                font-size: 17px;
+
+            }
+
+
+            .brand-text p {
+
+                font-size: 10px;
+
+            }
+
+
+            .logo {
+
+                width: 40px;
+
+                height: 40px;
+
+                font-size: 22px;
+
+            }
+
+
+            .home-btn {
+
+                padding: 8px 12px;
+
+                font-size: 12px;
+
+            }
+
+
+            .page {
+
+                padding: 20px 12px;
+
+            }
+
+
+            .login-card {
+
+                padding: 25px 20px;
+
+                border-radius: 13px;
+
+            }
+
+
+            .login-title h2 {
+
+                font-size: 22px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     HEADER
+========================================================= -->
+
+<header class="header">
+
+    <div class="brand">
+
+        <div class="logo">
+            A
+        </div>
+
+        <div class="brand-text">
+
+            <h1>
+                APANI ONLINE SARKAR
+            </h1>
+
+            <p>
+                Customer Service Portal
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <a
+        href="/home/"
+        class="home-btn"
+    >
+        🏠 Home
+    </a>
+
+</header>
+
+
+<!-- =========================================================
+     LOGIN PAGE
+========================================================= -->
+
+<main class="page">
+
+    <div class="login-card">
+
+
+        <div class="login-title">
+
+            <div class="login-icon">
+                🔐
+            </div>
+
+            <h2>
+                Customer Login
+            </h2>
+
+            <p>
+                आपल्या Account मध्ये Login करा
+            </p>
+
+        </div>
+
+
+        <!-- MESSAGE -->
+
+        <div
+            id="message"
+            class="message"
+        ></div>
+
+
+        <!-- LOGIN FORM -->
+
+        <form id="loginForm">
+
+
+            <!-- MOBILE -->
+
+            <div class="form-group">
+
+                <label for="mobile">
+                    📱 Mobile Number
+                </label>
+
+                <input
+                    type="tel"
+                    id="mobile"
+                    name="mobile"
+                    class="input-box"
+                    placeholder="10 अंकी Mobile Number"
+                    maxlength="10"
+                    inputmode="numeric"
+                    autocomplete="tel"
+                    required
+                >
+
+            </div>
+
+
+            <!-- PASSWORD -->
+
+            <div class="form-group">
+
+                <label for="password">
+                    🔑 Password
+                </label>
+
+                <div class="password-wrapper">
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        class="input-box"
+                        placeholder="आपला Password टाका"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="show-password"
+                        id="showPassword"
+                    >
+                        Show
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- LOGIN BUTTON -->
+
+            <button
+                type="submit"
+                class="login-btn"
+                id="loginButton"
+            >
+                🔐 Login करा
+            </button>
+
+        </form>
+
+
+        <!-- REGISTER -->
+
+        <div class="register-box">
+
+            <p>
+                Account अजून तयार केलेले नाही?
+            </p>
+
+            <a
+                href="/register/"
+                class="register-btn"
+            >
+                📝 नवीन Account तयार करा
+            </a>
+
+        </div>
+
+
+        <div class="footer">
+
+            © 2026 APANI ONLINE SARKAR
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script>
+
+    const loginForm =
+        document.getElementById("loginForm");
+
+    const mobileInput =
+        document.getElementById("mobile");
+
+    const passwordInput =
+        document.getElementById("password");
+
+    const loginButton =
+        document.getElementById("loginButton");
+
+    const messageBox =
+        document.getElementById("message");
+
+    const showPasswordButton =
+        document.getElementById("showPassword");
+
+
+    // ========================================================
+    // MOBILE ONLY NUMBERS
+    // ========================================================
+
+    mobileInput.addEventListener(
+        "input",
+        function () {
+
+            this.value =
+                this.value
+                .replace(/\D/g, "")
+                .slice(0, 10);
+
+        }
+    );
+
+
+    // ========================================================
+    // SHOW / HIDE PASSWORD
+    // ========================================================
+
+    showPasswordButton.addEventListener(
+        "click",
+        function () {
+
+            if (
+                passwordInput.type === "password"
+            ) {
+
+                passwordInput.type =
+                    "text";
+
+                this.textContent =
+                    "Hide";
+
+            }
+
+            else {
+
+                passwordInput.type =
+                    "password";
+
+                this.textContent =
+                    "Show";
+
+            }
+
+        }
+    );
+
+
+    // ========================================================
+    // MESSAGE
+    // ========================================================
+
+    function showMessage(
+        message,
+        type = "error"
+    ) {
+
+        messageBox.textContent =
+            message;
+
+        messageBox.className =
+            "message " + type;
+
+    }
+
+
+    function clearMessage() {
+
+        messageBox.textContent =
+            "";
+
+        messageBox.className =
+            "message";
+
+    }
+
+
+    // ========================================================
+    // LOGIN
+    // ========================================================
+
+    loginForm.addEventListener(
+        "submit",
+        async function (event) {
+
+            event.preventDefault();
+
+            clearMessage();
+
+
+            const mobile =
+                mobileInput.value.trim();
+
+            const password =
+                passwordInput.value;
+
+
+            // ------------------------------------------------
+            // VALIDATION
+            // ------------------------------------------------
+
+            if (
+                !/^[0-9]{10}$/.test(mobile)
+            ) {
+
+                showMessage(
+                    "कृपया योग्य 10 अंकी Mobile Number टाका."
+                );
+
+                mobileInput.focus();
+
+                return;
+
+            }
+
+
+            if (
+                password.length < 6
+            ) {
+
+                showMessage(
+                    "Password कमीत कमी 6 अक्षरांचा असावा."
+                );
+
+                passwordInput.focus();
+
+                return;
+
+            }
+
+
+            // ------------------------------------------------
+            // LOADING
+            // ------------------------------------------------
+
+            loginButton.disabled =
+                true;
+
+            loginButton.textContent =
+                "⏳ Login होत आहे...";
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/api/login",
+                        {
+
+                            method:
+                                "POST",
+
+                            headers: {
+
+                                "Content-Type":
+                                    "application/json"
+
+                            },
+
+                            credentials:
+                                "same-origin",
+
+                            body:
+                                JSON.stringify({
+
+                                    mobile:
+                                        mobile,
+
+                                    password:
+                                        password
+
+                                })
+
+                        }
+                    );
+
+
+                const data =
+                    await response.json();
+
+
+                // ------------------------------------------------
+                // LOGIN FAILED
+                // ------------------------------------------------
+
+                if (
+                    !response.ok ||
+                    !data.success
+                ) {
+
+                    showMessage(
+                        data.message ||
+                        "Login failed. कृपया पुन्हा प्रयत्न करा."
+                    );
+
+                    loginButton.disabled =
+                        false;
+
+                    loginButton.textContent =
+                        "🔐 Login करा";
+
+                    return;
+
+                }
+
+
+                // ------------------------------------------------
+                // LOGIN SUCCESS
+                // ------------------------------------------------
+
+                showMessage(
+                    "✅ Login successful. Home Page उघडत आहे...",
+                    "success"
+                );
+
+
+                /*
+                    IMPORTANT:
+
+                    Dashboard चा इथे कोणताही
+                    संबंध नाही.
+
+                    Server कडून redirect आला तरी
+                    तो वापरणार नाही.
+
+                    Login झाल्यावर नेहमी
+                    /home/ वरच जाईल.
+                */
+
+                setTimeout(
+                    function () {
+
+                        window.location.replace(
+                            "/home/"
+                        );
+
+                    },
+                    500
+                );
+
+            }
+
+
+            catch (error) {
+
+                console.error(
+                    "LOGIN ERROR:",
+                    error
+                );
+
+                showMessage(
+                    "Server शी connection झाले नाही. कृपया server चालू आहे का ते तपासा."
+                );
+
+                loginButton.disabled =
+                    false;
+
+                loginButton.textContent =
+                    "🔐 Login करा";
+
+            }
+
+        }
+    );
+
+</script>
+
+
+</body>
+
+</html>

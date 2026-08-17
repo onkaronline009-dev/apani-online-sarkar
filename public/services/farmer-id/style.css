@@ -1,0 +1,1218 @@
+/* =========================================================
+   APANI ONLINE SARKAR
+   FARMER ID CARD - COMPLETE CSS
+   PHOTO + QR + FRONT/BACK + PDF
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+body {
+    background: #f5f6f8;
+    color: #111;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =========================================================
+   MAIN PAGE
+========================================================= */
+
+.page-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* =========================================================
+   TOP HEADER
+========================================================= */
+
+.top-area {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.back-button {
+    display: inline-block;
+    background: #0b3d82;
+    color: #fff;
+    text-decoration: none;
+    padding: 9px 18px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.back-button:hover {
+    background: #082e63;
+}
+
+.service-label {
+    display: block;
+    color: #f05a28;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.top-area h1 {
+    margin: 0;
+    color: #17418a;
+    font-size: 28px;
+}
+
+.top-area p {
+    margin: 7px 0 0;
+    color: #666;
+    font-size: 14px;
+}
+
+/* =========================================================
+   FORM
+========================================================= */
+
+.form-section {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.form-title {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.form-title span {
+    color: #f05a28;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-title h2 {
+    margin: 5px 0;
+    color: #173f86;
+    font-size: 24px;
+}
+
+.form-title p {
+    margin: 0;
+    color: #777;
+    font-size: 14px;
+}
+
+/* =========================================================
+   FORM GROUP
+========================================================= */
+
+.form-group-title {
+    margin-top: 25px;
+    margin-bottom: 15px;
+    padding: 10px 14px;
+
+    background: #f1f6ff;
+    border-left: 4px solid #17418a;
+
+    color: #17418a;
+    font-size: 17px;
+    font-weight: 700;
+
+    border-radius: 5px;
+}
+
+/* =========================================================
+   FORM GRID
+========================================================= */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.input-box {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-box label {
+    color: #333;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.input-box input,
+.input-box select,
+.input-box textarea {
+    width: 100%;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+
+    padding: 11px 12px;
+
+    font-size: 14px;
+    outline: none;
+
+    background: #fff;
+}
+
+.input-box input:focus,
+.input-box select:focus,
+.input-box textarea:focus {
+    border-color: #17418a;
+
+    box-shadow:
+        0 0 0 2px
+        rgba(23, 63, 134, 0.08);
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+/* =========================================================
+   LAND ROW
+========================================================= */
+
+.land-row {
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr 1fr 45px;
+
+    gap: 12px;
+
+    align-items: end;
+
+    margin-bottom: 12px;
+
+    padding: 15px;
+
+    background: #fafafa;
+
+    border: 1px solid #ddd;
+
+    border-radius: 8px;
+}
+
+.remove-land {
+    width: 40px;
+    height: 40px;
+
+    border: none;
+    border-radius: 6px;
+
+    background: #dc3545;
+    color: #fff;
+
+    cursor: pointer;
+
+    font-size: 17px;
+}
+
+.remove-land:hover {
+    background: #b02a37;
+}
+
+.add-land-button {
+    margin-top: 5px;
+
+    border: none;
+
+    background: #198754;
+    color: #fff;
+
+    padding: 10px 18px;
+
+    border-radius: 6px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.add-land-button:hover {
+    background: #146c43;
+}
+
+/* =========================================================
+   PHOTO UPLOAD BOX
+========================================================= */
+
+.photo-upload {
+    border: 1px dashed #aaa;
+
+    background: #fafafa;
+
+    border-radius: 10px;
+
+    padding: 20px;
+
+    text-align: center;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+.photo-upload label {
+    display: block;
+
+    color: #17418a;
+
+    font-weight: 600;
+
+    margin-bottom: 10px;
+}
+
+/* =========================================================
+   FILE INPUT
+========================================================= */
+
+.photo-upload input[type="file"] {
+    display: block;
+
+    width: 100%;
+
+    max-width: 400px;
+
+    margin: 0 auto;
+
+    padding: 8px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 6px;
+
+    background: #fff;
+
+    cursor: pointer;
+}
+
+/* =========================================================
+   PHOTO PREVIEW BOX
+========================================================= */
+
+.photo-preview {
+    width: 150px;
+    height: 190px;
+
+    margin: 15px auto 0;
+
+    border: 2px solid #17418a;
+
+    border-radius: 8px;
+
+    background: #fff;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    position: relative;
+}
+
+/* =========================================================
+   UPLOADED PHOTO PREVIEW
+========================================================= */
+
+.photo-preview img {
+
+    width: 100% !important;
+    height: 100% !important;
+
+    max-width: 100% !important;
+    max-height: 100% !important;
+
+    object-fit: cover !important;
+
+    object-position: center center !important;
+
+    display: none;
+
+    visibility: hidden;
+
+    opacity: 0;
+
+    position: absolute;
+
+    inset: 0;
+
+    margin: 0;
+
+    z-index: 10;
+}
+
+/*
+   JavaScript display:block केल्यानंतर
+   preview photo पूर्णपणे दिसेल
+*/
+
+.photo-preview img[style*="display: block"],
+.photo-preview img[src]:not([src=""]) {
+    display: block !important;
+
+    visibility: visible !important;
+
+    opacity: 1 !important;
+}
+
+.photo-preview span {
+    color: #999;
+
+    font-size: 13px;
+
+    z-index: 1;
+}
+
+/* =========================================================
+   PHOTO PLACEHOLDER
+========================================================= */
+
+#photoPlaceholder {
+    color: #999;
+
+    font-size: 13px;
+
+    text-align: center;
+
+    padding: 10px;
+}
+
+#photoPlaceholder[style*="display: none"] {
+    display: none !important;
+}
+
+/* =========================================================
+   FORM BUTTONS
+========================================================= */
+
+.form-buttons {
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 30px;
+}
+
+.form-buttons button {
+    border: none;
+
+    border-radius: 6px;
+
+    padding: 11px 20px;
+
+    color: #fff;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.preview-button {
+    background: #17418a;
+}
+
+.pdf-button {
+    background: #dc3545;
+}
+
+.print-button {
+    background: #198754;
+}
+
+.form-buttons button:hover {
+    opacity: 0.9;
+}
+
+/* =========================================================
+   PREVIEW SECTION
+========================================================= */
+
+.preview-section {
+    background: #fff;
+
+    border: 1px solid #ddd;
+
+    border-radius: 12px;
+
+    padding: 25px;
+
+    overflow-x: auto;
+
+    overflow-y: hidden;
+}
+
+.preview-title {
+    text-align: center;
+
+    margin-bottom: 15px;
+}
+
+.preview-title span {
+    color: #f05a28;
+
+    font-size: 13px;
+
+    font-weight: 700;
+}
+
+.preview-title h2 {
+    margin: 5px 0;
+
+    color: #173f86;
+
+    font-size: 24px;
+}
+
+.preview-title p {
+    margin: 0;
+
+    color: #777;
+
+    font-size: 14px;
+}
+
+/* =========================================================
+   WARNING
+========================================================= */
+
+.sample-warning {
+    max-width: 650px;
+
+    margin: 0 auto 20px;
+
+    text-align: center;
+
+    background: #fff4e5;
+
+    border: 1px solid #f0c36d;
+
+    color: #9a6700;
+
+    padding: 9px;
+
+    border-radius: 6px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+/* =========================================================
+   CARD HEADING
+========================================================= */
+
+.card-heading {
+    width: 540px;
+
+    max-width: 100%;
+
+    margin: 20px auto 8px;
+
+    color: #17418a;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    text-align: center;
+}
+
+/* =========================================================
+   CARD WRAPPER
+========================================================= */
+
+.card-wrapper {
+    position: relative;
+
+    width: 540px;
+
+    min-width: 540px;
+
+    max-width: none;
+
+    margin: 0 auto;
+
+    overflow: hidden;
+
+    background: #fff;
+
+    line-height: normal;
+
+    box-shadow:
+        0 4px 15px
+        rgba(0, 0, 0, 0.18);
+
+    border-radius: 10px;
+}
+
+/* =========================================================
+   CARD TEMPLATE
+========================================================= */
+
+.card-template {
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+
+    position: relative;
+
+    z-index: 1;
+}
+
+/* =========================================================
+   FRONT PHOTO
+========================================================= */
+
+.card-photo-overlay {
+
+    position: absolute !important;
+
+    z-index: 100 !important;
+
+    left: 6% !important;
+
+    top: 24.5% !important;
+
+    width: 23.5% !important;
+
+    height: 49% !important;
+
+    object-fit: cover !important;
+
+    object-position: center center !important;
+
+    border: 2px solid #087a43 !important;
+
+    border-radius: 7px !important;
+
+    background: #fff !important;
+
+    display: none;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    max-width: none !important;
+
+    max-height: none !important;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+}
+
+/*
+   JavaScript फोटो दाखवतो तेव्हा
+   ही rules लागू होतील.
+*/
+
+#cardPhoto[src]:not([src=""]) {
+
+    display: block !important;
+
+    opacity: 1 !important;
+
+    visibility: visible !important;
+
+    z-index: 100 !important;
+}
+
+/*
+   JavaScript ने style display:block दिल्यास
+*/
+
+#cardPhoto[style*="display: block"] {
+
+    display: block !important;
+
+    opacity: 1 !important;
+
+    visibility: visible !important;
+
+    z-index: 100 !important;
+}
+
+/* =========================================================
+   COMMON TEXT
+========================================================= */
+
+.overlay {
+    position: absolute;
+
+    z-index: 110;
+
+    color: #111;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    line-height: 1.25;
+
+    white-space: nowrap;
+}
+
+.field-label {
+    font-weight: 700;
+}
+
+/* =========================================================
+   APPROVAL DATE
+========================================================= */
+
+.approval-overlay {
+    top: 7.8%;
+
+    right: 5.5%;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    z-index: 120;
+}
+
+/* =========================================================
+   MARATHI NAME
+========================================================= */
+
+.name-marathi {
+    left: 35%;
+
+    top: 31.8%;
+
+    font-size: 11px;
+}
+
+/* =========================================================
+   ENGLISH NAME
+========================================================= */
+
+.name-english {
+    left: 35%;
+
+    top: 39%;
+
+    font-size: 11px;
+}
+
+/* =========================================================
+   GENDER
+========================================================= */
+
+.gender-overlay {
+    left: 35%;
+
+    top: 46.2%;
+
+    font-size: 11px;
+}
+
+/* =========================================================
+   DOB
+========================================================= */
+
+.dob-overlay {
+    left: 35%;
+
+    top: 53.3%;
+
+    font-size: 11px;
+}
+
+/* =========================================================
+   CASTE
+========================================================= */
+
+.caste-overlay {
+    left: 35%;
+
+    top: 60.3%;
+
+    font-size: 11px;
+}
+
+/* =========================================================
+   AREA
+========================================================= */
+
+.area-overlay {
+    left: 35%;
+
+    top: 67.2%;
+
+    font-size: 11px;
+}
+
+/* =========================================================
+   AADHAAR
+========================================================= */
+
+.aadhaar-overlay {
+    left: 35%;
+
+    top: 74.1%;
+
+    font-size: 11px;
+}
+
+/* =========================================================
+   FARMER ID
+========================================================= */
+
+.farmer-id-overlay {
+    left: 35%;
+
+    top: 81%;
+
+    font-size: 11px;
+}
+
+/* =========================================================
+   QR CODE
+========================================================= */
+
+.qr-overlay {
+
+    position: absolute !important;
+
+    z-index: 150 !important;
+
+    right: 5.5%;
+
+    bottom: 7.5%;
+
+    width: 88px;
+
+    height: 88px;
+
+    background: #fff;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 2px;
+
+    overflow: hidden;
+}
+
+.qr-overlay canvas,
+.qr-overlay img {
+
+    display: block !important;
+
+    width: 84px !important;
+
+    height: 84px !important;
+
+    max-width: none !important;
+
+    max-height: none !important;
+}
+
+/* =========================================================
+   BACK ADDRESS
+========================================================= */
+
+.address-overlay {
+
+    left: 10%;
+
+    top: 16.5%;
+
+    width: 80%;
+
+    white-space: normal;
+
+    font-size: 10px;
+
+    line-height: 1.35;
+}
+
+/* =========================================================
+   BACK LOCATION
+========================================================= */
+
+.location-overlay {
+
+    left: 10%;
+
+    top: 34%;
+
+    width: 80%;
+
+    white-space: normal;
+
+    font-size: 10px;
+
+    line-height: 1.35;
+}
+
+/* =========================================================
+   DOWNLOAD DATE
+========================================================= */
+
+.download-date-overlay {
+
+    left: 10%;
+
+    bottom: 13.5%;
+
+    font-size: 10px;
+}
+
+/* =========================================================
+   LAND TABLE
+========================================================= */
+
+.land-table-overlay {
+
+    position: absolute;
+
+    z-index: 140;
+
+    left: 8%;
+
+    top: 44%;
+
+    width: 84%;
+}
+
+.land-details-table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    table-layout: fixed;
+
+    background:
+        rgba(255, 255, 255, 0.92);
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    font-size: 9px;
+
+    color: #111;
+}
+
+.land-details-table th,
+.land-details-table td {
+
+    border: 1.5px solid #444;
+
+    padding: 4px 5px;
+
+    text-align: center;
+
+    height: 18px;
+
+    overflow: hidden;
+
+    white-space: nowrap;
+}
+
+.land-details-table th {
+
+    background:
+        rgba(255, 255, 255, 0.95);
+
+    font-weight: 700;
+}
+
+.land-details-table td {
+
+    background:
+        rgba(255, 255, 255, 0.80);
+
+    font-weight: 500;
+}
+
+/* =========================================================
+   PDF NOTE
+========================================================= */
+
+.pdf-note {
+
+    max-width: 650px;
+
+    margin: 18px auto 0;
+
+    padding: 10px;
+
+    background: #f7faff;
+
+    border: 1px solid #cbdcf5;
+
+    border-radius: 6px;
+
+    color: #17418a;
+
+    text-align: center;
+
+    font-size: 13px;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer {
+
+    margin-top: 25px;
+
+    padding: 18px;
+
+    background: #fff;
+
+    border-top: 1px solid #ddd;
+
+    text-align: center;
+
+    color: #777;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+footer strong {
+    color: #17418a;
+}
+
+/* =========================================================
+   PRINT
+========================================================= */
+
+@media print {
+
+    body {
+        background: #fff;
+    }
+
+    .top-area,
+    .form-section,
+    .preview-title,
+    .sample-warning,
+    .card-heading,
+    .pdf-note,
+    footer {
+        display: none !important;
+    }
+
+    .page-container {
+        padding: 0;
+        max-width: none;
+    }
+
+    .preview-section {
+        padding: 0;
+
+        border: none;
+
+        box-shadow: none;
+
+        overflow: visible;
+    }
+
+    .card-wrapper {
+
+        width: 540px;
+
+        min-width: 540px;
+
+        box-shadow: none;
+
+        margin: 10px auto;
+
+        overflow: hidden;
+    }
+
+    /*
+       PRINT PHOTO
+    */
+
+    #cardPhoto {
+
+        display: block !important;
+
+        opacity: 1 !important;
+
+        visibility: visible !important;
+
+        position: absolute !important;
+
+        z-index: 100 !important;
+
+        object-fit: cover !important;
+
+        -webkit-print-color-adjust: exact;
+
+        print-color-adjust: exact;
+    }
+
+    /*
+       PRINT QR
+    */
+
+    .qr-overlay {
+
+        display: flex !important;
+
+        visibility: visible !important;
+
+        opacity: 1 !important;
+    }
+
+    .qr-overlay canvas,
+    .qr-overlay img {
+
+        display: block !important;
+
+        visibility: visible !important;
+
+        opacity: 1 !important;
+    }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .page-container {
+        padding: 10px;
+    }
+
+    .form-section,
+    .preview-section {
+        padding: 15px;
+    }
+
+    .top-area h1 {
+        font-size: 23px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .land-row {
+        grid-template-columns: 1fr;
+    }
+
+    .remove-land {
+        width: 100%;
+    }
+
+    .preview-section {
+        overflow-x: auto;
+
+        overflow-y: hidden;
+    }
+
+    .card-wrapper {
+
+        width: 540px;
+
+        min-width: 540px;
+
+        margin-left: auto;
+
+        margin-right: auto;
+    }
+}
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 430px) {
+
+    .card-wrapper {
+
+        margin-left: 0;
+
+        margin-right: 0;
+    }
+}
+
+/* =========================================================
+   HTML2CANVAS SAFETY
+========================================================= */
+
+.card-wrapper,
+.card-wrapper * {
+
+    -webkit-print-color-adjust: exact;
+
+    print-color-adjust: exact;
+}
+
+/*
+   फोटोला html2canvas मध्ये hidden ठेवू नये
+*/
+
+.card-wrapper #cardPhoto[src]:not([src=""]) {
+
+    display: block !important;
+
+    visibility: visible !important;
+
+    opacity: 1 !important;
+}
+
+/* =========================================================
+   END
+========================================================= */

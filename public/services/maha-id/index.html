@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="mr">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Farmer ID सेवा | Online Sarkar</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #ffffff;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #111111;
+        }
+
+
+        /* =========================================
+           MESSAGE
+        ========================================== */
+
+        #serviceMessage {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 99999;
+
+            width: calc(100% - 30px);
+            max-width: 520px;
+
+            display: none;
+
+            padding: 15px 18px;
+
+            border-radius: 12px;
+
+            font-size: 15px;
+            font-weight: 700;
+
+            text-align: center;
+
+            box-shadow:
+                0 8px 30px rgba(0,0,0,0.15);
+        }
+
+
+        #serviceMessage.success {
+            display: block;
+            background: #e8fff1;
+            border: 1px solid #83dca4;
+            color: #137333;
+        }
+
+
+        #serviceMessage.error {
+            display: block;
+            background: #fff0f0;
+            border: 1px solid #f0a0a0;
+            color: #b42318;
+        }
+
+
+        /* =========================================
+           MAIN PAGE
+        ========================================== */
+
+        .farmer-page {
+
+            width: 100%;
+            min-height: 100vh;
+
+            padding:
+                20px
+                20px
+                40px;
+
+        }
+
+
+        /* =========================================
+           HEADER
+        ========================================== */
+
+        .top-label {
+
+            text-align: center;
+
+            color: #f05a28;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            margin-bottom: 5px;
+
+        }
+
+
+        .page-title {
+
+            text-align: center;
+
+        }
+
+
+        .page-title h1 {
+
+            margin: 0;
+
+            color: #173f86;
+
+            font-size: 28px;
+
+            font-weight: 700;
+
+        }
+
+
+        .page-title p {
+
+            margin:
+                7px
+                0
+                0;
+
+            color: #777777;
+
+            font-size: 15px;
+
+        }
+
+
+        /* =========================================
+           BACK BUTTON
+        ========================================== */
+
+        .back-area {
+
+            width: 90%;
+
+            max-width: 1000px;
+
+            margin:
+                20px
+                auto
+                0;
+
+        }
+
+
+        .back-button {
+
+            border: none;
+
+            background: #eeeeee;
+
+            color: #173f86;
+
+            padding:
+                9px
+                16px;
+
+            border-radius: 7px;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+        }
+
+
+        .back-button:hover {
+
+            background: #dddddd;
+
+        }
+
+
+        /* =========================================
+           FOUR PANELS
+        ========================================== */
+
+        .farmer-options {
+
+            width: 90%;
+
+            max-width: 1000px;
+
+            margin:
+                25px
+                auto
+                0;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 20px;
+
+        }
+
+
+        /* =========================================
+           PANEL
+        ========================================== */
+
+        .farmer-card {
+
+            background: #ffffff;
+
+            border:
+                1px solid
+                #dddddd;
+
+            border-radius: 15px;
+
+            min-height: 245px;
+
+            padding:
+                25px
+                20px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-align: center;
+
+            box-shadow:
+                0 3px 10px
+                rgba(0,0,0,0.12);
+
+            cursor: pointer;
+
+            transition:
+                0.2s ease;
+
+        }
+
+
+        .farmer-card:hover {
+
+            transform:
+                translateY(-4px);
+
+            box-shadow:
+                0 8px 20px
+                rgba(0,0,0,0.16);
+
+            border-color:
+                #b8b8b8;
+
+        }
+
+
+        /* =========================================
+           ICON
+        ========================================== */
+
+        .farmer-icon {
+
+            width: 70px;
+
+            height: 70px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 15px;
+
+            background:
+                #eef5ff;
+
+            font-size: 38px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        /* =========================================
+           TITLE
+        ========================================== */
+
+        .farmer-title {
+
+            color:
+                #17418a;
+
+            font-size: 20px;
+
+            font-weight: 700;
+
+            margin: 0;
+
+        }
+
+
+        .farmer-title span {
+
+            display: block;
+
+            margin-top: 5px;
+
+            color:
+                #f05a28;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+        }
+
+
+        /* =========================================
+           DESCRIPTION
+        ========================================== */
+
+        .farmer-description {
+
+            max-width: 360px;
+
+            margin:
+                10px
+                auto
+                18px;
+
+            color:
+                #777777;
+
+            font-size: 14px;
+
+            line-height: 1.5;
+
+        }
+
+
+        /* =========================================
+           BUTTON
+        ========================================== */
+
+        .farmer-button {
+
+            border: none;
+
+            background:
+                #0b3d82;
+
+            color:
+                #ffffff;
+
+            padding:
+                10px
+                20px;
+
+            border-radius: 6px;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+        }
+
+
+        .farmer-button:hover {
+
+            background:
+                #082e63;
+
+        }
+
+
+        /* =========================================
+           INFORMATION
+        ========================================== */
+
+        .info-section {
+
+            width: 90%;
+
+            max-width: 1000px;
+
+            margin:
+                25px
+                auto
+                0;
+
+            padding:
+                14px
+                18px;
+
+            background:
+                #f7faff;
+
+            border:
+                1px solid
+                #cbdcf5;
+
+            border-radius: 8px;
+
+            text-align: center;
+
+        }
+
+
+        .info-section p {
+
+            margin: 0;
+
+            color:
+                #17418a;
+
+            font-size: 14px;
+
+            line-height: 1.5;
+
+        }
+
+
+        /* =========================================
+           MOBILE
+        ========================================== */
+
+        @media (max-width: 700px) {
+
+            .farmer-page {
+
+                padding:
+                    15px
+                    12px
+                    30px;
+
+            }
+
+
+            .page-title h1 {
+
+                font-size: 23px;
+
+            }
+
+
+            .page-title p {
+
+                font-size: 13px;
+
+            }
+
+
+            .farmer-options {
+
+                width: 100%;
+
+                grid-template-columns:
+                    1fr;
+
+                gap: 16px;
+
+            }
+
+
+            .farmer-card {
+
+                min-height:
+                    220px;
+
+                padding:
+                    22px
+                    15px;
+
+            }
+
+
+            .farmer-icon {
+
+                width: 60px;
+
+                height: 60px;
+
+                font-size: 32px;
+
+            }
+
+
+            .farmer-title {
+
+                font-size: 18px;
+
+            }
+
+
+            .farmer-description {
+
+                font-size: 13px;
+
+            }
+
+
+            .info-section {
+
+                width: 100%;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         MESSAGE
+    ========================================== -->
+
+    <div id="serviceMessage"></div>
+
+
+    <main class="farmer-page">
+
+
+        <!-- =========================================
+             HEADER
+        ========================================== -->
+
+        <div class="top-label">
+            Farmer ID सेवा
+        </div>
+
+
+        <section class="page-title">
+
+            <h1>
+                Farmer ID कार्ड सेवा
+            </h1>
+
+            <p>
+                Farmer ID संबंधित सर्व सेवा येथे उपलब्ध आहेत
+            </p>
+
+        </section>
+
+
+        <!-- =========================================
+             BACK BUTTON
+        ========================================== -->
+
+        <div class="back-area">
+
+            <button
+                type="button"
+                class="back-button"
+                onclick="goBack()"
+            >
+
+                ← मागे जा
+
+            </button>
+
+        </div>
+
+
+        <!-- =========================================
+             FOUR FARMER ID PANELS
+        ========================================== -->
+
+        <section class="farmer-options">
+
+
+            <!-- =====================================
+                 1. KYC
+            ====================================== -->
+
+            <div
+                class="farmer-card"
+                onclick="openFarmerService('kyc')"
+            >
+
+                <div class="farmer-icon">
+                    🔐
+                </div>
+
+
+                <h2 class="farmer-title">
+
+                    Farmer ID KYC
+
+                    <span>
+                        KYC Verification
+                    </span>
+
+                </h2>
+
+
+                <div class="farmer-description">
+
+                    Farmer ID साठी KYC प्रक्रिया
+                    पूर्ण करा व आवश्यक माहिती भरा.
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="farmer-button"
+                    onclick="event.stopPropagation(); openFarmerService('kyc')"
+                >
+
+                    KYC करा →
+
+                </button>
+
+            </div>
+
+
+
+            <!-- =====================================
+                 2. NEW FARMER ID
+            ====================================== -->
+
+            <div
+                class="farmer-card"
+                onclick="openFarmerService('new')"
+            >
+
+                <div class="farmer-icon">
+                    🚜
+                </div>
+
+
+                <h2 class="farmer-title">
+
+                    नवीन Farmer ID
+
+                    <span>
+                        Create New Farmer ID
+                    </span>
+
+                </h2>
+
+
+                <div class="farmer-description">
+
+                    नवीन Farmer ID तयार करण्यासाठी
+                    ऑनलाइन अर्ज करा.
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="farmer-button"
+                    onclick="event.stopPropagation(); openFarmerService('new')"
+                >
+
+                    New Farmer ID →
+
+                </button>
+
+            </div>
+
+
+
+            <!-- =====================================
+                 3. DOWNLOAD CARD
+            ====================================== -->
+
+            <div
+                class="farmer-card"
+                onclick="openFarmerService('download')"
+            >
+
+                <div class="farmer-icon">
+                    📥
+                </div>
+
+
+                <h2 class="farmer-title">
+
+                    Farmer ID कार्ड डाउनलोड
+
+                    <span>
+                        Download Farmer ID Card
+                    </span>
+
+                </h2>
+
+
+                <div class="farmer-description">
+
+                    तयार झालेले Farmer ID कार्ड
+                    डाउनलोड करा.
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="farmer-button"
+                    onclick="event.stopPropagation(); openFarmerService('download')"
+                >
+
+                    कार्ड डाउनलोड →
+
+                </button>
+
+            </div>
+
+
+
+            <!-- =====================================
+                 4. MOBILE LINK
+            ====================================== -->
+
+            <div
+                class="farmer-card"
+                onclick="openFarmerService('mobile')"
+            >
+
+                <div class="farmer-icon">
+                    📱
+                </div>
+
+
+                <h2 class="farmer-title">
+
+                    मोबाईल लिंक
+
+                    <span>
+                        Link Mobile Number
+                    </span>
+
+                </h2>
+
+
+                <div class="farmer-description">
+
+                    Farmer ID सोबत मोबाईल नंबर
+                    लिंक किंवा अपडेट करा.
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="farmer-button"
+                    onclick="event.stopPropagation(); openFarmerService('mobile')"
+                >
+
+                    मोबाईल लिंक →
+
+                </button>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =========================================
+             INFORMATION
+        ========================================== -->
+
+        <section class="info-section">
+
+            <p>
+
+                📌 Farmer ID सेवा वापरण्यासाठी
+                संबंधित पर्यायावर क्लिक करा.
+
+            </p>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script>
+
+
+        /* =========================================
+           MESSAGE
+        ========================================== */
+
+        function showServiceMessage(
+            message,
+            type = "success"
+        ) {
+
+            const box =
+                document.getElementById(
+                    "serviceMessage"
+                );
+
+
+            box.textContent =
+                message;
+
+
+            box.className =
+                type;
+
+
+            box.style.display =
+                "block";
+
+
+            setTimeout(
+                function () {
+
+                    box.style.display =
+                        "none";
+
+                },
+                3500
+            );
+
+        }
+
+
+
+        /* =========================================
+           BACK
+        ========================================== */
+
+        function goBack() {
+
+            window.history.back();
+
+        }
+
+
+
+        /* =========================================
+           FARMER SERVICE OPEN
+        ========================================== */
+
+        function openFarmerService(service) {
+
+
+            /* -------------------------------------
+               KYC
+            -------------------------------------- */
+
+            if (service === "kyc") {
+
+                window.location.href =
+                    "/services/farmer-id/kyc/";
+
+                return;
+
+            }
+
+
+            /* -------------------------------------
+               NEW FARMER ID
+            -------------------------------------- */
+
+            if (service === "new") {
+
+                window.location.href =
+                    "/services/farmer-id/new/";
+
+                return;
+
+            }
+
+
+            /* -------------------------------------
+               DOWNLOAD CARD
+            -------------------------------------- */
+
+            if (service === "download") {
+
+                window.location.href =
+                    "/services/farmer-id/download/";
+
+                return;
+
+            }
+
+
+            /* -------------------------------------
+               MOBILE LINK
+            -------------------------------------- */
+
+            if (service === "mobile") {
+
+                window.location.href =
+                    "/services/farmer-id/mobile/";
+
+                return;
+
+            }
+
+
+            showServiceMessage(
+                "सेवा उपलब्ध नाही.",
+                "error"
+            );
+
+        }
+
+
+    </script>
+
+
+</body>
+
+</html>

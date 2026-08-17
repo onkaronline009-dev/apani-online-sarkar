@@ -1,0 +1,3930 @@
+<!DOCTYPE html>
+<html lang="mr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        APANI ONLINE SARKAR - Admin Panel
+    </title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+
+            margin: 0;
+
+            font-family:
+                Arial,
+                "Noto Sans Devanagari",
+                sans-serif;
+
+            background: #f3f6fa;
+
+            color: #12345b;
+        }
+
+
+        /* =====================================================
+           LOGIN PAGE
+        ===================================================== */
+
+        #adminLoginPage {
+
+            min-height: 100vh;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 20px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #073875,
+                    #0d5bb5
+                );
+        }
+
+
+        .login-box {
+
+            width: 100%;
+
+            max-width: 430px;
+
+            background: white;
+
+            border-radius: 16px;
+
+            padding: 35px;
+
+            box-shadow:
+                0 20px 60px
+                rgba(0,0,0,0.25);
+        }
+
+
+        .login-logo {
+
+            width: 65px;
+
+            height: 65px;
+
+            border-radius: 14px;
+
+            background: #0b4f9c;
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 30px;
+
+            font-weight: bold;
+
+            margin: 0 auto 15px;
+        }
+
+
+        .login-title {
+
+            text-align: center;
+
+            margin: 0;
+
+            color: #073875;
+
+            font-size: 25px;
+        }
+
+
+        .login-subtitle {
+
+            text-align: center;
+
+            color: #718096;
+
+            margin-top: 7px;
+
+            margin-bottom: 25px;
+
+            font-size: 14px;
+        }
+
+
+        .form-group {
+
+            margin-bottom: 18px;
+        }
+
+
+        .form-group label {
+
+            display: block;
+
+            margin-bottom: 7px;
+
+            font-weight: bold;
+
+            color: #173f6d;
+
+            font-size: 14px;
+        }
+
+
+        .form-group input {
+
+            width: 100%;
+
+            height: 46px;
+
+            border: 1px solid #ccd7e5;
+
+            border-radius: 8px;
+
+            padding: 0 13px;
+
+            font-size: 15px;
+
+            outline: none;
+        }
+
+
+        .form-group input:focus {
+
+            border-color: #1670d2;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(22,112,210,0.10);
+        }
+
+
+        .login-button {
+
+            width: 100%;
+
+            height: 48px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #1268c9;
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+
+        .login-button:hover {
+
+            background: #0d58ac;
+        }
+
+
+        .login-error {
+
+            display: none;
+
+            background: #fff1f1;
+
+            color: #c62828;
+
+            border: 1px solid #ffcaca;
+
+            padding: 11px;
+
+            border-radius: 8px;
+
+            margin-bottom: 15px;
+
+            font-size: 14px;
+
+            text-align: center;
+        }
+
+
+        .login-info {
+
+            margin-top: 18px;
+
+            text-align: center;
+
+            color: #7a8795;
+
+            font-size: 12px;
+        }
+
+
+        /* =====================================================
+           ADMIN PANEL
+        ===================================================== */
+
+        #adminPanel {
+
+            display: none;
+
+            min-height: 100vh;
+        }
+
+
+        /* TOP HEADER */
+
+        .top-header {
+
+            height: 76px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #073875,
+                    #0b4f9c
+                );
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 22px;
+
+            box-shadow:
+                0 3px 12px
+                rgba(0,0,0,0.12);
+        }
+
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+        }
+
+
+        .brand-logo {
+
+            width: 43px;
+
+            height: 43px;
+
+            background: white;
+
+            color: #073875;
+
+            border-radius: 9px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 22px;
+
+            font-weight: bold;
+        }
+
+
+        .brand-title {
+
+            font-size: 20px;
+
+            font-weight: bold;
+
+            line-height: 1.1;
+        }
+
+
+        .brand-subtitle {
+
+            font-size: 12px;
+
+            opacity: 0.85;
+
+            margin-top: 4px;
+        }
+
+
+        .admin-right {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+        }
+
+
+        .admin-name {
+
+            background:
+                rgba(255,255,255,0.12);
+
+            padding: 9px 14px;
+
+            border-radius: 8px;
+
+            font-size: 13px;
+        }
+
+
+        .logout-button {
+
+            border: none;
+
+            background: #e83c47;
+
+            color: white;
+
+            padding: 10px 18px;
+
+            border-radius: 7px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+
+        .logout-button:hover {
+
+            background: #c92d38;
+        }
+
+
+        /* MAIN */
+
+        .main-container {
+
+            max-width: 1235px;
+
+            margin: 0 auto;
+
+            padding: 22px 20px 50px;
+        }
+
+
+        /* STATS */
+
+        .stats-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 17px;
+
+            margin-bottom: 22px;
+        }
+
+
+        .stat-card {
+
+            background: white;
+
+            border-radius: 11px;
+
+            padding: 20px;
+
+            box-shadow:
+                0 3px 14px
+                rgba(20,60,100,0.08);
+
+            border: 1px solid #e7edf4;
+        }
+
+
+        .stat-title {
+
+            color: #52677e;
+
+            font-size: 13px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .stat-number {
+
+            font-size: 26px;
+
+            font-weight: bold;
+
+            color: #073875;
+        }
+
+
+        .online {
+
+            color: #079447;
+
+            font-size: 18px;
+
+            font-weight: bold;
+        }
+
+
+        /* CARD */
+
+        .panel-card {
+
+            background: white;
+
+            border-radius: 12px;
+
+            padding: 20px;
+
+            margin-bottom: 22px;
+
+            border: 1px solid #e3eaf2;
+
+            box-shadow:
+                0 3px 14px
+                rgba(20,60,100,0.07);
+        }
+
+
+        .panel-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 15px;
+
+            margin-bottom: 16px;
+        }
+
+
+        .panel-title {
+
+            margin: 0;
+
+            color: #073875;
+
+            font-size: 18px;
+        }
+
+
+        /* ADD POINTS */
+
+        .add-points-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr auto;
+
+            gap: 10px;
+
+            align-items: end;
+        }
+
+
+        .field label {
+
+            display: block;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            margin-bottom: 7px;
+
+            color: #425a73;
+        }
+
+
+        .field input {
+
+            width: 100%;
+
+            height: 38px;
+
+            border: 1px solid #ccd7e5;
+
+            border-radius: 7px;
+
+            padding: 0 11px;
+
+            outline: none;
+        }
+
+
+        .field input:focus {
+
+            border-color: #1670d2;
+        }
+
+
+        .primary-button {
+
+            height: 38px;
+
+            border: none;
+
+            border-radius: 7px;
+
+            background: #1268c9;
+
+            color: white;
+
+            padding: 0 18px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            white-space: nowrap;
+        }
+
+
+        .primary-button:hover {
+
+            background: #0c59ae;
+        }
+
+
+        /* SEARCH */
+
+        .search-input {
+
+            width: 100%;
+
+            height: 38px;
+
+            border: 1px solid #ccd7e5;
+
+            border-radius: 7px;
+
+            padding: 0 12px;
+
+            margin-bottom: 14px;
+
+            outline: none;
+        }
+
+
+        /* REFRESH */
+
+        .refresh-button {
+
+            border: none;
+
+            background: #edf2f7;
+
+            color: #26496d;
+
+            padding: 9px 14px;
+
+            border-radius: 7px;
+
+            cursor: pointer;
+
+            font-weight: bold;
+        }
+
+
+        .refresh-button:hover {
+
+            background: #dfe8f2;
+        }
+
+
+        /* TABLE */
+
+        .table-wrapper {
+
+            width: 100%;
+
+            overflow-x: auto;
+
+            border: 1px solid #e3e9ef;
+
+            border-radius: 9px;
+        }
+
+
+        table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+            min-width: 900px;
+        }
+
+
+        th {
+
+            background: #f7f9fb;
+
+            color: #173f6d;
+
+            text-align: left;
+
+            padding: 11px 10px;
+
+            font-size: 12px;
+
+            border-bottom:
+                1px solid #e0e7ef;
+        }
+
+
+        td {
+
+            padding: 11px 10px;
+
+            font-size: 13px;
+
+            border-bottom:
+                1px solid #edf1f5;
+
+            color: #23466c;
+        }
+
+
+        tr:last-child td {
+
+            border-bottom: none;
+        }
+
+
+        /* STATUS */
+
+        .status {
+
+            display: inline-block;
+
+            padding: 5px 10px;
+
+            border-radius: 20px;
+
+            font-size: 11px;
+
+            font-weight: bold;
+        }
+
+
+        .status-pending {
+
+            color: #a85b00;
+
+            background: #fff3d9;
+        }
+
+
+        .status-approved {
+
+            color: #087d3d;
+
+            background: #e5f8ed;
+        }
+
+
+        .status-rejected {
+
+            color: #b4232d;
+
+            background: #ffebed;
+        }
+
+
+        /* ACTION BUTTONS */
+
+        .action-button {
+
+            border: none;
+
+            border-radius: 6px;
+
+            padding: 7px 10px;
+
+            cursor: pointer;
+
+            font-size: 12px;
+
+            font-weight: bold;
+
+            margin-right: 4px;
+
+            margin-bottom: 4px;
+        }
+
+
+        .view-button {
+
+            background: #eaf2ff;
+
+            color: #1268c9;
+        }
+
+
+        .add-point-button {
+
+            background: #e4f8ec;
+
+            color: #087d3d;
+        }
+
+
+        .approve-button {
+
+            background: #e4f8ec;
+
+            color: #087d3d;
+        }
+
+
+        .reject-button {
+
+            background: #ffe9eb;
+
+            color: #c62b36;
+        }
+
+
+        .action-button:disabled {
+
+            opacity: 0.55;
+
+            cursor: not-allowed;
+        }
+
+
+        /* EMPTY */
+
+        .empty {
+
+            text-align: center;
+
+            padding: 25px;
+
+            color: #7c8b9c;
+
+            font-size: 14px;
+        }
+
+
+        /* =====================================================
+           MODAL
+        ===================================================== */
+
+        .modal {
+
+            display: none;
+
+            position: fixed;
+
+            z-index: 9999;
+
+            left: 0;
+
+            top: 0;
+
+            width: 100%;
+
+            height: 100%;
+
+            background:
+                rgba(0,0,0,0.45);
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 20px;
+        }
+
+
+        .modal-box {
+
+            background: white;
+
+            width: 100%;
+
+            max-width: 440px;
+
+            border-radius: 13px;
+
+            padding: 23px;
+
+            box-shadow:
+                0 20px 60px
+                rgba(0,0,0,0.25);
+        }
+
+
+        .modal-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 18px;
+        }
+
+
+        .modal-header h3 {
+
+            margin: 0;
+
+            color: #073875;
+        }
+
+
+        .close-modal {
+
+            border: none;
+
+            background: #edf2f7;
+
+            width: 32px;
+
+            height: 32px;
+
+            border-radius: 50%;
+
+            cursor: pointer;
+
+            font-size: 18px;
+        }
+
+
+        .detail-row {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+            padding: 10px 0;
+
+            border-bottom:
+                1px solid #edf1f5;
+        }
+
+
+        .detail-row:last-child {
+
+            border-bottom: none;
+        }
+
+
+        .detail-label {
+
+            color: #718096;
+
+            font-size: 13px;
+        }
+
+
+        .detail-value {
+
+            color: #173f6d;
+
+            font-weight: bold;
+
+            font-size: 13px;
+
+            text-align: right;
+        }
+
+
+        /* ADD POINT MODAL */
+
+        .add-point-modal-title {
+
+            font-size: 20px;
+
+            font-weight: bold;
+
+            color: #073875;
+
+            margin-bottom: 6px;
+        }
+
+
+        .add-point-modal-subtitle {
+
+            color: #718096;
+
+            font-size: 13px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .add-point-input {
+
+            width: 100%;
+
+            height: 45px;
+
+            border: 1px solid #ccd7e5;
+
+            border-radius: 8px;
+
+            padding: 0 13px;
+
+            font-size: 16px;
+
+            outline: none;
+
+            margin-bottom: 15px;
+        }
+
+
+        .add-point-input:focus {
+
+            border-color: #1670d2;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(22,112,210,0.10);
+        }
+
+
+        .modal-buttons {
+
+            display: flex;
+
+            gap: 10px;
+        }
+
+
+        .modal-cancel-button {
+
+            flex: 1;
+
+            height: 43px;
+
+            border: none;
+
+            border-radius: 7px;
+
+            background: #edf2f7;
+
+            color: #34495e;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+
+        .modal-add-button {
+
+            flex: 1;
+
+            height: 43px;
+
+            border: none;
+
+            border-radius: 7px;
+
+            background: #1268c9;
+
+            color: white;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+
+        .modal-add-button:hover {
+
+            background: #0c59ae;
+        }
+
+
+        /* TOAST */
+
+        #toast {
+
+            position: fixed;
+
+            right: 20px;
+
+            bottom: 20px;
+
+            z-index: 20000;
+
+            display: none;
+
+            min-width: 280px;
+
+            max-width: 420px;
+
+            padding: 13px 16px;
+
+            border-radius: 8px;
+
+            color: white;
+
+            font-size: 14px;
+
+            box-shadow:
+                0 8px 25px
+                rgba(0,0,0,0.20);
+        }
+
+
+        .toast-success {
+
+            background: #07863e;
+        }
+
+
+        .toast-error {
+
+            background: #d9303e;
+        }
+
+
+        .toast-info {
+
+            background: #1769c2;
+        }
+
+
+        /* RESPONSIVE */
+
+        @media (max-width: 800px) {
+
+            .stats-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .add-points-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .top-header {
+
+                height: auto;
+
+                padding: 13px;
+
+                gap: 12px;
+
+                flex-wrap: wrap;
+            }
+
+
+            .admin-right {
+
+                width: 100%;
+
+                justify-content: space-between;
+            }
+
+
+            .brand-title {
+
+                font-size: 17px;
+            }
+
+
+            .panel-header {
+
+                align-items: flex-start;
+
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     ADMIN LOGIN
+========================================================= -->
+
+<div id="adminLoginPage">
+
+    <div class="login-box">
+
+        <div class="login-logo">
+            A
+        </div>
+
+        <h1 class="login-title">
+            APANI ONLINE SARKAR
+        </h1>
+
+        <div class="login-subtitle">
+            Admin Management Panel
+        </div>
+
+        <div
+            id="loginError"
+            class="login-error"
+        ></div>
+
+        <form id="adminLoginForm">
+
+            <div class="form-group">
+
+                <label>
+                    Admin Username
+                </label>
+
+                <input
+                    type="text"
+                    id="adminUsername"
+                    placeholder="Username"
+                    autocomplete="username"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="adminPassword"
+                    placeholder="Password"
+                    autocomplete="current-password"
+                    required
+                >
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="login-button"
+                id="loginButton"
+            >
+                🔐 Admin Login
+            </button>
+
+        </form>
+
+
+        <div class="login-info">
+            Admin Panel सुरक्षित Login
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================================
+     ADMIN PANEL
+========================================================= -->
+
+<div id="adminPanel">
+
+
+    <!-- HEADER -->
+
+    <header class="top-header">
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                A
+            </div>
+
+            <div>
+
+                <div class="brand-title">
+                    APANI ONLINE SARKAR
+                </div>
+
+                <div class="brand-subtitle">
+                    Admin Management Panel
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="admin-right">
+
+            <div
+                class="admin-name"
+                id="loggedAdminName"
+            >
+                Admin : admin
+            </div>
+
+            <button
+                class="logout-button"
+                id="logoutButton"
+            >
+                Logout
+            </button>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- MAIN -->
+
+    <main class="main-container">
+
+
+        <!-- =================================================
+             STATISTICS
+        ================================================= -->
+
+        <section class="stats-grid">
+
+
+            <div class="stat-card">
+
+                <div class="stat-title">
+                    Total Customers
+                </div>
+
+                <div
+                    class="stat-number"
+                    id="totalCustomers"
+                >
+                    0
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-title">
+                    Pending Wallet Requests
+                </div>
+
+                <div
+                    class="stat-number"
+                    id="pendingRequests"
+                >
+                    0
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-title">
+                    Admin Panel Status
+                </div>
+
+                <div class="online">
+                    ONLINE
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             MANUAL ADD POINTS
+        ================================================= -->
+
+        <section class="panel-card">
+
+            <div class="panel-header">
+
+                <h2 class="panel-title">
+                    Customer Wallet मध्ये Points Add करा
+                </h2>
+
+            </div>
+
+
+            <form id="addPointsForm">
+
+                <div class="add-points-grid">
+
+
+                    <div class="field">
+
+                        <label>
+                            Customer ID
+                        </label>
+
+                        <input
+                            type="number"
+                            id="customerId"
+                            placeholder="Customer ID"
+                            min="1"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            Points
+                        </label>
+
+                        <input
+                            type="number"
+                            id="points"
+                            placeholder="उदा. 200"
+                            min="1"
+                            required
+                        >
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="primary-button"
+                    >
+                        + Add Points
+                    </button>
+
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+
+        <!-- =================================================
+             CUSTOMERS
+        ================================================= -->
+
+        <section class="panel-card">
+
+
+            <div class="panel-header">
+
+                <h2 class="panel-title">
+                    Customers
+                </h2>
+
+                <button
+                    class="refresh-button"
+                    id="refreshCustomers"
+                >
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+
+            <input
+                type="text"
+                id="customerSearch"
+                class="search-input"
+                placeholder="Customer ID किंवा Mobile Number शोधा..."
+            >
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Customer ID
+                            </th>
+
+                            <th>
+                                Mobile
+                            </th>
+
+                            <th>
+                                Wallet Points
+                            </th>
+
+                            <th>
+                                Created
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                            <!-- नवीन Column -->
+                            <th>
+                                Add Points
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="customersTableBody">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             WALLET REQUESTS
+        ================================================= -->
+
+        <section class="panel-card">
+
+
+            <div class="panel-header">
+
+                <h2 class="panel-title">
+                    Wallet / Payment Requests
+                </h2>
+
+                <button
+                    class="refresh-button"
+                    id="refreshRequests"
+                >
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+
+            <input
+                type="text"
+                id="requestSearch"
+                class="search-input"
+                placeholder="Request ID, Customer ID, Mobile, UTR किंवा Status शोधा..."
+            >
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Request ID
+                            </th>
+
+                            <th>
+                                Customer ID
+                            </th>
+
+                            <th>
+                                Mobile
+                            </th>
+
+                            <th>
+                                Amount
+                            </th>
+
+                            <th>
+                                UTR
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Created
+                            </th>
+
+                            <th>
+                                Verified
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="requestsTableBody">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+
+<!-- =========================================================
+     CUSTOMER MODAL
+========================================================= -->
+
+<div
+    id="customerModal"
+    class="modal"
+>
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <h3>
+                Customer Details
+            </h3>
+
+            <button
+                class="close-modal"
+                id="closeModal"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div id="customerDetails">
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================================
+     ADD POINTS MODAL
+========================================================= -->
+
+<div
+    id="addPointModal"
+    class="modal"
+>
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <div>
+
+                <div class="add-point-modal-title">
+                    Add Wallet Points
+                </div>
+
+                <div
+                    class="add-point-modal-subtitle"
+                    id="addPointCustomerInfo"
+                >
+                    Customer
+                </div>
+
+            </div>
+
+            <button
+                class="close-modal"
+                id="closeAddPointModal"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="field">
+
+            <label>
+                किती Points Add करायचे?
+            </label>
+
+            <input
+                type="number"
+                id="modalPoints"
+                class="add-point-input"
+                placeholder="उदा. 200"
+                min="1"
+                required
+            >
+
+        </div>
+
+
+        <div class="modal-buttons">
+
+            <button
+                type="button"
+                class="modal-cancel-button"
+                id="cancelAddPoint"
+            >
+                Cancel
+            </button>
+
+            <button
+                type="button"
+                class="modal-add-button"
+                id="confirmAddPoint"
+            >
+                + Add Points
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================================
+     TOAST
+========================================================= -->
+
+<div id="toast"></div>
+
+
+
+<script>
+
+
+/* ============================================================
+   GLOBAL DATA
+============================================================ */
+
+let customers = [];
+
+let walletRequests = [];
+
+let selectedCustomerIdForPoints = null;
+
+
+
+/* ============================================================
+   ELEMENTS
+============================================================ */
+
+const loginPage =
+    document.getElementById(
+        "adminLoginPage"
+    );
+
+
+const adminPanel =
+    document.getElementById(
+        "adminPanel"
+    );
+
+
+const loginForm =
+    document.getElementById(
+        "adminLoginForm"
+    );
+
+
+const loginError =
+    document.getElementById(
+        "loginError"
+    );
+
+
+const loginButton =
+    document.getElementById(
+        "loginButton"
+    );
+
+
+const logoutButton =
+    document.getElementById(
+        "logoutButton"
+    );
+
+
+const addPointsForm =
+    document.getElementById(
+        "addPointsForm"
+    );
+
+
+const customerSearch =
+    document.getElementById(
+        "customerSearch"
+    );
+
+
+const requestSearch =
+    document.getElementById(
+        "requestSearch"
+    );
+
+
+const customerIdInput =
+    document.getElementById(
+        "customerId"
+    );
+
+
+const pointsInput =
+    document.getElementById(
+        "points"
+    );
+
+
+const totalCustomers =
+    document.getElementById(
+        "totalCustomers"
+    );
+
+
+const pendingRequests =
+    document.getElementById(
+        "pendingRequests"
+    );
+
+
+const customersTableBody =
+    document.getElementById(
+        "customersTableBody"
+    );
+
+
+const requestsTableBody =
+    document.getElementById(
+        "requestsTableBody"
+    );
+
+
+const loggedAdminName =
+    document.getElementById(
+        "loggedAdminName"
+    );
+
+
+const customerModal =
+    document.getElementById(
+        "customerModal"
+    );
+
+
+const customerDetails =
+    document.getElementById(
+        "customerDetails"
+    );
+
+
+const closeModal =
+    document.getElementById(
+        "closeModal"
+    );
+
+
+const toast =
+    document.getElementById(
+        "toast"
+    );
+
+
+/* ADD POINT MODAL ELEMENTS */
+
+const addPointModal =
+    document.getElementById(
+        "addPointModal"
+    );
+
+
+const addPointCustomerInfo =
+    document.getElementById(
+        "addPointCustomerInfo"
+    );
+
+
+const modalPoints =
+    document.getElementById(
+        "modalPoints"
+    );
+
+
+const closeAddPointModal =
+    document.getElementById(
+        "closeAddPointModal"
+    );
+
+
+const cancelAddPoint =
+    document.getElementById(
+        "cancelAddPoint"
+    );
+
+
+const confirmAddPoint =
+    document.getElementById(
+        "confirmAddPoint"
+    );
+
+
+
+/* ============================================================
+   TOAST
+============================================================ */
+
+function showToast(
+    message,
+    type = "info"
+) {
+
+    toast.textContent =
+        message;
+
+    toast.className = "";
+
+    toast.id = "toast";
+
+    toast.classList.add(
+        type === "success"
+            ? "toast-success"
+            : type === "error"
+                ? "toast-error"
+                : "toast-info"
+    );
+
+    toast.style.display =
+        "block";
+
+
+    setTimeout(() => {
+
+        toast.style.display =
+            "none";
+
+    }, 3000);
+
+}
+
+
+
+/* ============================================================
+   FORMAT DATE
+============================================================ */
+
+function formatDate(value) {
+
+    if (!value) {
+
+        return "-";
+
+    }
+
+
+    const date =
+        new Date(
+            value.replace(
+                " ",
+                "T"
+            ) + "Z"
+        );
+
+
+    if (
+        Number.isNaN(
+            date.getTime()
+        )
+    ) {
+
+        return value;
+
+    }
+
+
+    return date.toLocaleString(
+        "en-IN",
+        {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+        }
+    );
+
+}
+
+
+
+/* ============================================================
+   API HELPER
+============================================================ */
+
+async function api(
+    url,
+    options = {}
+) {
+
+    const response =
+        await fetch(
+            url,
+            {
+                credentials:
+                    "same-origin",
+
+                ...options,
+
+                headers: {
+
+                    "Content-Type":
+                        "application/json",
+
+                    ...(options.headers || {})
+
+                }
+
+            }
+        );
+
+
+    let data;
+
+
+    try {
+
+        data =
+            await response.json();
+
+    }
+
+    catch {
+
+        data = {
+
+            success: false,
+
+            message:
+                "Server response चुकीचा आहे."
+
+        };
+
+    }
+
+
+    if (
+        response.status === 401 &&
+        data.loginRequired
+    ) {
+
+        showLoginPage();
+
+    }
+
+
+    return {
+        response,
+        data
+    };
+
+}
+
+
+
+/* ============================================================
+   SHOW LOGIN
+============================================================ */
+
+function showLoginPage() {
+
+    loginPage.style.display =
+        "flex";
+
+    adminPanel.style.display =
+        "none";
+
+}
+
+
+
+/* ============================================================
+   SHOW ADMIN PANEL
+============================================================ */
+
+async function showAdminPanel() {
+
+    loginPage.style.display =
+        "none";
+
+    adminPanel.style.display =
+        "block";
+
+
+    await loadAdminInfo();
+
+    await loadCustomers();
+
+    await loadWalletRequests();
+
+    await updatePendingCount();
+
+}
+
+
+
+/* ============================================================
+   CHECK ADMIN LOGIN
+============================================================ */
+
+async function checkAdminLogin() {
+
+    try {
+
+        const result =
+            await api(
+                "/api/admin/me"
+            );
+
+
+        if (
+            result.response.ok &&
+            result.data.success
+        ) {
+
+            await showAdminPanel();
+
+        }
+
+        else {
+
+            showLoginPage();
+
+        }
+
+    }
+
+    catch (error) {
+
+        console.error(
+            error
+        );
+
+        showLoginPage();
+
+    }
+
+}
+
+
+
+/* ============================================================
+   ADMIN LOGIN
+============================================================ */
+
+loginForm.addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+
+        loginError.style.display =
+            "none";
+
+
+        const username =
+            document
+                .getElementById(
+                    "adminUsername"
+                )
+                .value
+                .trim();
+
+
+        const password =
+            document
+                .getElementById(
+                    "adminPassword"
+                )
+                .value;
+
+
+        if (
+            !username ||
+            !password
+        ) {
+
+            loginError.textContent =
+                "Username आणि Password भरा.";
+
+            loginError.style.display =
+                "block";
+
+            return;
+
+        }
+
+
+        loginButton.disabled =
+            true;
+
+
+        loginButton.textContent =
+            "Login होत आहे...";
+
+
+        try {
+
+            const result =
+                await api(
+                    "/api/admin/login",
+                    {
+                        method: "POST",
+
+                        body:
+                            JSON.stringify({
+
+                                username:
+                                    username,
+
+                                password:
+                                    password
+
+                            })
+
+                    }
+                );
+
+
+            if (
+                result.response.ok &&
+                result.data.success
+            ) {
+
+                showToast(
+                    "Admin Login successful.",
+                    "success"
+                );
+
+
+                document
+                    .getElementById(
+                        "adminPassword"
+                    )
+                    .value = "";
+
+
+                await showAdminPanel();
+
+            }
+
+            else {
+
+                loginError.textContent =
+                    result.data.message ||
+                    "Admin Login failed.";
+
+                loginError.style.display =
+                    "block";
+
+            }
+
+        }
+
+        catch (error) {
+
+            console.error(
+                error
+            );
+
+
+            loginError.textContent =
+                "Server शी connection झाले नाही.";
+
+            loginError.style.display =
+                "block";
+
+        }
+
+        finally {
+
+            loginButton.disabled =
+                false;
+
+            loginButton.textContent =
+                "🔐 Admin Login";
+
+        }
+
+    }
+);
+
+
+
+/* ============================================================
+   ADMIN INFO
+============================================================ */
+
+async function loadAdminInfo() {
+
+    try {
+
+        const result =
+            await api(
+                "/api/admin/me"
+            );
+
+
+        if (
+            result.data.success
+        ) {
+
+            loggedAdminName.textContent =
+                "Admin : " +
+                result.data.admin.username;
+
+        }
+
+    }
+
+    catch (error) {
+
+        console.error(
+            error
+        );
+
+    }
+
+}
+
+
+
+/* ============================================================
+   LOAD CUSTOMERS
+============================================================ */
+
+async function loadCustomers() {
+
+    try {
+
+        const result =
+            await api(
+                "/api/admin/users"
+            );
+
+
+        if (
+            result.response.ok &&
+            result.data.success
+        ) {
+
+            customers =
+                result.data.users || [];
+
+
+            totalCustomers.textContent =
+                customers.length;
+
+
+            renderCustomers();
+
+        }
+
+        else {
+
+            customers = [];
+
+            totalCustomers.textContent =
+                "0";
+
+            renderCustomers();
+
+        }
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "CUSTOMERS ERROR:",
+            error
+        );
+
+
+        showToast(
+            "Customers load झाले नाहीत.",
+            "error"
+        );
+
+    }
+
+}
+
+
+
+/* ============================================================
+   RENDER CUSTOMERS
+============================================================ */
+
+function renderCustomers() {
+
+    const search =
+        customerSearch
+            .value
+            .trim()
+            .toLowerCase();
+
+
+    const filtered =
+        customers.filter(
+            customer => {
+
+                return (
+
+                    String(
+                        customer.id
+                    )
+                    .toLowerCase()
+                    .includes(search)
+
+                    ||
+
+                    String(
+                        customer.mobile
+                    )
+                    .toLowerCase()
+                    .includes(search)
+
+                );
+
+            }
+        );
+
+
+    if (
+        filtered.length === 0
+    ) {
+
+        customersTableBody.innerHTML = `
+
+            <tr>
+
+                <td
+                    colspan="6"
+                    class="empty"
+                >
+                    Customer सापडले नाहीत.
+                </td>
+
+            </tr>
+
+        `;
+
+        return;
+
+    }
+
+
+    customersTableBody.innerHTML =
+
+        filtered.map(
+            customer => `
+
+                <tr>
+
+                    <td>
+                        ${escapeHtml(
+                            customer.id
+                        )}
+                    </td>
+
+
+                    <td>
+                        ${escapeHtml(
+                            customer.mobile
+                        )}
+                    </td>
+
+
+                    <td>
+
+                        <strong>
+                            ${Number(
+                                customer.wallet || 0
+                            )}
+                        </strong>
+
+                    </td>
+
+
+                    <td>
+                        ${formatDate(
+                            customer.created_at
+                        )}
+                    </td>
+
+
+                    <td>
+
+                        <button
+                            class="action-button view-button"
+                            onclick="viewCustomer(${Number(customer.id)})"
+                        >
+                            View
+                        </button>
+
+                    </td>
+
+
+                    <!-- नवीन Add Points Button -->
+
+                    <td>
+
+                        <button
+                            class="action-button add-point-button"
+                            onclick="openAddPointModal(
+                                ${Number(customer.id)},
+                                '${escapeJs(customer.mobile)}',
+                                ${Number(customer.wallet || 0)}
+                            )"
+                        >
+                            + Add Points
+                        </button>
+
+                    </td>
+
+                </tr>
+
+            `
+        )
+        .join("");
+
+}
+
+
+
+/* ============================================================
+   OPEN ADD POINT MODAL
+============================================================ */
+
+function openAddPointModal(
+    customerId,
+    mobile,
+    currentWallet
+) {
+
+    selectedCustomerIdForPoints =
+        Number(customerId);
+
+
+    addPointCustomerInfo.textContent =
+        `Customer ID: ${customerId} | Mobile: ${mobile} | Current Points: ${currentWallet}`;
+
+
+    modalPoints.value =
+        "";
+
+
+    addPointModal.style.display =
+        "flex";
+
+
+    setTimeout(() => {
+
+        modalPoints.focus();
+
+    }, 100);
+
+}
+
+
+
+/* ============================================================
+   CLOSE ADD POINT MODAL
+============================================================ */
+
+function closePointModal() {
+
+    selectedCustomerIdForPoints =
+        null;
+
+    modalPoints.value =
+        "";
+
+    addPointModal.style.display =
+        "none";
+
+}
+
+
+closeAddPointModal.addEventListener(
+    "click",
+    closePointModal
+);
+
+
+cancelAddPoint.addEventListener(
+    "click",
+    closePointModal
+);
+
+
+addPointModal.addEventListener(
+    "click",
+    function(event) {
+
+        if (
+            event.target ===
+            addPointModal
+        ) {
+
+            closePointModal();
+
+        }
+
+    }
+);
+
+
+
+/* ============================================================
+   CONFIRM ADD POINTS FROM CUSTOMER ROW
+============================================================ */
+
+confirmAddPoint.addEventListener(
+    "click",
+    async function() {
+
+        const userId =
+            Number(
+                selectedCustomerIdForPoints
+            );
+
+
+        const points =
+            Number(
+                modalPoints.value
+            );
+
+
+        if (
+            !Number.isInteger(userId) ||
+            userId <= 0
+        ) {
+
+            showToast(
+                "Customer ID योग्य नाही.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        if (
+            !Number.isInteger(points) ||
+            points <= 0
+        ) {
+
+            showToast(
+                "कृपया योग्य Points टाका.",
+                "error"
+            );
+
+            modalPoints.focus();
+
+            return;
+
+        }
+
+
+        confirmAddPoint.disabled =
+            true;
+
+
+        confirmAddPoint.textContent =
+            "Adding...";
+
+
+        try {
+
+            const result =
+                await api(
+                    "/api/admin/add-points",
+                    {
+                        method: "POST",
+
+                        body:
+                            JSON.stringify({
+
+                                userId:
+                                    userId,
+
+                                points:
+                                    points
+
+                            })
+
+                    }
+                );
+
+
+            if (
+                result.response.ok &&
+                result.data.success
+            ) {
+
+                showToast(
+                    `${points} Points Customer ${userId} च्या wallet मध्ये add झाले.`,
+                    "success"
+                );
+
+
+                closePointModal();
+
+
+                await loadCustomers();
+
+            }
+
+            else {
+
+                showToast(
+                    result.data.message ||
+                    "Points add झाले नाहीत.",
+                    "error"
+                );
+
+            }
+
+        }
+
+        catch (error) {
+
+            console.error(
+                "MODAL ADD POINTS ERROR:",
+                error
+            );
+
+
+            showToast(
+                "Points add करताना server error आला.",
+                "error"
+            );
+
+        }
+
+        finally {
+
+            confirmAddPoint.disabled =
+                false;
+
+            confirmAddPoint.textContent =
+                "+ Add Points";
+
+        }
+
+    }
+);
+
+
+
+/* ============================================================
+   LOAD WALLET REQUESTS
+============================================================ */
+
+async function loadWalletRequests() {
+
+    try {
+
+        const result =
+            await api(
+                "/api/admin/wallet-requests"
+            );
+
+
+        if (
+            result.response.ok &&
+            result.data.success
+        ) {
+
+            walletRequests =
+                result.data.requests || [];
+
+
+            renderWalletRequests();
+
+            updatePendingCount();
+
+        }
+
+        else {
+
+            walletRequests = [];
+
+            renderWalletRequests();
+
+            pendingRequests.textContent =
+                "0";
+
+        }
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "REQUESTS ERROR:",
+            error
+        );
+
+
+        showToast(
+            "Payment Requests load झाल्या नाहीत.",
+            "error"
+        );
+
+    }
+
+}
+
+
+
+/* ============================================================
+   RENDER WALLET REQUESTS
+============================================================ */
+
+function renderWalletRequests() {
+
+    const search =
+        requestSearch
+            .value
+            .trim()
+            .toLowerCase();
+
+
+    const filtered =
+        walletRequests.filter(
+            request => {
+
+                return (
+
+                    String(
+                        request.id
+                    )
+                    .toLowerCase()
+                    .includes(search)
+
+                    ||
+
+                    String(
+                        request.user_id
+                    )
+                    .toLowerCase()
+                    .includes(search)
+
+                    ||
+
+                    String(
+                        request.mobile
+                    )
+                    .toLowerCase()
+                    .includes(search)
+
+                    ||
+
+                    String(
+                        request.utr
+                    )
+                    .toLowerCase()
+                    .includes(search)
+
+                    ||
+
+                    String(
+                        request.status
+                    )
+                    .toLowerCase()
+                    .includes(search)
+
+                );
+
+            }
+        );
+
+
+    if (
+        filtered.length === 0
+    ) {
+
+        requestsTableBody.innerHTML = `
+
+            <tr>
+
+                <td
+                    colspan="9"
+                    class="empty"
+                >
+                    कोणतीही Wallet / Payment Request नाही.
+                </td>
+
+            </tr>
+
+        `;
+
+        return;
+
+    }
+
+
+    requestsTableBody.innerHTML =
+
+        filtered.map(
+            request => {
+
+                const status =
+                    String(
+                        request.status || ""
+                    ).toLowerCase();
+
+
+                let statusClass =
+                    "status-pending";
+
+
+                if (
+                    status === "approved"
+                ) {
+
+                    statusClass =
+                        "status-approved";
+
+                }
+
+
+                if (
+                    status === "rejected"
+                ) {
+
+                    statusClass =
+                        "status-rejected";
+
+                }
+
+
+                let actionHtml =
+
+                    `<span style="color:#6b7d91;">
+                        Completed
+                    </span>`;
+
+
+                if (
+                    status === "pending"
+                ) {
+
+                    actionHtml = `
+
+                        <button
+                            class="action-button approve-button"
+                            onclick="approveRequest(${Number(request.id)})"
+                        >
+                            Approve
+                        </button>
+
+
+                        <button
+                            class="action-button reject-button"
+                            onclick="rejectRequest(${Number(request.id)})"
+                        >
+                            Reject
+                        </button>
+
+                    `;
+
+                }
+
+
+                return `
+
+                    <tr>
+
+                        <td>
+                            ${escapeHtml(
+                                request.id
+                            )}
+                        </td>
+
+
+                        <td>
+                            ${escapeHtml(
+                                request.user_id
+                            )}
+                        </td>
+
+
+                        <td>
+                            ${escapeHtml(
+                                request.mobile
+                            )}
+                        </td>
+
+
+                        <td>
+
+                            <strong>
+                                ₹${Number(
+                                    request.amount || 0
+                                )}
+                            </strong>
+
+                        </td>
+
+
+                        <td>
+                            ${escapeHtml(
+                                request.utr
+                            )}
+                        </td>
+
+
+                        <td>
+
+                            <span
+                                class="status ${statusClass}"
+                            >
+                                ${escapeHtml(
+                                    status.toUpperCase()
+                                )}
+                            </span>
+
+                        </td>
+
+
+                        <td>
+                            ${formatDate(
+                                request.created_at
+                            )}
+                        </td>
+
+
+                        <td>
+                            ${formatDate(
+                                request.verified_at
+                            )}
+                        </td>
+
+
+                        <td>
+                            ${actionHtml}
+                        </td>
+
+                    </tr>
+
+                `;
+
+            }
+        )
+        .join("");
+
+}
+
+
+
+/* ============================================================
+   PENDING COUNT
+============================================================ */
+
+async function updatePendingCount() {
+
+    try {
+
+        const result =
+            await api(
+                "/api/admin/wallet-requests/pending-count"
+            );
+
+
+        if (
+            result.response.ok &&
+            result.data.success
+        ) {
+
+            pendingRequests.textContent =
+                Number(
+                    result.data.count || 0
+                );
+
+        }
+
+        else {
+
+            const count =
+                walletRequests.filter(
+                    item =>
+                        item.status ===
+                        "pending"
+                ).length;
+
+
+            pendingRequests.textContent =
+                count;
+
+        }
+
+    }
+
+    catch (error) {
+
+        const count =
+            walletRequests.filter(
+                item =>
+                    item.status ===
+                    "pending"
+            ).length;
+
+
+        pendingRequests.textContent =
+            count;
+
+    }
+
+}
+
+
+
+/* ============================================================
+   OLD MANUAL ADD POINTS
+============================================================ */
+
+addPointsForm.addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+
+        const userId =
+            Number(
+                customerIdInput.value
+            );
+
+
+        const points =
+            Number(
+                pointsInput.value
+            );
+
+
+        if (
+            !Number.isInteger(userId) ||
+            userId <= 0
+        ) {
+
+            showToast(
+                "योग्य Customer ID द्या.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        if (
+            !Number.isInteger(points) ||
+            points <= 0
+        ) {
+
+            showToast(
+                "योग्य Points द्या.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        try {
+
+            const result =
+                await api(
+                    "/api/admin/add-points",
+                    {
+                        method: "POST",
+
+                        body:
+                            JSON.stringify({
+
+                                userId:
+                                    userId,
+
+                                points:
+                                    points
+
+                            })
+
+                    }
+                );
+
+
+            if (
+                result.response.ok &&
+                result.data.success
+            ) {
+
+                showToast(
+                    `${points} Points Customer ${userId} च्या wallet मध्ये add झाले.`,
+                    "success"
+                );
+
+
+                customerIdInput.value =
+                    "";
+
+                pointsInput.value =
+                    "";
+
+
+                await loadCustomers();
+
+            }
+
+            else {
+
+                showToast(
+                    result.data.message ||
+                    "Points add झाले नाहीत.",
+                    "error"
+                );
+
+            }
+
+        }
+
+        catch (error) {
+
+            console.error(
+                error
+            );
+
+
+            showToast(
+                "Server error आला.",
+                "error"
+            );
+
+        }
+
+    }
+);
+
+
+
+/* ============================================================
+   APPROVE REQUEST
+============================================================ */
+
+async function approveRequest(
+    requestId
+) {
+
+    const request =
+        walletRequests.find(
+            item =>
+                Number(item.id) ===
+                Number(requestId)
+        );
+
+
+    if (!request) {
+
+        showToast(
+            "Request सापडली नाही.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    if (
+        request.status !==
+        "pending"
+    ) {
+
+        showToast(
+            "ही Request आधीच process झाली आहे.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    const confirmApprove =
+        confirm(
+            `Request #${requestId}\n\n₹${request.amount} Customer ID ${request.user_id} च्या wallet मध्ये add करायचे आहेत का?`
+        );
+
+
+    if (
+        !confirmApprove
+    ) {
+
+        return;
+
+    }
+
+
+    try {
+
+        const result =
+            await api(
+                `/api/admin/wallet-requests/${requestId}/approve`,
+                {
+                    method: "POST",
+
+                    body:
+                        JSON.stringify({})
+                }
+            );
+
+
+        if (
+            result.response.ok &&
+            result.data.success
+        ) {
+
+            showToast(
+                `₹${result.data.amount} wallet मध्ये successfully add झाले.`,
+                "success"
+            );
+
+
+            await loadWalletRequests();
+
+            await loadCustomers();
+
+            await updatePendingCount();
+
+        }
+
+        else {
+
+            showToast(
+                result.data.message ||
+                "Request approve झाली नाही.",
+                "error"
+            );
+
+
+            await loadWalletRequests();
+
+        }
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "APPROVE ERROR:",
+            error
+        );
+
+
+        showToast(
+            "Approve करताना server error आला.",
+            "error"
+        );
+
+    }
+
+}
+
+
+
+/* ============================================================
+   REJECT REQUEST
+============================================================ */
+
+async function rejectRequest(
+    requestId
+) {
+
+    const request =
+        walletRequests.find(
+            item =>
+                Number(item.id) ===
+                Number(requestId)
+        );
+
+
+    if (!request) {
+
+        showToast(
+            "Request सापडली नाही.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    const confirmReject =
+        confirm(
+            `Request #${requestId} reject करायची आहे का?`
+        );
+
+
+    if (
+        !confirmReject
+    ) {
+
+        return;
+
+    }
+
+
+    try {
+
+        const result =
+            await api(
+                `/api/admin/wallet-requests/${requestId}/reject`,
+                {
+                    method: "POST",
+
+                    body:
+                        JSON.stringify({})
+                }
+            );
+
+
+        if (
+            result.response.ok &&
+            result.data.success
+        ) {
+
+            showToast(
+                "Wallet Request reject केली.",
+                "success"
+            );
+
+
+            await loadWalletRequests();
+
+            await updatePendingCount();
+
+        }
+
+        else {
+
+            showToast(
+                result.data.message ||
+                "Request reject झाली नाही.",
+                "error"
+            );
+
+
+            await loadWalletRequests();
+
+        }
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "REJECT ERROR:",
+            error
+        );
+
+
+        showToast(
+            "Reject करताना server error आला.",
+            "error"
+        );
+
+    }
+
+}
+
+
+
+/* ============================================================
+   VIEW CUSTOMER
+============================================================ */
+
+async function viewCustomer(
+    userId
+) {
+
+    try {
+
+        const result =
+            await api(
+                `/api/admin/users/${userId}`
+            );
+
+
+        if (
+            result.response.ok &&
+            result.data.success
+        ) {
+
+            const user =
+                result.data.user;
+
+
+            customerDetails.innerHTML = `
+
+                <div class="detail-row">
+
+                    <div class="detail-label">
+                        Customer ID
+                    </div>
+
+                    <div class="detail-value">
+                        ${escapeHtml(
+                            user.id
+                        )}
+                    </div>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <div class="detail-label">
+                        Mobile
+                    </div>
+
+                    <div class="detail-value">
+                        ${escapeHtml(
+                            user.mobile
+                        )}
+                    </div>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <div class="detail-label">
+                        Wallet Points
+                    </div>
+
+                    <div class="detail-value">
+                        ${Number(
+                            user.wallet || 0
+                        )}
+                    </div>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <div class="detail-label">
+                        Created
+                    </div>
+
+                    <div class="detail-value">
+                        ${formatDate(
+                            user.created_at
+                        )}
+                    </div>
+
+                </div>
+
+            `;
+
+
+            customerModal.style.display =
+                "flex";
+
+        }
+
+        else {
+
+            showToast(
+                result.data.message ||
+                "Customer details मिळाले नाहीत.",
+                "error"
+            );
+
+        }
+
+    }
+
+    catch (error) {
+
+        console.error(
+            error
+        );
+
+
+        showToast(
+            "Customer details load करताना error आला.",
+            "error"
+        );
+
+    }
+
+}
+
+
+
+/* ============================================================
+   CLOSE CUSTOMER MODAL
+============================================================ */
+
+closeModal.addEventListener(
+    "click",
+    function() {
+
+        customerModal.style.display =
+            "none";
+
+    }
+);
+
+
+customerModal.addEventListener(
+    "click",
+    function(event) {
+
+        if (
+            event.target ===
+            customerModal
+        ) {
+
+            customerModal.style.display =
+                "none";
+
+        }
+
+    }
+);
+
+
+
+/* ============================================================
+   LOGOUT
+============================================================ */
+
+logoutButton.addEventListener(
+    "click",
+    async function() {
+
+        try {
+
+            const result =
+                await api(
+                    "/api/admin/logout",
+                    {
+                        method: "POST",
+
+                        body:
+                            JSON.stringify({})
+                    }
+                );
+
+
+            if (
+                result.data.success
+            ) {
+
+                showToast(
+                    "Admin Logout झाले.",
+                    "success"
+                );
+
+
+                setTimeout(
+                    () => {
+
+                        window.location.href =
+                            "/admin/";
+
+                    },
+                    500
+                );
+
+            }
+
+            else {
+
+                showToast(
+                    result.data.message ||
+                    "Logout झाले नाही.",
+                    "error"
+                );
+
+            }
+
+        }
+
+        catch (error) {
+
+            console.error(
+                error
+            );
+
+
+            window.location.href =
+                "/admin/";
+
+        }
+
+    }
+);
+
+
+
+/* ============================================================
+   SEARCH EVENTS
+============================================================ */
+
+customerSearch.addEventListener(
+    "input",
+    renderCustomers
+);
+
+
+requestSearch.addEventListener(
+    "input",
+    renderWalletRequests
+);
+
+
+
+/* ============================================================
+   REFRESH CUSTOMERS
+============================================================ */
+
+document
+    .getElementById(
+        "refreshCustomers"
+    )
+    .addEventListener(
+        "click",
+        async function() {
+
+            await loadCustomers();
+
+
+            showToast(
+                "Customers refresh झाले.",
+                "success"
+            );
+
+        }
+    );
+
+
+
+/* ============================================================
+   REFRESH REQUESTS
+============================================================ */
+
+document
+    .getElementById(
+        "refreshRequests"
+    )
+    .addEventListener(
+        "click",
+        async function() {
+
+            await loadWalletRequests();
+
+            await updatePendingCount();
+
+
+            showToast(
+                "Wallet Requests refresh झाल्या.",
+                "success"
+            );
+
+        }
+    );
+
+
+
+/* ============================================================
+   AUTO REFRESH
+============================================================ */
+
+setInterval(
+    async function() {
+
+        if (
+            adminPanel.style.display !==
+            "none"
+        ) {
+
+            try {
+
+                await loadWalletRequests();
+
+                await updatePendingCount();
+
+            }
+
+            catch (error) {
+
+                console.error(
+                    error
+                );
+
+            }
+
+        }
+
+    },
+    5000
+);
+
+
+
+/* ============================================================
+   ESCAPE HTML
+============================================================ */
+
+function escapeHtml(
+    value
+) {
+
+    if (
+        value === null ||
+        value === undefined
+    ) {
+
+        return "";
+
+    }
+
+
+    return String(value)
+
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+
+        .replace(
+            /</g,
+            "&lt;"
+        )
+
+        .replace(
+            />/g,
+            "&gt;"
+        )
+
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+
+
+/* ============================================================
+   ESCAPE JAVASCRIPT STRING
+============================================================ */
+
+function escapeJs(
+    value
+) {
+
+    if (
+        value === null ||
+        value === undefined
+    ) {
+
+        return "";
+
+    }
+
+
+    return String(value)
+
+        .replace(
+            /\\/g,
+            "\\\\"
+        )
+
+        .replace(
+            /'/g,
+            "\\'"
+        )
+
+        .replace(
+            /"/g,
+            '\\"'
+        )
+
+        .replace(
+            /\r?\n/g,
+            "\\n"
+        );
+
+}
+
+
+
+/* ============================================================
+   START
+============================================================ */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        checkAdminLogin();
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>
