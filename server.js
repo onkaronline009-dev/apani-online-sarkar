@@ -5,6 +5,7 @@
 // FARMER ID PDF DOWNLOAD PAYMENT
 // LIVE DEVELOPMENT MODE
 // AUTO HTML / CSS / JS RELOAD
+// RENDER DEPLOYMENT READY
 // ============================================================
 
 const express = require("express");
@@ -16,15 +17,37 @@ const fs = require("fs");
 
 const app = express();
 
-const PORT = 3000;
+
+// ============================================================
+// SERVER CONFIGURATION
+// ============================================================
+
+// Render PORT automatically provides PORT.
+// Local computer वर 3000 वापरेल.
+const PORT = Number(
+    process.env.PORT || 3000
+);
+
+// Render ला बाहेरून access करण्यासाठी
+// 0.0.0.0 वर listen करणे आवश्यक आहे.
+const HOST = "0.0.0.0";
+
+const IS_PRODUCTION =
+    process.env.NODE_ENV === "production";
 
 const ROOT_DIR = __dirname;
 
 const PUBLIC_DIR =
-    path.join(ROOT_DIR, "public");
+    path.join(
+        ROOT_DIR,
+        "public"
+    );
 
 const DB_PATH =
-    path.join(ROOT_DIR, "apani-online.db");
+    path.join(
+        ROOT_DIR,
+        "apani-online.db"
+    );
 
 
 // ============================================================
@@ -301,11 +324,24 @@ app.use(
 // SESSION
 // ============================================================
 
+// Local = secure false
+// Render HTTPS = secure true
+const SESSION_SECURE =
+    IS_PRODUCTION;
+
+
+app.set(
+    "trust proxy",
+    1
+);
+
+
 app.use(
     session({
 
         secret:
-            "APANI_ONLINE_SARKAR_SECRET_2026",
+            process.env.SESSION_SECRET ||
+            "APANI_ONLINE_SARKAR_SECRET_2026_CHANGE_ME",
 
         resave: false,
 
@@ -317,7 +353,8 @@ app.use(
 
             sameSite: "lax",
 
-            secure: false,
+            secure:
+                SESSION_SECURE,
 
             maxAge:
                 24 * 60 * 60 * 1000
@@ -438,6 +475,15 @@ app.get(
     "/__live-reload",
     (req, res) => {
 
+        // Production Render वर live reload आवश्यक नाही.
+        // त्यामुळे connection बंद.
+        if (IS_PRODUCTION) {
+
+            return res.status(404).end();
+
+        }
+
+
         res.setHeader(
             "Content-Type",
             "text/event-stream"
@@ -468,6 +514,7 @@ app.get(
             res
         );
 
+
         const keepAlive =
             setInterval(
                 () => {
@@ -494,6 +541,7 @@ app.get(
                 },
                 15000
             );
+
 
         req.on(
             "close",
@@ -522,6 +570,13 @@ app.get(
     "/__live-reload.js",
     (req, res) => {
 
+        if (IS_PRODUCTION) {
+
+            return res.status(404).end();
+
+        }
+
+
         res.setHeader(
             "Content-Type",
             "application/javascript; charset=utf-8"
@@ -531,6 +586,7 @@ app.get(
             "Cache-Control",
             "no-store, no-cache, must-revalidate"
         );
+
 
         res.send(`
 
@@ -555,6 +611,7 @@ app.get(
             "/__live-reload"
         );
 
+
     live.onopen =
         function () {
 
@@ -563,6 +620,7 @@ app.get(
             );
 
         };
+
 
     live.onmessage =
         function (event) {
@@ -578,6 +636,7 @@ app.get(
                     "CHANGE DETECTED - PAGE RELOADING"
                 );
 
+
                 setTimeout(
                     function () {
 
@@ -590,6 +649,7 @@ app.get(
             }
 
         };
+
 
     live.onerror =
         function () {
@@ -627,6 +687,7 @@ function sendHtmlFile(
 
             return res.status(404).send(`
 <!DOCTYPE html>
+
 <html lang="mr">
 
 <head>
@@ -741,10 +802,11 @@ Page उपलब्ध नाही.
 
 
         // ----------------------------------------------------
-        // LIVE RELOAD SCRIPT
+        // LIVE RELOAD ONLY IN DEVELOPMENT
         // ----------------------------------------------------
 
         if (
+            !IS_PRODUCTION &&
             !html.includes(
                 "/__live-reload.js"
             )
@@ -874,12 +936,6 @@ app.get(
 
 // ============================================================
 // REGISTER PAGE
-// ============================================================
-// IMPORTANT:
-// Actual registration file is:
-// public/register/register.html
-//
-// Therefore /register/ will open register.html.
 // ============================================================
 
 app.get(
@@ -1829,9 +1885,11 @@ app.post(
                             SET wallet =
                                 wallet - ?
                             WHERE id = ?
+                            AND wallet >= ?
                         `).run(
                             service.cost,
-                            user.id
+                            user.id,
+                            service.cost
                         );
 
 
@@ -3395,6 +3453,10 @@ app.get(
 // FILE WATCHER
 // ============================================================
 
+// IMPORTANT:
+// Render/Production वर fs.watch चालवायची गरज नाही.
+// त्यामुळे development मध्येच watcher सुरू होईल.
+
 let reloadTimer =
     null;
 
@@ -3435,6 +3497,17 @@ function notifyLiveReload() {
 
 
 function startFileWatcher() {
+
+    if (IS_PRODUCTION) {
+
+        console.log(
+            "LIVE FILE WATCHER: DISABLED IN PRODUCTION"
+        );
+
+        return;
+
+    }
+
 
     if (
         !fs.existsSync(
@@ -3703,8 +3776,6 @@ a {
 ← Home Page
 </a>
 
-<script src="/__live-reload.js"></script>
-
 </body>
 
 </html>
@@ -3722,6 +3793,7 @@ a {
 const server =
     app.listen(
         PORT,
+        HOST,
         () => {
 
             console.log("");
@@ -3739,7 +3811,15 @@ const server =
             );
 
             console.log(
-                `Server Started: http://localhost:${PORT}`
+                `Server Started on Port: ${PORT}`
+            );
+
+            console.log(
+                `Environment: ${
+                    IS_PRODUCTION
+                        ? "PRODUCTION"
+                        : "DEVELOPMENT"
+                }`
             );
 
             console.log(
@@ -3763,24 +3843,43 @@ const server =
             );
 
             console.log(
-                "Admin Username: admin"
+                "================================================"
             );
 
-            console.log(
-                "Admin Password: admin123"
-            );
+            if (!IS_PRODUCTION) {
+
+                console.log(
+                    "Admin Username: admin"
+                );
+
+                console.log(
+                    "Admin Password: admin123"
+                );
+
+            }
 
             console.log(
                 "================================================"
             );
 
-            console.log(
-                "LIVE RELOAD: ACTIVE"
-            );
+            if (IS_PRODUCTION) {
 
-            console.log(
-                "HTML / CSS / JS changes will auto-refresh."
-            );
+                console.log(
+                    "LIVE RELOAD: DISABLED IN PRODUCTION"
+                );
+
+            }
+            else {
+
+                console.log(
+                    "LIVE RELOAD: ACTIVE"
+                );
+
+                console.log(
+                    "HTML / CSS / JS changes will auto-refresh."
+                );
+
+            }
 
             console.log(
                 "================================================"
