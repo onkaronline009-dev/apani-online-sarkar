@@ -1,1524 +1,477 @@
-/* ============================================================
-   APANI ONLINE SARKAR
-   FARMER ID CARD
-   COMPLETE SCRIPT
-============================================================ */
+/* =========================================================
+   FARMER ID CARD SCRIPT
+========================================================= */
 
+document.addEventListener("DOMContentLoaded", function(){
 
-/* ============================================================
-   PAGE LOAD
-============================================================ */
+    const $ = id => document.getElementById(id);
 
-document.addEventListener("DOMContentLoaded", function () {
+    /* =====================================================
+       LIVE TEXT UPDATE
+    ===================================================== */
 
+    const fields = [
+        ["name","showName"],
+        ["gender","showGender"],
+        ["dob","showDob"],
+        ["caste","showCaste"],
+        ["areaType","showArea"],
+        ["aadhaar","showAadhaar"],
+        ["farmerId","showFarmerId"],
+        ["address","showAddress"]
+    ];
 
-    const inputs =
-        document.querySelectorAll(
-            "#farmerForm input, #farmerForm select, #farmerForm textarea"
-        );
+    fields.forEach(function(pair){
 
+        const input = $(pair[0]);
+        const output = $(pair[1]);
 
-    inputs.forEach(function (input) {
+        if(!input || !output) return;
 
-        input.addEventListener(
-            "input",
-            updateCard
-        );
+        input.addEventListener("input", function(){
+            output.textContent = input.value;
+        });
 
-
-        input.addEventListener(
-            "change",
-            updateCard
-        );
-
+        output.textContent = input.value;
     });
 
 
-
-    /* ========================================================
+    /* =====================================================
        PHOTO
-    ======================================================== */
+    ===================================================== */
 
-    const photoInput =
-        document.getElementById("photo");
+    $("photo").addEventListener("change", function(e){
 
+        const file = e.target.files[0];
 
-    if (photoInput) {
+        if(!file) return;
 
-        photoInput.addEventListener(
-            "change",
-            function () {
+        const reader = new FileReader();
 
+        reader.onload = function(event){
 
-                const file =
-                    this.files[0];
+            $("cardPhoto").src = event.target.result;
 
+        };
 
-                if (!file) {
-                    return;
-                }
-
-
-                if (!file.type.startsWith("image/")) {
-
-                    alert(
-                        "कृपया image photo निवडा."
-                    );
-
-                    this.value = "";
-
-                    return;
-
-                }
-
-
-                const reader =
-                    new FileReader();
-
-
-                reader.onload =
-                    function (event) {
-
-
-                        const image =
-                            event.target.result;
-
-
-                        const photoPreview =
-                            document.getElementById(
-                                "photoPreview"
-                            );
-
-
-                        const photoPlaceholder =
-                            document.getElementById(
-                                "photoPlaceholder"
-                            );
-
-
-                        const cardPhoto =
-                            document.getElementById(
-                                "cardPhoto"
-                            );
-
-
-                        if (photoPreview) {
-
-                            photoPreview.src =
-                                image;
-
-                            photoPreview.style.display =
-                                "block";
-
-                        }
-
-
-                        if (photoPlaceholder) {
-
-                            photoPlaceholder.style.display =
-                                "none";
-
-                        }
-
-
-                        if (cardPhoto) {
-
-                            cardPhoto.src =
-                                image;
-
-                            cardPhoto.style.display =
-                                "block";
-
-                        }
-
-                    };
-
-
-                reader.readAsDataURL(file);
-
-            }
-        );
-
-    }
-
-
-
-    updateCard();
-
-});
-
-
-
-/* ============================================================
-   GET VALUE
-============================================================ */
-
-function getValue(id) {
-
-    const element =
-        document.getElementById(id);
-
-
-    if (!element) {
-        return "";
-    }
-
-
-    return element.value.trim();
-}
-
-
-
-/* ============================================================
-   SET TEXT
-============================================================ */
-
-function setText(id, value) {
-
-    const element =
-        document.getElementById(id);
-
-
-    if (!element) {
-        return;
-    }
-
-
-    element.textContent =
-        value || "—";
-}
-
-
-
-/* ============================================================
-   DATE FORMAT
-============================================================ */
-
-function formatDate(dateValue) {
-
-    if (!dateValue) {
-        return "—";
-    }
-
-
-    const parts =
-        dateValue.split("-");
-
-
-    if (parts.length !== 3) {
-        return dateValue;
-    }
-
-
-    return (
-        parts[2] +
-        "/" +
-        parts[1] +
-        "/" +
-        parts[0]
-    );
-}
-
-
-
-/* ============================================================
-   TODAY
-============================================================ */
-
-function getTodayDate() {
-
-    const today =
-        new Date();
-
-
-    const day =
-        String(
-            today.getDate()
-        ).padStart(2, "0");
-
-
-    const month =
-        String(
-            today.getMonth() + 1
-        ).padStart(2, "0");
-
-
-    const year =
-        today.getFullYear();
-
-
-    return (
-        day +
-        "/" +
-        month +
-        "/" +
-        year
-    );
-}
-
-
-
-/* ============================================================
-   ADD LAND
-============================================================ */
-
-function addLand() {
-
-    const landRows =
-        document.getElementById(
-            "landRows"
-        );
-
-
-    if (!landRows) {
-        return;
-    }
-
-
-    const row =
-        document.createElement(
-            "div"
-        );
-
-
-    row.className =
-        "land-row";
-
-
-    row.innerHTML = `
-
-        <div class="input-box">
-
-            <label>
-                Khata
-            </label>
-
-            <input
-                type="text"
-                class="khata-input"
-                placeholder="उदा. 243">
-
-        </div>
-
-
-        <div class="input-box">
-
-            <label>
-                Khasra
-            </label>
-
-            <input
-                type="text"
-                class="khasra-input"
-                placeholder="उदा. 78">
-
-        </div>
-
-
-        <div class="input-box">
-
-            <label>
-                Area
-            </label>
-
-            <input
-                type="text"
-                class="land-area-input"
-                placeholder="उदा. 0.2 Ha">
-
-        </div>
-
-
-        <button
-            type="button"
-            class="remove-land"
-            onclick="removeLand(this)">
-
-            ✕
-
-        </button>
-
-    `;
-
-
-    landRows.appendChild(row);
-
-
-
-    /* नवीन row च्या input ला LIVE UPDATE */
-
-    row.querySelectorAll(
-        "input"
-    ).forEach(function (input) {
-
-
-        input.addEventListener(
-            "input",
-            updateCard
-        );
-
-
-        input.addEventListener(
-            "change",
-            updateCard
-        );
+        reader.readAsDataURL(file);
 
     });
 
 
-    updateCard();
-}
+    /* =====================================================
+       QR CODE
+    ===================================================== */
 
+    function createQR(){
 
+        const qr = $("qrcode");
 
-/* ============================================================
-   REMOVE LAND
-============================================================ */
+        qr.innerHTML = "";
 
-function removeLand(button) {
+        const farmerId =
+            $("farmerId").value.trim();
 
-    const row =
-        button.closest(
-            ".land-row"
-        );
+        const aadhaar =
+            $("aadhaar").value.trim();
 
+        const name =
+            $("name").value.trim();
 
-    if (!row) {
-        return;
+        const qrText =
+            "Farmer ID: " +
+            farmerId +
+            "\nName: " +
+            name +
+            "\nAadhaar: " +
+            aadhaar;
+
+        new QRCode(qr,{
+            text:qrText,
+            width:82,
+            height:82,
+            correctLevel:QRCode.CorrectLevel.M
+        });
     }
 
-
-    row.remove();
-
-
-    updateCard();
-}
+    createQR();
 
 
+    ["farmerId","aadhaar","name"].forEach(function(id){
 
-/* ============================================================
-   GET ALL LAND DATA
-============================================================ */
-
-function getLandData() {
-
-    const rows =
-        document.querySelectorAll(
-            "#landRows .land-row"
-        );
-
-
-    const data = [];
-
-
-    rows.forEach(function (row) {
-
-
-        const khataInput =
-            row.querySelector(
-                ".khata-input"
-            );
-
-
-        const khasraInput =
-            row.querySelector(
-                ".khasra-input"
-            );
-
-
-        const areaInput =
-            row.querySelector(
-                ".land-area-input"
-            );
-
-
-        const khata =
-            khataInput
-                ? khataInput.value.trim()
-                : "";
-
-
-        const khasra =
-            khasraInput
-                ? khasraInput.value.trim()
-                : "";
-
-
-        const area =
-            areaInput
-                ? areaInput.value.trim()
-                : "";
-
-
-
-        /*
-           पूर्ण रिकामी row Back table मध्ये
-           दाखवायची नाही.
-        */
-
-        if (
-            khata ||
-            khasra ||
-            area
-        ) {
-
-            data.push({
-
-                khata:
-                    khata,
-
-                khasra:
-                    khasra,
-
-                area:
-                    area
-
-            });
-
-        }
+        $(id).addEventListener("input",createQR);
 
     });
 
 
-    return data;
-}
+    /* =====================================================
+       LAND
+    ===================================================== */
 
+    const lands = $("lands");
 
+    function updateLandTable(){
 
-/* ============================================================
-   UPDATE BACK LAND TABLE
-============================================================ */
+        const table =
+            $("landTable");
 
-function updateBackLandTable() {
+        table.innerHTML = "";
 
-    const tbody =
-        document.getElementById(
-            "backLandTableBody"
-        );
+        const rows =
+            document.querySelectorAll(".land-row");
 
+        rows.forEach(function(row){
 
-    if (!tbody) {
-        return;
-    }
+            const khata =
+                row.querySelector(".khata").value.trim();
 
+            const khasra =
+                row.querySelector(".khasra").value.trim();
 
-    /*
-       आधीच्या सर्व rows delete
-    */
+            const area =
+                row.querySelector(".landArea").value.trim();
 
-    tbody.innerHTML = "";
+            const tr =
+                document.createElement("tr");
 
+            tr.innerHTML = `
+                <td>${escapeHtml(khata)}</td>
+                <td>${escapeHtml(khasra)}</td>
+                <td>${escapeHtml(area)}</td>
+            `;
 
-
-    const landData =
-        getLandData();
-
-
-
-    /*
-       फक्त actual भरलेली जमीन
-       table मध्ये तयार होईल.
-    */
-
-    landData.forEach(function (land) {
-
-
-        const tr =
-            document.createElement(
-                "tr"
-            );
-
-
-        const tdKhata =
-            document.createElement(
-                "td"
-            );
-
-
-        const tdKhasra =
-            document.createElement(
-                "td"
-            );
-
-
-        const tdArea =
-            document.createElement(
-                "td"
-            );
-
-
-
-        tdKhata.textContent =
-            land.khata;
-
-
-        tdKhasra.textContent =
-            land.khasra;
-
-
-        tdArea.textContent =
-            land.area;
-
-
-
-        tr.appendChild(
-            tdKhata
-        );
-
-
-        tr.appendChild(
-            tdKhasra
-        );
-
-
-        tr.appendChild(
-            tdArea
-        );
-
-
-        tbody.appendChild(
-            tr
-        );
-
-    });
-
-}
-
-
-
-/* ============================================================
-   UPDATE CARD
-============================================================ */
-
-function updateCard() {
-
-
-    /* ========================================================
-       PERSONAL
-    ======================================================== */
-
-    const farmerId =
-        getValue("farmerId");
-
-
-    const name =
-        getValue("name");
-
-
-    const nameEnglish =
-        getValue("nameEnglish");
-
-
-    const gender =
-        getValue("gender");
-
-
-    const dob =
-        getValue("dob");
-
-
-    const caste =
-        getValue("caste");
-
-
-    const area =
-        getValue("area");
-
-
-    const aadhaar =
-        getValue("aadhaar");
-
-
-    const approvalDate =
-        getValue("approvalDate");
-
-
-
-    /* ========================================================
-       ADDRESS
-    ======================================================== */
-
-    const address =
-        getValue("address");
-
-
-
-    /* ========================================================
-       LOCATION
-    ======================================================== */
-
-    const district =
-        getValue("district");
-
-
-    const taluka =
-        getValue("taluka");
-
-
-    const village =
-        getValue("village");
-
-
-
-    /* ========================================================
-       FRONT
-    ======================================================== */
-
-    setText(
-        "cardName",
-        name
-    );
-
-
-    setText(
-        "cardNameEnglish",
-        nameEnglish
-    );
-
-
-    setText(
-        "cardGender",
-        gender
-    );
-
-
-    setText(
-        "cardDob",
-        formatDate(dob)
-    );
-
-
-    setText(
-        "cardCaste",
-        caste
-    );
-
-
-    setText(
-        "cardArea",
-        area
-    );
-
-
-    setText(
-        "cardAadhaar",
-        aadhaar
-    );
-
-
-    setText(
-        "cardFarmerId",
-        farmerId
-    );
-
-
-    setText(
-        "cardApprovalDate",
-        formatDate(approvalDate)
-    );
-
-
-
-    /* ========================================================
-       BACK ADDRESS
-    ======================================================== */
-
-    setText(
-        "cardAddressValue",
-        address
-    );
-
-
-
-    /* ========================================================
-       BACK LOCATION
-    ======================================================== */
-
-    let locationText = "";
-
-
-    if (district) {
-
-        locationText +=
-            "District: " +
-            district;
-
-    }
-
-
-    if (taluka) {
-
-        if (locationText) {
-
-            locationText +=
-                " | ";
-
-        }
-
-
-        locationText +=
-            "Taluka: " +
-            taluka;
-
-    }
-
-
-    if (village) {
-
-        if (locationText) {
-
-            locationText +=
-                " | ";
-
-        }
-
-
-        locationText +=
-            "Village: " +
-            village;
-
-    }
-
-
-    setText(
-        "cardLocationValue",
-        locationText
-    );
-
-
-
-    /* ========================================================
-       DOWNLOAD DATE
-    ======================================================== */
-
-    setText(
-        "cardDownloadDate",
-        getTodayDate()
-    );
-
-
-
-    /* ========================================================
-       LAND TABLE
-    ======================================================== */
-
-    updateBackLandTable();
-
-
-
-    /* ========================================================
-       QR
-    ======================================================== */
-
-    generateQR(
-        farmerId,
-        name,
-        nameEnglish
-    );
-
-}
-
-
-
-/* ============================================================
-   QR CODE
-============================================================ */
-
-function generateQR(
-    farmerId,
-    name,
-    nameEnglish
-) {
-
-
-    const qrBox =
-        document.getElementById(
-            "qrcode"
-        );
-
-
-    if (!qrBox) {
-        return;
-    }
-
-
-    qrBox.innerHTML = "";
-
-
-    if (!farmerId) {
-        return;
-    }
-
-
-    const qrData =
-        "Farmer ID: " +
-        farmerId +
-        "\nName: " +
-        nameEnglish +
-        "\nMarathi Name: " +
-        name;
-
-
-
-    if (
-        typeof QRCode !==
-        "undefined"
-    ) {
-
-
-        new QRCode(
-            qrBox,
-            {
-
-                text:
-                    qrData,
-
-                width:
-                    220,
-
-                height:
-                    220,
-
-                colorDark:
-                    "#000000",
-
-                colorLight:
-                    "#ffffff",
-
-                correctLevel:
-                    QRCode.CorrectLevel.H
-
-            }
-        );
-
-    }
-
-}
-
-
-
-/* ============================================================
-   PREVIEW
-============================================================ */
-
-function previewCard() {
-
-
-    if (!validateFarmerForm()) {
-        return;
-    }
-
-
-    updateCard();
-
-
-    const section =
-        document.getElementById(
-            "previewSection"
-        );
-
-
-    if (section) {
-
-        section.scrollIntoView({
-
-            behavior:
-                "smooth",
-
-            block:
-                "start"
+            table.appendChild(tr);
 
         });
 
     }
 
-}
 
+    function escapeHtml(value){
 
-
-/* ============================================================
-   VALIDATION
-============================================================ */
-
-function validateFarmerForm() {
-
-
-    const farmerId =
-        getValue("farmerId");
-
-
-    const name =
-        getValue("name");
-
-
-    const nameEnglish =
-        getValue("nameEnglish");
-
-
-    const address =
-        getValue("address");
-
-
-
-    if (!farmerId) {
-
-        alert(
-            "कृपया Farmer ID भरा."
-        );
-
-
-        document
-            .getElementById("farmerId")
-            .focus();
-
-
-        return false;
+        return String(value)
+            .replace(/&/g,"&amp;")
+            .replace(/</g,"&lt;")
+            .replace(/>/g,"&gt;")
+            .replace(/"/g,"&quot;")
+            .replace(/'/g,"&#039;");
 
     }
 
 
-
-    if (!name) {
-
-        alert(
-            "कृपया नाव (मराठी) भरा."
-        );
-
-
-        document
-            .getElementById("name")
-            .focus();
-
-
-        return false;
-
-    }
-
-
-
-    if (!nameEnglish) {
-
-        alert(
-            "कृपया Name (English) भरा."
-        );
-
-
-        document
-            .getElementById("nameEnglish")
-            .focus();
-
-
-        return false;
-
-    }
-
-
-
-    if (!address) {
-
-        alert(
-            "कृपया Address भरा."
-        );
-
-
-        document
-            .getElementById("address")
-            .focus();
-
-
-        return false;
-
-    }
-
-
-
-    return true;
-
-}
-
-
-
-/* ============================================================
-   WAIT FOR IMAGES
-============================================================ */
-
-function waitForImages(container) {
-
-
-    const images =
-        container.querySelectorAll(
-            "img"
-        );
-
-
-    const promises = [];
-
-
-    images.forEach(function (img) {
-
-
-        if (img.complete) {
-            return;
-        }
-
-
-        promises.push(
-
-            new Promise(function (resolve) {
-
-                img.onload =
-                    resolve;
-
-                img.onerror =
-                    resolve;
-
-            })
-
-        );
-
-    });
-
-
-    return Promise.all(
-        promises
-    );
-
-}
-
-
-
-/* ============================================================
-   DOWNLOAD PDF
-============================================================ */
-
-async function downloadPDF() {
-
-
-    if (!validateFarmerForm()) {
-        return;
-    }
-
-
-    updateCard();
-
-
-
-    if (
-        typeof html2canvas ===
-        "undefined"
-    ) {
-
-        alert(
-            "PDF library load झालेली नाही. Internet connection तपासा आणि page refresh करा."
-        );
-
-        return;
-
-    }
-
-
-
-    if (
-        !window.jspdf ||
-        !window.jspdf.jsPDF
-    ) {
-
-        alert(
-            "PDF system load झालेला नाही. Page refresh करून पुन्हा प्रयत्न करा."
-        );
-
-        return;
-
-    }
-
-
-
-    const frontCard =
-        document.getElementById(
-            "frontCard"
-        );
-
-
-    const backCard =
-        document.getElementById(
-            "backCard"
-        );
-
-
-    if (!frontCard || !backCard) {
-
-        alert(
-            "Front / Back card सापडले नाही."
-        );
-
-        return;
-
-    }
-
-
-
-    const pdfButton =
-        document.querySelector(
-            ".pdf-button"
-        );
-
-
-    const oldText =
-        pdfButton
-            ? pdfButton.textContent
-            : "";
-
-
-
-    if (pdfButton) {
-
-        pdfButton.disabled =
-            true;
-
-        pdfButton.textContent =
-            "⏳ PDF तयार होत आहे...";
-
-    }
-
-
-
-    try {
-
-
-        await waitForImages(
-            frontCard
-        );
-
-
-        await waitForImages(
-            backCard
-        );
-
-
-
-        const frontCanvas =
-            await html2canvas(
-                frontCard,
-                {
-
-                    scale:
-                        2,
-
-                    useCORS:
-                        true,
-
-                    allowTaint:
-                        false,
-
-                    backgroundColor:
-                        "#ffffff",
-
-                    logging:
-                        false
-
-                }
-            );
-
-
-
-        const backCanvas =
-            await html2canvas(
-                backCard,
-                {
-
-                    scale:
-                        2,
-
-                    useCORS:
-                        true,
-
-                    allowTaint:
-                        false,
-
-                    backgroundColor:
-                        "#ffffff",
-
-                    logging:
-                        false
-
-                }
-            );
-
-
-
-        const {
-            jsPDF
-        } = window.jspdf;
-
-
-
-        const pdf =
-            new jsPDF({
-
-                orientation:
-                    "landscape",
-
-                unit:
-                    "mm",
-
-                format:
-                    "a4",
-
-                compress:
-                    true
+    function attachLandEvents(row){
+
+        row.querySelectorAll("input")
+            .forEach(function(input){
+
+                input.addEventListener(
+                    "input",
+                    updateLandTable
+                );
 
             });
 
 
+        const remove =
+            row.querySelector(".removeLand");
 
-        const pageWidth =
-            pdf.internal.pageSize
-                .getWidth();
+        remove.addEventListener(
+            "click",
+            function(){
 
+                const allRows =
+                    document.querySelectorAll(".land-row");
 
-        const pageHeight =
-            pdf.internal.pageSize
-                .getHeight();
+                if(allRows.length <= 1){
 
+                    row.querySelectorAll("input")
+                        .forEach(function(input){
+                            input.value = "";
+                        });
 
-        const margin =
-            8;
+                }else{
 
+                    row.remove();
 
-        const gap =
-            5;
+                }
 
+                updateLandTable();
 
-        const availableWidth =
-            pageWidth -
-            (
-                margin * 2
-            ) -
-            gap;
-
-
-        const cardWidth =
-            availableWidth / 2;
-
-
-
-        const frontRatio =
-            frontCanvas.height /
-            frontCanvas.width;
-
-
-        const backRatio =
-            backCanvas.height /
-            backCanvas.width;
-
-
-
-        const frontHeight =
-            cardWidth *
-            frontRatio;
-
-
-        const backHeight =
-            cardWidth *
-            backRatio;
-
-
-
-        const cardHeight =
-            Math.max(
-                frontHeight,
-                backHeight
-            );
-
-
-
-        const y =
-            (
-                pageHeight -
-                cardHeight
-            ) / 2;
-
-
-
-        const frontData =
-            frontCanvas.toDataURL(
-                "image/png",
-                1.0
-            );
-
-
-        const backData =
-            backCanvas.toDataURL(
-                "image/png",
-                1.0
-            );
-
-
-
-        pdf.addImage(
-
-            frontData,
-
-            "PNG",
-
-            margin,
-
-            y,
-
-            cardWidth,
-
-            frontHeight,
-
-            undefined,
-
-            "FAST"
-
+            }
         );
 
+    }
 
 
-        pdf.addImage(
-
-            backData,
-
-            "PNG",
-
-            margin +
-            cardWidth +
-            gap,
-
-            y,
-
-            cardWidth,
-
-            backHeight,
-
-            undefined,
-
-            "FAST"
-
-        );
+    document
+        .querySelectorAll(".land-row")
+        .forEach(attachLandEvents);
 
 
+    $("addLand").addEventListener(
+        "click",
+        function(){
 
-        const farmerId =
-            getValue(
-                "farmerId"
-            );
+            const row =
+                document.createElement("div");
+
+            row.className =
+                "land-row";
+
+            row.innerHTML = `
+
+                <input
+                    class="khata"
+                    placeholder="Khata">
+
+                <input
+                    class="khasra"
+                    placeholder="Khasra">
+
+                <input
+                    class="landArea"
+                    placeholder="Area">
+
+                <button
+                    type="button"
+                    class="removeLand">
+                    ×
+                </button>
+
+            `;
+
+            lands.appendChild(row);
+
+            attachLandEvents(row);
+
+            updateLandTable();
+
+        }
+    );
 
 
+    updateLandTable();
 
-        const safeId =
-            farmerId
-                .replace(
-                    /[^a-zA-Z0-9_-]/g,
-                    ""
+
+    /* =====================================================
+       PDF DOWNLOAD
+    ===================================================== */
+
+    $("downloadBtn").addEventListener(
+        "click",
+        downloadPDF
+    );
+
+
+    async function downloadPDF(){
+
+        const message =
+            $("message");
+
+        message.style.color =
+            "#087b2c";
+
+        message.textContent =
+            "PDF तयार होत आहे... कृपया थांबा.";
+
+
+        try{
+
+            /* ---------------------------------------------
+               पहिले wallet/service payment
+            --------------------------------------------- */
+
+            const response =
+                await fetch(
+                    "/api/service/use",
+                    {
+                        method:"POST",
+
+                        headers:{
+                            "Content-Type":
+                                "application/json"
+                        },
+
+                        body:JSON.stringify({
+                            service:"farmer-id"
+                        })
+                    }
                 );
 
 
-
-        const fileName =
-            "Farmer-ID-" +
-            (
-                safeId ||
-                "Card"
-            ) +
-            ".pdf";
+            const result =
+                await response.json();
 
 
+            if(!response.ok || !result.success){
 
-        pdf.save(
-            fileName
-        );
+                if(result.loginRequired){
 
-    }
+                    message.style.color =
+                        "red";
+
+                    message.textContent =
+                        "कृपया आधी Login करा.";
+
+                    setTimeout(function(){
+
+                        window.location.href =
+                            "/login/";
+
+                    },1000);
+
+                    return;
+                }
+
+                throw new Error(
+                    result.message ||
+                    "Service payment failed."
+                );
+
+            }
 
 
-    catch (error) {
+            /* ---------------------------------------------
+               QR पुन्हा तयार
+            --------------------------------------------- */
 
-        console.error(
-            "PDF Error:",
-            error
-        );
-
-
-        alert(
-            "PDF तयार करताना error आला. Browser Console तपासा."
-        );
-
-    }
+            createQR();
 
 
-    finally {
+            /* ---------------------------------------------
+               PDF Card
+            --------------------------------------------- */
 
-        if (pdfButton) {
+            const sheet =
+                $("cardSheet");
 
-            pdfButton.disabled =
-                false;
 
-            pdfButton.textContent =
-                oldText;
+            const canvas =
+                await html2canvas(
+                    sheet,
+                    {
+                        scale:3,
+                        useCORS:true,
+                        allowTaint:true,
+                        backgroundColor:"#ffffff"
+                    }
+                );
+
+
+            const imgData =
+                canvas.toDataURL(
+                    "image/jpeg",
+                    0.95
+                );
+
+
+            const {
+                jsPDF
+            } = window.jspdf;
+
+
+            /*
+              दोन कार्ड एकत्र landscape PDF
+            */
+
+            const pdf =
+                new jsPDF({
+                    orientation:"landscape",
+                    unit:"mm",
+                    format:"a4"
+                });
+
+
+            const pageWidth =
+                pdf.internal.pageSize.getWidth();
+
+            const pageHeight =
+                pdf.internal.pageSize.getHeight();
+
+
+            const margin =
+                10;
+
+            const maxWidth =
+                pageWidth -
+                margin * 2;
+
+            const maxHeight =
+                pageHeight -
+                margin * 2;
+
+
+            const ratio =
+                canvas.width /
+                canvas.height;
+
+
+            let width =
+                maxWidth;
+
+            let height =
+                width / ratio;
+
+
+            if(height > maxHeight){
+
+                height =
+                    maxHeight;
+
+                width =
+                    height * ratio;
+
+            }
+
+
+            const x =
+                (pageWidth - width) / 2;
+
+            const y =
+                (pageHeight - height) / 2;
+
+
+            pdf.addImage(
+                imgData,
+                "JPEG",
+                x,
+                y,
+                width,
+                height
+            );
+
+
+            pdf.save(
+                "Farmer-ID-Card.pdf"
+            );
+
+
+            message.style.color =
+                "#087b2c";
+
+            message.textContent =
+                "PDF Download झाला. " +
+                result.deducted +
+                " Points deduct झाले.";
+
+
+        }catch(error){
+
+            console.error(
+                "FARMER PDF ERROR:",
+                error
+            );
+
+            message.style.color =
+                "red";
+
+            message.textContent =
+                error.message ||
+                "PDF तयार करताना error आला.";
+                
 
         }
 
     }
 
-}
-
-
-
-/* ============================================================
-   PRINT
-============================================================ */
-
-function printCard() {
-
-
-    if (!validateFarmerForm()) {
-        return;
-    }
-
-
-    updateCard();
-
-
-    setTimeout(
-        function () {
-
-            window.print();
-
-        },
-        500
-    );
-
-}
-
-
-
-/* ============================================================
-   FORM SUBMIT
-============================================================ */
-
-const farmerForm =
-    document.getElementById(
-        "farmerForm"
-    );
-
-
-if (farmerForm) {
-
-
-    farmerForm.addEventListener(
-        "submit",
-        function (event) {
-
-
-            event.preventDefault();
-
-
-            previewCard();
-
-        }
-    );
-
-}
+});

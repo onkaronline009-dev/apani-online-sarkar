@@ -1,1218 +1,651 @@
 /* =========================================================
-   APANI ONLINE SARKAR
-   FARMER ID CARD - COMPLETE CSS
-   PHOTO + QR + FRONT/BACK + PDF
+   BASIC
 ========================================================= */
 
-* {
-    box-sizing: border-box;
+*{
+    box-sizing:border-box;
 }
 
-html,
-body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
+body{
+    margin:0;
+    padding:20px;
+    background:#eef3f0;
+    color:#000;
+    font-family:Arial,Helvetica,sans-serif;
 }
 
-body {
-    background: #f5f6f8;
-    color: #111;
-    font-family: Arial, Helvetica, sans-serif;
+.main-container{
+    width:100%;
 }
 
-/* =========================================================
-   MAIN PAGE
-========================================================= */
-
-.page-container {
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 20px;
-}
-
-/* =========================================================
-   TOP HEADER
-========================================================= */
-
-.top-area {
-    background: #fff;
-    border: 1px solid #ddd;
-    border-radius: 12px;
-    padding: 20px;
-    text-align: center;
-    margin-bottom: 20px;
-}
-
-.back-button {
-    display: inline-block;
-    background: #0b3d82;
-    color: #fff;
-    text-decoration: none;
-    padding: 9px 18px;
-    border-radius: 6px;
-    font-size: 14px;
-    font-weight: 600;
-    margin-bottom: 12px;
-}
-
-.back-button:hover {
-    background: #082e63;
-}
-
-.service-label {
-    display: block;
-    color: #f05a28;
-    font-size: 14px;
-    font-weight: 600;
-    margin-bottom: 5px;
-}
-
-.top-area h1 {
-    margin: 0;
-    color: #17418a;
-    font-size: 28px;
-}
-
-.top-area p {
-    margin: 7px 0 0;
-    color: #666;
-    font-size: 14px;
-}
 
 /* =========================================================
    FORM
 ========================================================= */
 
-.form-section {
-    background: #fff;
-    border: 1px solid #ddd;
-    border-radius: 12px;
-    padding: 25px;
-    margin-bottom: 25px;
+.form-box{
+    width:100%;
+    max-width:900px;
+    margin:0 auto 25px;
+    padding:20px;
+    background:#fff;
+    border:1px solid #ddd;
+    border-radius:10px;
 }
 
-.form-title {
-    text-align: center;
-    margin-bottom: 25px;
+.form-box h2{
+    margin:0 0 20px;
+    text-align:center;
 }
 
-.form-title span {
-    color: #f05a28;
-    font-size: 14px;
-    font-weight: 600;
+.form-box h3{
+    margin:18px 0 10px;
 }
 
-.form-title h2 {
-    margin: 5px 0;
-    color: #173f86;
-    font-size: 24px;
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px 20px;
 }
 
-.form-title p {
-    margin: 0;
-    color: #777;
-    font-size: 14px;
+.form-group{
+    width:100%;
+    margin-bottom:12px;
 }
+
+.form-group label{
+    display:block;
+    margin-bottom:5px;
+    font-weight:bold;
+}
+
+.form-group input,
+.form-group textarea,
+.land-row input{
+    width:100%;
+    padding:8px 10px;
+    border:1px solid #aaa;
+    border-radius:4px;
+    font-size:14px;
+}
+
+.form-group textarea{
+    height:65px;
+    resize:vertical;
+}
+
+.land-row{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:10px;
+    margin-bottom:8px;
+}
+
 
 /* =========================================================
-   FORM GROUP
+   CARD SHEET
+   FIXED SIZE - ZOOM मुळे layout बदलणार नाही
 ========================================================= */
 
-.form-group-title {
-    margin-top: 25px;
-    margin-bottom: 15px;
-    padding: 10px 14px;
+#cardSheet{
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    gap:15px;
 
-    background: #f1f6ff;
-    border-left: 4px solid #17418a;
+    width:1095px;
+    min-width:1095px;
+    max-width:1095px;
 
-    color: #17418a;
-    font-size: 17px;
-    font-weight: 700;
+    margin:0 auto;
 
-    border-radius: 5px;
+    transform:none !important;
 }
+
 
 /* =========================================================
-   FORM GRID
+   FARMER CARD - FIXED SIZE
 ========================================================= */
 
-.form-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
+.farmer-card{
+    position:relative;
+
+    width:540px !important;
+    height:320px !important;
+
+    min-width:540px !important;
+    max-width:540px !important;
+
+    min-height:320px !important;
+    max-height:320px !important;
+
+    flex:0 0 540px !important;
+
+    overflow:hidden;
+
+    border-radius:16px;
+
+    border:1px solid #d7d7d7;
+
+    color:#000;
+
+    background-color:#fff;
+
+    background-position:center;
+    background-repeat:no-repeat;
+    background-size:100% 100%;
+
+    transform:none !important;
 }
 
-.input-box {
-    display: flex;
-    flex-direction: column;
-}
-
-.input-box label {
-    color: #333;
-    font-size: 14px;
-    font-weight: 600;
-    margin-bottom: 6px;
-}
-
-.input-box input,
-.input-box select,
-.input-box textarea {
-    width: 100%;
-    border: 1px solid #ccc;
-    border-radius: 7px;
-
-    padding: 11px 12px;
-
-    font-size: 14px;
-    outline: none;
-
-    background: #fff;
-}
-
-.input-box input:focus,
-.input-box select:focus,
-.input-box textarea:focus {
-    border-color: #17418a;
-
-    box-shadow:
-        0 0 0 2px
-        rgba(23, 63, 134, 0.08);
-}
-
-.full-width {
-    grid-column: 1 / -1;
-}
 
 /* =========================================================
-   LAND ROW
+   FRONT BACKGROUND
 ========================================================= */
 
-.land-row {
-    display: grid;
-
-    grid-template-columns:
-        1fr 1fr 1fr 45px;
-
-    gap: 12px;
-
-    align-items: end;
-
-    margin-bottom: 12px;
-
-    padding: 15px;
-
-    background: #fafafa;
-
-    border: 1px solid #ddd;
-
-    border-radius: 8px;
+.front-card{
+    background-image:url("images/farme-front.png");
 }
 
-.remove-land {
-    width: 40px;
-    height: 40px;
-
-    border: none;
-    border-radius: 6px;
-
-    background: #dc3545;
-    color: #fff;
-
-    cursor: pointer;
-
-    font-size: 17px;
-}
-
-.remove-land:hover {
-    background: #b02a37;
-}
-
-.add-land-button {
-    margin-top: 5px;
-
-    border: none;
-
-    background: #198754;
-    color: #fff;
-
-    padding: 10px 18px;
-
-    border-radius: 6px;
-
-    font-size: 14px;
-    font-weight: 600;
-
-    cursor: pointer;
-}
-
-.add-land-button:hover {
-    background: #146c43;
-}
 
 /* =========================================================
-   PHOTO UPLOAD BOX
+   BACK BACKGROUND
 ========================================================= */
 
-.photo-upload {
-    border: 1px dashed #aaa;
-
-    background: #fafafa;
-
-    border-radius: 10px;
-
-    padding: 20px;
-
-    text-align: center;
-
-    position: relative;
-
-    overflow: hidden;
+.back-card{
+    background-image:url("images/farme-back.png");
 }
 
-.photo-upload label {
-    display: block;
-
-    color: #17418a;
-
-    font-weight: 600;
-
-    margin-bottom: 10px;
-}
 
 /* =========================================================
-   FILE INPUT
+   HEADER
 ========================================================= */
 
-.photo-upload input[type="file"] {
-    display: block;
+.card-header{
+    position:absolute;
 
-    width: 100%;
+    top:12px;
+    left:15px;
+    right:15px;
 
-    max-width: 400px;
+    height:48px;
 
-    margin: 0 auto;
+    display:flex;
+    align-items:center;
 
-    padding: 8px;
-
-    border: 1px solid #ccc;
-
-    border-radius: 6px;
-
-    background: #fff;
-
-    cursor: pointer;
+    border-bottom:2px solid #d5ad00;
 }
+
 
 /* =========================================================
-   PHOTO PREVIEW BOX
+   GOVERNMENT TITLE
 ========================================================= */
 
-.photo-preview {
-    width: 150px;
-    height: 190px;
+.government-title{
+    flex:1;
 
-    margin: 15px auto 0;
+    text-align:center;
 
-    border: 2px solid #17418a;
+    font-family:Georgia,"Times New Roman",serif;
 
-    border-radius: 8px;
+    font-size:17px;
 
-    background: #fff;
+    font-weight:bold;
 
-    display: flex;
+    color:#006b2b;
 
-    align-items: center;
-    justify-content: center;
-
-    overflow: hidden;
-
-    position: relative;
+    white-space:nowrap;
 }
+
 
 /* =========================================================
-   UPLOADED PHOTO PREVIEW
+   EMBLEM
 ========================================================= */
 
-.photo-preview img {
+.emblem{
+    width:42px;
 
-    width: 100% !important;
-    height: 100% !important;
+    text-align:center;
 
-    max-width: 100% !important;
-    max-height: 100% !important;
+    font-size:28px;
 
-    object-fit: cover !important;
-
-    object-position: center center !important;
-
-    display: none;
-
-    visibility: hidden;
-
-    opacity: 0;
-
-    position: absolute;
-
-    inset: 0;
-
-    margin: 0;
-
-    z-index: 10;
+    color:#555;
 }
 
-/*
-   JavaScript display:block केल्यानंतर
-   preview photo पूर्णपणे दिसेल
-*/
-
-.photo-preview img[style*="display: block"],
-.photo-preview img[src]:not([src=""]) {
-    display: block !important;
-
-    visibility: visible !important;
-
-    opacity: 1 !important;
-}
-
-.photo-preview span {
-    color: #999;
-
-    font-size: 13px;
-
-    z-index: 1;
-}
 
 /* =========================================================
-   PHOTO PLACEHOLDER
+   FRONT CONTENT
 ========================================================= */
 
-#photoPlaceholder {
-    color: #999;
+.front-content{
+    position:absolute;
 
-    font-size: 13px;
+    top:67px;
+    left:10px;
+    right:30px;
 
-    text-align: center;
+    display:grid;
 
-    padding: 10px;
+    grid-template-columns:120px 1fr 75px;
+
+    gap:10px;
+
+    align-items:start;
 }
 
-#photoPlaceholder[style*="display: none"] {
-    display: none !important;
-}
 
 /* =========================================================
-   FORM BUTTONS
+   PHOTO
 ========================================================= */
 
-.form-buttons {
-    display: flex;
+.photo-box{
+    width:120px;
+    height:150px;
 
-    justify-content: center;
+    overflow:hidden;
 
-    flex-wrap: wrap;
+    background:#ddd;
 
-    gap: 12px;
-
-    margin-top: 30px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
 }
 
-.form-buttons button {
-    border: none;
+.photo-box img{
+    width:100%;
+    height:100%;
 
-    border-radius: 6px;
+    object-fit:cover;
 
-    padding: 11px 20px;
-
-    color: #fff;
-
-    font-size: 14px;
-
-    font-weight: 600;
-
-    cursor: pointer;
+    display:block;
 }
 
-.preview-button {
-    background: #17418a;
-}
-
-.pdf-button {
-    background: #dc3545;
-}
-
-.print-button {
-    background: #198754;
-}
-
-.form-buttons button:hover {
-    opacity: 0.9;
-}
 
 /* =========================================================
-   PREVIEW SECTION
+   DETAILS
 ========================================================= */
 
-.preview-section {
-    background: #fff;
+.details{
+    min-width:0;
 
-    border: 1px solid #ddd;
+    font-family:Arial,Helvetica,sans-serif;
 
-    border-radius: 12px;
+    font-size:13px;
 
-    padding: 25px;
+    line-height:1.35;
 
-    overflow-x: auto;
-
-    overflow-y: hidden;
+    padding-top:2px;
 }
 
-.preview-title {
-    text-align: center;
+.details div{
+    display:grid;
 
-    margin-bottom: 15px;
+    grid-template-columns:70px minmax(0,1fr);
+
+    align-items:start;
+
+    width:100%;
+
+    margin-bottom:5px;
 }
 
-.preview-title span {
-    color: #f05a28;
+.details b{
+    font-family:Arial,Helvetica,sans-serif;
 
-    font-size: 13px;
+    font-size:18px;
 
-    font-weight: 700;
+    font-weight:bold;
+
+    color:#000;
+
+    white-space:nowrap;
+
+    text-align:right;
 }
 
-.preview-title h2 {
-    margin: 5px 0;
+.details span{
+    display:block;
 
-    color: #173f86;
+    min-width:0;
 
-    font-size: 24px;
+    font-family:Arial,Helvetica,sans-serif;
+
+    font-size:13px;
+
+    font-weight:normal;
+
+    color:#000;
+
+    white-space:normal;
+
+    overflow:visible;
+
+    word-break:break-word;
+
+    text-align:left;
+
+    padding-left:6px;
 }
 
-.preview-title p {
-    margin: 0;
-
-    color: #777;
-
-    font-size: 14px;
-}
-
-/* =========================================================
-   WARNING
-========================================================= */
-
-.sample-warning {
-    max-width: 650px;
-
-    margin: 0 auto 20px;
-
-    text-align: center;
-
-    background: #fff4e5;
-
-    border: 1px solid #f0c36d;
-
-    color: #9a6700;
-
-    padding: 9px;
-
-    border-radius: 6px;
-
-    font-size: 12px;
-
-    font-weight: 700;
-}
-
-/* =========================================================
-   CARD HEADING
-========================================================= */
-
-.card-heading {
-    width: 540px;
-
-    max-width: 100%;
-
-    margin: 20px auto 8px;
-
-    color: #17418a;
-
-    font-size: 13px;
-
-    font-weight: 700;
-
-    text-align: center;
-}
-
-/* =========================================================
-   CARD WRAPPER
-========================================================= */
-
-.card-wrapper {
-    position: relative;
-
-    width: 540px;
-
-    min-width: 540px;
-
-    max-width: none;
-
-    margin: 0 auto;
-
-    overflow: hidden;
-
-    background: #fff;
-
-    line-height: normal;
-
-    box-shadow:
-        0 4px 15px
-        rgba(0, 0, 0, 0.18);
-
-    border-radius: 10px;
-}
-
-/* =========================================================
-   CARD TEMPLATE
-========================================================= */
-
-.card-template {
-    display: block;
-
-    width: 100%;
-
-    height: auto;
-
-    position: relative;
-
-    z-index: 1;
-}
-
-/* =========================================================
-   FRONT PHOTO
-========================================================= */
-
-.card-photo-overlay {
-
-    position: absolute !important;
-
-    z-index: 100 !important;
-
-    left: 6% !important;
-
-    top: 24.5% !important;
-
-    width: 23.5% !important;
-
-    height: 49% !important;
-
-    object-fit: cover !important;
-
-    object-position: center center !important;
-
-    border: 2px solid #087a43 !important;
-
-    border-radius: 7px !important;
-
-    background: #fff !important;
-
-    display: none;
-
-    opacity: 0;
-
-    visibility: hidden;
-
-    max-width: none !important;
-
-    max-height: none !important;
-
-    margin: 0 !important;
-
-    padding: 0 !important;
-}
-
-/*
-   JavaScript फोटो दाखवतो तेव्हा
-   ही rules लागू होतील.
-*/
-
-#cardPhoto[src]:not([src=""]) {
-
-    display: block !important;
-
-    opacity: 1 !important;
-
-    visibility: visible !important;
-
-    z-index: 100 !important;
-}
-
-/*
-   JavaScript ने style display:block दिल्यास
-*/
-
-#cardPhoto[style*="display: block"] {
-
-    display: block !important;
-
-    opacity: 1 !important;
-
-    visibility: visible !important;
-
-    z-index: 100 !important;
-}
-
-/* =========================================================
-   COMMON TEXT
-========================================================= */
-
-.overlay {
-    position: absolute;
-
-    z-index: 110;
-
-    color: #111;
-
-    font-family:
-        Arial,
-        Helvetica,
-        sans-serif;
-
-    font-size: 11px;
-
-    font-weight: 600;
-
-    line-height: 1.25;
-
-    white-space: nowrap;
-}
-
-.field-label {
-    font-weight: 700;
-}
-
-/* =========================================================
-   APPROVAL DATE
-========================================================= */
-
-.approval-overlay {
-    top: 7.8%;
-
-    right: 5.5%;
-
-    font-size: 9px;
-
-    font-weight: 700;
-
-    z-index: 120;
-}
-
-/* =========================================================
-   MARATHI NAME
-========================================================= */
-
-.name-marathi {
-    left: 35%;
-
-    top: 31.8%;
-
-    font-size: 11px;
-}
-
-/* =========================================================
-   ENGLISH NAME
-========================================================= */
-
-.name-english {
-    left: 35%;
-
-    top: 39%;
-
-    font-size: 11px;
-}
-
-/* =========================================================
-   GENDER
-========================================================= */
-
-.gender-overlay {
-    left: 35%;
-
-    top: 46.2%;
-
-    font-size: 11px;
-}
-
-/* =========================================================
-   DOB
-========================================================= */
-
-.dob-overlay {
-    left: 35%;
-
-    top: 53.3%;
-
-    font-size: 11px;
-}
-
-/* =========================================================
-   CASTE
-========================================================= */
-
-.caste-overlay {
-    left: 35%;
-
-    top: 60.3%;
-
-    font-size: 11px;
-}
-
-/* =========================================================
-   AREA
-========================================================= */
-
-.area-overlay {
-    left: 35%;
-
-    top: 67.2%;
-
-    font-size: 11px;
-}
-
-/* =========================================================
-   AADHAAR
-========================================================= */
-
-.aadhaar-overlay {
-    left: 35%;
-
-    top: 74.1%;
-
-    font-size: 11px;
-}
-
-/* =========================================================
-   FARMER ID
-========================================================= */
-
-.farmer-id-overlay {
-    left: 35%;
-
-    top: 81%;
-
-    font-size: 11px;
-}
 
 /* =========================================================
    QR CODE
 ========================================================= */
 
-.qr-overlay {
+.qr-box{
+    width:90px;
+    height:90px;
 
-    position: absolute !important;
+    background:#fff;
 
-    z-index: 150 !important;
+    padding:3px;
 
-    right: 5.5%;
+    margin-top:75px;
 
-    bottom: 7.5%;
+    margin-left:-20px;
 
-    width: 88px;
+    display:flex;
 
-    height: 88px;
+    align-items:center;
+    justify-content:center;
 
-    background: #fff;
+    overflow:hidden;
 
-    display: flex;
+    border:1px solid #ddd;
 
-    align-items: center;
-
-    justify-content: center;
-
-    padding: 2px;
-
-    overflow: hidden;
+    border-radius:3px;
 }
 
-.qr-overlay canvas,
-.qr-overlay img {
+#qrcode{
+    width:100%;
+    height:100%;
 
-    display: block !important;
+    display:flex;
 
-    width: 84px !important;
-
-    height: 84px !important;
-
-    max-width: none !important;
-
-    max-height: none !important;
+    align-items:center;
+    justify-content:center;
 }
+
+#qrcode img,
+#qrcode canvas{
+    max-width:100%;
+    max-height:100%;
+}
+
 
 /* =========================================================
-   BACK ADDRESS
+   FARMER NUMBER
 ========================================================= */
 
-.address-overlay {
+.farmer-number{
+    position:absolute;
 
-    left: 10%;
+    left:0;
+    right:0;
 
-    top: 16.5%;
+    bottom:35px;
 
-    width: 80%;
+    text-align:center;
 
-    white-space: normal;
+    color:#007a2b;
 
-    font-size: 10px;
+    font-family:Arial,Helvetica,sans-serif;
 
-    line-height: 1.35;
+    font-size:30px;
+
+    font-weight:bold;
+
+    letter-spacing:0;
+
+    white-space:nowrap;
 }
+
 
 /* =========================================================
-   BACK LOCATION
+   BOTTOM LINE
 ========================================================= */
 
-.location-overlay {
+.bottom-line{
+    position:absolute;
 
-    left: 10%;
+    left:25px;
+    right:25px;
 
-    top: 34%;
+    bottom:27px;
 
-    width: 80%;
+    height:3px;
 
-    white-space: normal;
-
-    font-size: 10px;
-
-    line-height: 1.35;
+    background:#aaa;
 }
+
 
 /* =========================================================
-   DOWNLOAD DATE
+   REGISTRY
 ========================================================= */
 
-.download-date-overlay {
+.registry{
+    position:absolute;
 
-    left: 10%;
+    bottom:3px;
 
-    bottom: 13.5%;
+    left:0;
+    right:0;
 
-    font-size: 10px;
+    text-align:center;
+
+    font-family:Georgia,"Times New Roman",serif;
+
+    font-size:16px;
+
+    white-space:nowrap;
 }
+
 
 /* =========================================================
-   LAND TABLE
+   BACK CARD
 ========================================================= */
 
-.land-table-overlay {
+.back-content{
+    position:absolute;
 
-    position: absolute;
+    top:70px;
+    left:15px;
+    right:15px;
 
-    z-index: 140;
-
-    left: 8%;
-
-    top: 44%;
-
-    width: 84%;
+    padding:0;
 }
 
-.land-details-table {
-
-    width: 100%;
-
-    border-collapse: collapse;
-
-    table-layout: fixed;
-
-    background:
-        rgba(255, 255, 255, 0.92);
-
-    font-family:
-        Arial,
-        Helvetica,
-        sans-serif;
-
-    font-size: 9px;
-
-    color: #111;
-}
-
-.land-details-table th,
-.land-details-table td {
-
-    border: 1.5px solid #444;
-
-    padding: 4px 5px;
-
-    text-align: center;
-
-    height: 18px;
-
-    overflow: hidden;
-
-    white-space: nowrap;
-}
-
-.land-details-table th {
-
-    background:
-        rgba(255, 255, 255, 0.95);
-
-    font-weight: 700;
-}
-
-.land-details-table td {
-
-    background:
-        rgba(255, 255, 255, 0.80);
-
-    font-weight: 500;
-}
 
 /* =========================================================
-   PDF NOTE
+   ADDRESS
 ========================================================= */
 
-.pdf-note {
+.address-title{
+    font-family:Georgia,"Times New Roman",serif;
 
-    max-width: 650px;
+    font-size:14px;
 
-    margin: 18px auto 0;
+    font-weight:bold;
 
-    padding: 10px;
-
-    background: #f7faff;
-
-    border: 1px solid #cbdcf5;
-
-    border-radius: 6px;
-
-    color: #17418a;
-
-    text-align: center;
-
-    font-size: 13px;
+    margin-bottom:3px;
 }
+
+.address-text{
+    font-family:Arial,Helvetica,sans-serif;
+
+    font-size:12px;
+
+    line-height:3.35;
+
+    min-height:40px;
+
+    max-height:48px;
+
+    overflow:hidden;
+}
+
 
 /* =========================================================
-   FOOTER
+   LAND TITLE
 ========================================================= */
 
-footer {
+.land-title{
+    margin-top:8px;
 
-    margin-top: 25px;
+    font-family:Arial,Helvetica,sans-serif;
 
-    padding: 18px;
+    font-size:11px;
 
-    background: #fff;
-
-    border-top: 1px solid #ddd;
-
-    text-align: center;
-
-    color: #777;
-
-    font-size: 12px;
-
-    line-height: 1.6;
+    line-height:1.3;
 }
 
-footer p {
-    margin: 5px 0;
+.land-title span{
+    margin-left:3px;
 }
 
-footer strong {
-    color: #17418a;
-}
 
 /* =========================================================
-   PRINT
+   BACK TABLE
 ========================================================= */
 
-@media print {
+.back-card table{
+    width:100%;
 
-    body {
-        background: #fff;
-    }
+    border-collapse:collapse;
 
-    .top-area,
-    .form-section,
-    .preview-title,
-    .sample-warning,
-    .card-heading,
-    .pdf-note,
-    footer {
-        display: none !important;
-    }
+    margin-top:4px;
 
-    .page-container {
-        padding: 0;
-        max-width: none;
-    }
+    font-family:Georgia,"Times New Roman",serif;
 
-    .preview-section {
-        padding: 0;
-
-        border: none;
-
-        box-shadow: none;
-
-        overflow: visible;
-    }
-
-    .card-wrapper {
-
-        width: 540px;
-
-        min-width: 540px;
-
-        box-shadow: none;
-
-        margin: 10px auto;
-
-        overflow: hidden;
-    }
-
-    /*
-       PRINT PHOTO
-    */
-
-    #cardPhoto {
-
-        display: block !important;
-
-        opacity: 1 !important;
-
-        visibility: visible !important;
-
-        position: absolute !important;
-
-        z-index: 100 !important;
-
-        object-fit: cover !important;
-
-        -webkit-print-color-adjust: exact;
-
-        print-color-adjust: exact;
-    }
-
-    /*
-       PRINT QR
-    */
-
-    .qr-overlay {
-
-        display: flex !important;
-
-        visibility: visible !important;
-
-        opacity: 1 !important;
-    }
-
-    .qr-overlay canvas,
-    .qr-overlay img {
-
-        display: block !important;
-
-        visibility: visible !important;
-
-        opacity: 1 !important;
-    }
+    font-size:12px;
 }
+
+.back-card th,
+.back-card td{
+    border:1px solid #222;
+
+    text-align:center;
+
+    height:20px;
+
+    padding:2px;
+}
+
+.back-card th{
+    font-weight:bold;
+}
+
+.back-card td{
+    font-weight:normal;
+}
+
+
+/* =========================================================
+   BACK FOOTER
+========================================================= */
+
+.back-footer{
+    position:absolute;
+
+    left:20px;
+    right:20px;
+
+    bottom:8px;
+
+    border-top:3px solid #aaa;
+
+    padding-top:6px;
+
+    display:flex;
+
+    justify-content:space-around;
+
+    font-family:Georgia,"Times New Roman",serif;
+
+    font-size:11px;
+
+    font-weight:bold;
+}
+
+
+/* =========================================================
+   PDF MODE
+========================================================= */
+
+.pdf-mode{
+    background:white !important;
+
+    padding:0 !important;
+
+    margin:0 !important;
+
+    display:flex !important;
+
+    gap:0 !important;
+
+    flex-wrap:nowrap !important;
+}
+
+.pdf-mode .farmer-card{
+    border-radius:0;
+}
+
 
 /* =========================================================
    MOBILE
 ========================================================= */
 
-@media (max-width: 700px) {
+@media(max-width:800px){
 
-    .page-container {
-        padding: 10px;
+    body{
+        padding:10px;
     }
 
-    .form-section,
-    .preview-section {
-        padding: 15px;
+    .form-grid{
+        grid-template-columns:1fr;
     }
 
-    .top-area h1 {
-        font-size: 23px;
+    .land-row{
+        grid-template-columns:1fr 1fr;
     }
 
-    .form-grid {
-        grid-template-columns: 1fr;
+    /* CARD ची size बदलणार नाही */
+    #cardSheet{
+        width:1095px !important;
+        min-width:1095px !important;
+        max-width:1095px !important;
+
+        transform:none !important;
     }
 
-    .full-width {
-        grid-column: auto;
+    .farmer-card{
+        width:540px !important;
+        height:320px !important;
+
+        min-width:540px !important;
+        max-width:540px !important;
+
+        min-height:320px !important;
+        max-height:320px !important;
+
+        flex:0 0 540px !important;
     }
 
-    .land-row {
-        grid-template-columns: 1fr;
+    .front-content{
+        grid-template-columns:120px 1fr 75px;
+
+        gap:10px;
     }
 
-    .remove-land {
-        width: 100%;
+    .details{
+        font-size:13px;
     }
 
-    .preview-section {
-        overflow-x: auto;
-
-        overflow-y: hidden;
+    .details div{
+        grid-template-columns:70px 1fr;
     }
 
-    .card-wrapper {
-
-        width: 540px;
-
-        min-width: 540px;
-
-        margin-left: auto;
-
-        margin-right: auto;
-    }
-}
-
-/* =========================================================
-   VERY SMALL MOBILE
-========================================================= */
-
-@media (max-width: 430px) {
-
-    .card-wrapper {
-
-        margin-left: 0;
-
-        margin-right: 0;
+    .details b{
+        font-size:18px;
     }
 }
-
-/* =========================================================
-   HTML2CANVAS SAFETY
-========================================================= */
-
-.card-wrapper,
-.card-wrapper * {
-
-    -webkit-print-color-adjust: exact;
-
-    print-color-adjust: exact;
-}
-
-/*
-   फोटोला html2canvas मध्ये hidden ठेवू नये
-*/
-
-.card-wrapper #cardPhoto[src]:not([src=""]) {
-
-    display: block !important;
-
-    visibility: visible !important;
-
-    opacity: 1 !important;
-}
-
-/* =========================================================
-   END
-========================================================= */

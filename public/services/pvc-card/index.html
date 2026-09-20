@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PVC Card Front Back Print</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    padding:20px;
+    background:#eeeeee;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/* =========================
+   PRINT AREA
+========================= */
+
+.print-sheet{
+    width:210mm;
+    min-height:297mm;
+    margin:auto;
+    background:#fff;
+    padding:20mm;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:12mm;
+}
+
+/* =========================
+   PVC CARD
+   85.6mm × 54mm
+========================= */
+
+.pvc-card{
+    width:85.6mm;
+    height:54mm;
+    position:relative;
+    overflow:hidden;
+    background:#fff;
+    border:0.3mm solid #999;
+    border-radius:2mm;
+}
+
+/* Image */
+
+.pvc-card img{
+    width:100%;
+    height:100%;
+    display:block;
+
+    object-fit:cover;
+    object-position:center;
+}
+
+/* =========================
+   OPTIONAL CROP
+========================= */
+
+.crop-front img{
+    object-position:center center;
+}
+
+.crop-back img{
+    object-position:center center;
+}
+
+/* =========================
+   CARD LABEL
+========================= */
+
+.card-label{
+    position:absolute;
+    top:2mm;
+    left:50%;
+    transform:translateX(-50%);
+
+    background:rgba(255,255,255,0.85);
+
+    padding:1mm 4mm;
+
+    font-size:3mm;
+    font-weight:bold;
+
+    border-radius:1mm;
+}
+
+/* =========================
+   PRINT BUTTON
+========================= */
+
+.controls{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+button{
+    padding:12px 25px;
+    font-size:16px;
+    border:none;
+    border-radius:6px;
+    background:#168a45;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0e6d35;
+}
+
+/* =========================
+   PRINT
+========================= */
+
+@media print{
+
+    @page{
+        size:A4 portrait;
+        margin:0;
+    }
+
+    body{
+        background:white;
+        padding:0;
+    }
+
+    .controls{
+        display:none;
+    }
+
+    .print-sheet{
+        width:210mm;
+        min-height:297mm;
+
+        padding:20mm;
+
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+
+        gap:12mm;
+    }
+
+    .pvc-card{
+        border:0.2mm solid #777;
+        print-color-adjust:exact;
+        -webkit-print-color-adjust:exact;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="controls">
+
+    <button onclick="window.print()">
+        PRINT PVC CARD
+    </button>
+
+</div>
+
+
+<div class="print-sheet">
+
+    <!-- =========================
+         FRONT
+    ========================== -->
+
+    <div class="pvc-card crop-front">
+
+        <img
+            src="front.jpg"
+            alt="Front Card"
+        >
+
+    </div>
+
+
+    <!-- =========================
+         BACK
+    ========================== -->
+
+    <div class="pvc-card crop-back">
+
+        <img
+            src="back.jpg"
+            alt="Back Card"
+        >
+
+    </div>
+
+</div>
+
+</body>
+</html>

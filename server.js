@@ -1,7 +1,10 @@
 // ============================================================
 // APANI ONLINE SARKAR
-// COMPLETE MAIN SERVER.JS
+// COMPLETE SERVER.JS
 // CUSTOMER + ADMIN + WALLET + SERVICES
+// FARMER ID PDF DOWNLOAD PAYMENT
+// LIVE DEVELOPMENT MODE
+// AUTO HTML / CSS / JS RELOAD
 // ============================================================
 
 const express = require("express");
@@ -9,19 +12,27 @@ const session = require("express-session");
 const bcrypt = require("bcryptjs");
 const Database = require("better-sqlite3");
 const path = require("path");
+const fs = require("fs");
 
 const app = express();
 
 const PORT = 3000;
+
+const ROOT_DIR = __dirname;
+
+const PUBLIC_DIR =
+    path.join(ROOT_DIR, "public");
+
+const DB_PATH =
+    path.join(ROOT_DIR, "apani-online.db");
 
 
 // ============================================================
 // DATABASE
 // ============================================================
 
-const db = new Database(
-    path.join(__dirname, "apani-online.db")
-);
+const db =
+    new Database(DB_PATH);
 
 db.pragma("journal_mode = WAL");
 
@@ -32,59 +43,88 @@ db.pragma("journal_mode = WAL");
 
 db.prepare(`
     CREATE TABLE IF NOT EXISTS users (
+
         id INTEGER PRIMARY KEY AUTOINCREMENT,
+
         mobile TEXT UNIQUE NOT NULL,
+
         password TEXT NOT NULL,
+
         wallet INTEGER DEFAULT 0,
+
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+
     )
 `).run();
 
 
 // ============================================================
-// WALLET REQUESTS TABLE
+// WALLET REQUESTS
 // ============================================================
 
 db.prepare(`
     CREATE TABLE IF NOT EXISTS wallet_requests (
+
         id INTEGER PRIMARY KEY AUTOINCREMENT,
+
         user_id INTEGER NOT NULL,
+
         amount INTEGER NOT NULL,
+
         utr TEXT NOT NULL,
+
         status TEXT DEFAULT 'pending',
+
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+
         verified_at DATETIME,
-        FOREIGN KEY(user_id) REFERENCES users(id)
+
+        FOREIGN KEY(user_id)
+            REFERENCES users(id)
+
     )
 `).run();
 
 
 // ============================================================
-// WALLET TRANSACTIONS TABLE
+// WALLET TRANSACTIONS
 // ============================================================
 
 db.prepare(`
     CREATE TABLE IF NOT EXISTS wallet_transactions (
+
         id INTEGER PRIMARY KEY AUTOINCREMENT,
+
         user_id INTEGER NOT NULL,
+
         type TEXT NOT NULL,
+
         amount INTEGER NOT NULL,
+
         description TEXT,
+
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-        FOREIGN KEY(user_id) REFERENCES users(id)
+
+        FOREIGN KEY(user_id)
+            REFERENCES users(id)
+
     )
 `).run();
 
 
 // ============================================================
-// ADMIN TABLE
+// ADMINS
 // ============================================================
 
 db.prepare(`
     CREATE TABLE IF NOT EXISTS admins (
+
         id INTEGER PRIMARY KEY AUTOINCREMENT,
+
         username TEXT UNIQUE NOT NULL,
+
         password TEXT NOT NULL
+
     )
 `).run();
 
@@ -93,13 +133,13 @@ db.prepare(`
 // DEFAULT ADMIN
 // ============================================================
 
-const adminExists = db
-    .prepare(`
+const adminExists =
+    db.prepare(`
         SELECT id
         FROM admins
         WHERE username = ?
-    `)
-    .get("admin");
+    `).get("admin");
+
 
 if (!adminExists) {
 
@@ -120,72 +160,140 @@ if (!adminExists) {
         "admin",
         adminPassword
     );
+
+    console.log(
+        "Default admin created."
+    );
 }
 
 
 // ============================================================
-// SERVICE LIST
+// SERVICES
 // ============================================================
 
 const SERVICES = {
 
     aadhaar: {
+
         name: "Aadhaar Service",
+
         cost: 20,
+
         page: "/services/aadhaar/"
+
     },
 
     pan: {
+
         name: "PAN Card Service",
+
         cost: 20,
+
         page: "/services/pan/"
+
     },
 
     voter: {
+
         name: "Voter ID Service",
+
         cost: 20,
+
         page: "/services/voter/"
+
     },
 
     ncmc: {
+
         name: "NCMC Card Service",
+
         cost: 20,
+
         page: "/services/ncmc/"
+
     },
 
     abha: {
+
         name: "ABHA Card Service",
+
         cost: 20,
+
         page: "/services/abha/"
+
     },
 
     "farmer-id": {
+
         name: "Farmer ID Service",
+
         cost: 20,
+
         page: "/services/farmer-id/"
+
     },
 
     "maha-id": {
+
         name: "Maha ID Card Service",
+
         cost: 20,
+
         page: "/services/maha-id/"
+
     }
 
 };
 
 
 // ============================================================
-// MIDDLEWARE
+// BODY PARSER
 // ============================================================
 
 app.use(
-    express.json()
+    express.json({
+        limit: "20mb"
+    })
 );
 
 app.use(
     express.urlencoded({
-        extended: true
+        extended: true,
+        limit: "20mb"
     })
+);
+
+
+// ============================================================
+// NO CACHE
+// ============================================================
+
+app.use(
+    (req, res, next) => {
+
+        res.setHeader(
+            "Cache-Control",
+            "no-store, no-cache, must-revalidate, proxy-revalidate"
+        );
+
+        res.setHeader(
+            "Pragma",
+            "no-cache"
+        );
+
+        res.setHeader(
+            "Expires",
+            "0"
+        );
+
+        res.setHeader(
+            "Surrogate-Control",
+            "no-store"
+        );
+
+        next();
+
+    }
 );
 
 
@@ -224,7 +332,11 @@ app.use(
 // CUSTOMER LOGIN CHECK
 // ============================================================
 
-function requireLogin(req, res, next) {
+function requireLogin(
+    req,
+    res,
+    next
+) {
 
     if (!req.session.userId) {
 
@@ -235,7 +347,8 @@ function requireLogin(req, res, next) {
             message:
                 "कृपया आधी Login करा.",
 
-            loginRequired: true,
+            loginRequired:
+                true,
 
             redirect:
                 "/login/"
@@ -245,14 +358,19 @@ function requireLogin(req, res, next) {
     }
 
     next();
+
 }
 
 
 // ============================================================
-// SERVICE PAGE LOGIN CHECK
+// SERVICE LOGIN CHECK
 // ============================================================
 
-function requireServiceLogin(req, res, next) {
+function requireServiceLogin(
+    req,
+    res,
+    next
+) {
 
     if (!req.session.userId) {
 
@@ -263,14 +381,19 @@ function requireServiceLogin(req, res, next) {
     }
 
     next();
+
 }
 
 
 // ============================================================
-// ADMIN LOGIN CHECK
+// ADMIN CHECK
 // ============================================================
 
-function requireAdmin(req, res, next) {
+function requireAdmin(
+    req,
+    res,
+    next
+) {
 
     if (!req.session.adminId) {
 
@@ -281,7 +404,8 @@ function requireAdmin(req, res, next) {
             message:
                 "Admin Login आवश्यक आहे.",
 
-            loginRequired: true,
+            loginRequired:
+                true,
 
             redirect:
                 "/admin/"
@@ -291,35 +415,411 @@ function requireAdmin(req, res, next) {
     }
 
     next();
+
 }
 
 
 // ============================================================
-// PUBLIC STATIC FILES
+// LIVE RELOAD
 // ============================================================
 
-app.use(
-    express.static(
-        path.join(
-            __dirname,
-            "public"
-        )
-    )
+const liveReloadClients =
+    new Set();
+
+let liveVersion =
+    Date.now();
+
+
+// ============================================================
+// LIVE RELOAD SSE
+// ============================================================
+
+app.get(
+    "/__live-reload",
+    (req, res) => {
+
+        res.setHeader(
+            "Content-Type",
+            "text/event-stream"
+        );
+
+        res.setHeader(
+            "Cache-Control",
+            "no-cache, no-store, must-revalidate"
+        );
+
+        res.setHeader(
+            "Connection",
+            "keep-alive"
+        );
+
+        res.setHeader(
+            "X-Accel-Buffering",
+            "no"
+        );
+
+        res.flushHeaders();
+
+        res.write(
+            "data: connected\n\n"
+        );
+
+        liveReloadClients.add(
+            res
+        );
+
+        const keepAlive =
+            setInterval(
+                () => {
+
+                    try {
+
+                        res.write(
+                            ": keep-alive\n\n"
+                        );
+
+                    }
+                    catch (error) {
+
+                        clearInterval(
+                            keepAlive
+                        );
+
+                        liveReloadClients.delete(
+                            res
+                        );
+
+                    }
+
+                },
+                15000
+            );
+
+        req.on(
+            "close",
+            () => {
+
+                clearInterval(
+                    keepAlive
+                );
+
+                liveReloadClients.delete(
+                    res
+                );
+
+            }
+        );
+
+    }
 );
 
 
 // ============================================================
-// HOME PAGE
+// LIVE RELOAD JS
+// ============================================================
+
+app.get(
+    "/__live-reload.js",
+    (req, res) => {
+
+        res.setHeader(
+            "Content-Type",
+            "application/javascript; charset=utf-8"
+        );
+
+        res.setHeader(
+            "Cache-Control",
+            "no-store, no-cache, must-revalidate"
+        );
+
+        res.send(`
+
+(function () {
+
+    console.log(
+        "========================================"
+    );
+
+    console.log(
+        "APANI ONLINE SARKAR - LIVE RELOAD ACTIVE"
+    );
+
+    console.log(
+        "========================================"
+    );
+
+    let reloading = false;
+
+    const live =
+        new EventSource(
+            "/__live-reload"
+        );
+
+    live.onopen =
+        function () {
+
+            console.log(
+                "LIVE RELOAD CONNECTED"
+            );
+
+        };
+
+    live.onmessage =
+        function (event) {
+
+            if (
+                event.data === "reload" &&
+                !reloading
+            ) {
+
+                reloading = true;
+
+                console.log(
+                    "CHANGE DETECTED - PAGE RELOADING"
+                );
+
+                setTimeout(
+                    function () {
+
+                        window.location.reload();
+
+                    },
+                    100
+                );
+
+            }
+
+        };
+
+    live.onerror =
+        function () {
+
+            console.log(
+                "LIVE RELOAD CONNECTION ERROR - RETRYING..."
+            );
+
+        };
+
+})();
+
+        `);
+
+    }
+);
+
+
+// ============================================================
+// SEND HTML FILE
+// ============================================================
+
+function sendHtmlFile(
+    res,
+    filePath
+) {
+
+    try {
+
+        if (
+            !fs.existsSync(
+                filePath
+            )
+        ) {
+
+            return res.status(404).send(`
+<!DOCTYPE html>
+<html lang="mr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>Page Not Found</title>
+
+<style>
+
+body {
+
+    margin: 0;
+
+    font-family:
+        Arial,
+        "Noto Sans Devanagari",
+        sans-serif;
+
+    background:
+        #f5f8fc;
+
+    color:
+        #082f68;
+
+    text-align:
+        center;
+
+    padding-top:
+        100px;
+
+}
+
+h1 {
+
+    font-size:
+        70px;
+
+    margin:
+        0 0 10px;
+
+}
+
+h2 {
+
+    margin-bottom:
+        10px;
+
+}
+
+a {
+
+    display:
+        inline-block;
+
+    margin-top:
+        20px;
+
+    padding:
+        12px 25px;
+
+    background:
+        #082f68;
+
+    color:
+        white;
+
+    text-decoration:
+        none;
+
+    border-radius:
+        7px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>404</h1>
+
+<h2>Page सापडले नाही</h2>
+
+<p>
+Page उपलब्ध नाही.
+</p>
+
+<a href="/home/">
+← Home Page
+</a>
+
+</body>
+
+</html>
+            `);
+
+        }
+
+
+        let html =
+            fs.readFileSync(
+                filePath,
+                "utf8"
+            );
+
+
+        // ----------------------------------------------------
+        // LIVE RELOAD SCRIPT
+        // ----------------------------------------------------
+
+        if (
+            !html.includes(
+                "/__live-reload.js"
+            )
+        ) {
+
+            const liveScript = `
+<script src="/__live-reload.js?v=${liveVersion}"></script>
+`;
+
+
+            if (
+                html
+                    .toLowerCase()
+                    .includes(
+                        "</body>"
+                    )
+            ) {
+
+                html =
+                    html.replace(
+                        /<\/body>/i,
+                        liveScript +
+                        "</body>"
+                    );
+
+            }
+            else {
+
+                html +=
+                    liveScript;
+
+            }
+
+        }
+
+
+        res.setHeader(
+            "Content-Type",
+            "text/html; charset=utf-8"
+        );
+
+        res.send(
+            html
+        );
+
+    }
+    catch (error) {
+
+        console.error(
+            "HTML SEND ERROR:",
+            error
+        );
+
+        res.status(500).send(
+            "HTML file load error."
+        );
+
+    }
+
+}
+
+
+// ============================================================
+// HOME
 // ============================================================
 
 app.get(
     "/",
     (req, res) => {
 
-        res.sendFile(
+        sendHtmlFile(
+            res,
+
             path.join(
-                __dirname,
-                "public",
+                PUBLIC_DIR,
                 "home",
                 "index.html"
             )
@@ -328,14 +828,16 @@ app.get(
     }
 );
 
+
 app.get(
     "/home/",
     (req, res) => {
 
-        res.sendFile(
+        sendHtmlFile(
+            res,
+
             path.join(
-                __dirname,
-                "public",
+                PUBLIC_DIR,
                 "home",
                 "index.html"
             )
@@ -350,15 +852,50 @@ app.get(
 // ============================================================
 
 app.get(
-    "/login/",
+    [
+        "/login",
+        "/login/"
+    ],
     (req, res) => {
 
-        res.sendFile(
+        sendHtmlFile(
+            res,
+
             path.join(
-                __dirname,
-                "public",
+                PUBLIC_DIR,
                 "login",
                 "index.html"
+            )
+        );
+
+    }
+);
+
+
+// ============================================================
+// REGISTER PAGE
+// ============================================================
+// IMPORTANT:
+// Actual registration file is:
+// public/register/register.html
+//
+// Therefore /register/ will open register.html.
+// ============================================================
+
+app.get(
+    [
+        "/register",
+        "/register/"
+    ],
+    (req, res) => {
+
+        sendHtmlFile(
+            res,
+
+            path.join(
+                PUBLIC_DIR,
+                "register",
+                "register.html"
             )
         );
 
@@ -371,13 +908,17 @@ app.get(
 // ============================================================
 
 app.get(
-    "/admin/",
+    [
+        "/admin",
+        "/admin/"
+    ],
     (req, res) => {
 
-        res.sendFile(
+        sendHtmlFile(
+            res,
+
             path.join(
-                __dirname,
-                "public",
+                PUBLIC_DIR,
                 "admin",
                 "index.html"
             )
@@ -388,7 +929,7 @@ app.get(
 
 
 // ============================================================
-// OLD DASHBOARD URL
+// DASHBOARD
 // ============================================================
 
 app.get(
@@ -422,10 +963,12 @@ app.get(
                 !!req.session.userId,
 
             userId:
-                req.session.userId || null,
+                req.session.userId ||
+                null,
 
             adminId:
-                req.session.adminId || null
+                req.session.adminId ||
+                null
 
         });
 
@@ -434,7 +977,7 @@ app.get(
 
 
 // ============================================================
-// CUSTOMER REGISTER
+// REGISTER API
 // ============================================================
 
 app.post(
@@ -591,7 +1134,8 @@ app.post(
                                 message:
                                     "Account तयार झाले आणि Login झाले.",
 
-                                wallet: 0,
+                                wallet:
+                                    0,
 
                                 redirect:
                                     "/home/"
@@ -605,7 +1149,6 @@ app.post(
             );
 
         }
-
         catch (error) {
 
             console.error(
@@ -629,7 +1172,7 @@ app.post(
 
 
 // ============================================================
-// CUSTOMER LOGIN
+// LOGIN
 // ============================================================
 
 app.post(
@@ -783,7 +1326,6 @@ app.post(
             );
 
         }
-
         catch (error) {
 
             console.error(
@@ -807,7 +1349,7 @@ app.post(
 
 
 // ============================================================
-// CUSTOMER LOGOUT
+// LOGOUT
 // ============================================================
 
 app.post(
@@ -818,11 +1360,6 @@ app.post(
             (error) => {
 
                 if (error) {
-
-                    console.error(
-                        "LOGOUT ERROR:",
-                        error
-                    );
 
                     return res.status(500).json({
 
@@ -856,7 +1393,7 @@ app.post(
 
 
 // ============================================================
-// CURRENT CUSTOMER
+// CURRENT USER
 // ============================================================
 
 app.get(
@@ -896,8 +1433,7 @@ app.get(
 
             success: true,
 
-            user:
-                user
+            user
 
         });
 
@@ -906,7 +1442,7 @@ app.get(
 
 
 // ============================================================
-// CUSTOMER WALLET
+// WALLET
 // ============================================================
 
 app.get(
@@ -916,10 +1452,7 @@ app.get(
 
         const user =
             db.prepare(`
-                SELECT
-                    id,
-                    mobile,
-                    wallet
+                SELECT wallet
                 FROM users
                 WHERE id = ?
             `).get(
@@ -946,7 +1479,9 @@ app.get(
             success: true,
 
             wallet:
-                user.wallet
+                Number(
+                    user.wallet
+                )
 
         });
 
@@ -1058,7 +1593,9 @@ app.post(
                     "Add Money Request Admin कडे पाठवली आहे.",
 
                 requestId:
-                    result.lastInsertRowid,
+                    Number(
+                        result.lastInsertRowid
+                    ),
 
                 status:
                     "pending"
@@ -1066,7 +1603,6 @@ app.post(
             });
 
         }
-
         catch (error) {
 
             console.error(
@@ -1090,7 +1626,7 @@ app.post(
 
 
 // ============================================================
-// CUSTOMER WALLET REQUEST HISTORY
+// WALLET REQUEST HISTORY
 // ============================================================
 
 app.get(
@@ -1121,19 +1657,12 @@ app.get(
 
                 success: true,
 
-                requests:
-                    requests
+                requests
 
             });
 
         }
-
         catch (error) {
-
-            console.error(
-                "WALLET REQUEST HISTORY ERROR:",
-                error
-            );
 
             res.status(500).json({
 
@@ -1151,7 +1680,7 @@ app.get(
 
 
 // ============================================================
-// CUSTOMER TRANSACTION HISTORY
+// TRANSACTION HISTORY
 // ============================================================
 
 app.get(
@@ -1181,19 +1710,12 @@ app.get(
 
                 success: true,
 
-                transactions:
-                    transactions
+                transactions
 
             });
 
         }
-
         catch (error) {
-
-            console.error(
-                "TRANSACTION HISTORY ERROR:",
-                error
-            );
 
             res.status(500).json({
 
@@ -1211,7 +1733,7 @@ app.get(
 
 
 // ============================================================
-// SERVICE USE
+// USE SERVICE
 // ============================================================
 
 app.post(
@@ -1228,7 +1750,9 @@ app.post(
 
 
             const service =
-                SERVICES[serviceKey];
+                SERVICES[
+                    serviceKey
+                ];
 
 
             if (!service) {
@@ -1243,10 +1767,6 @@ app.post(
                 });
 
             }
-
-
-            const cost =
-                service.cost;
 
 
             const user =
@@ -1276,7 +1796,8 @@ app.post(
 
 
             if (
-                Number(user.wallet) < cost
+                Number(user.wallet) <
+                service.cost
             ) {
 
                 return res.status(400).json({
@@ -1284,13 +1805,15 @@ app.post(
                     success: false,
 
                     message:
-                        `Wallet मध्ये पुरेसे points नाहीत. ${cost} points आवश्यक आहेत.`,
+                        `Wallet मध्ये पुरेसे points नाहीत. ${service.cost} points आवश्यक आहेत.`,
 
                     wallet:
-                        Number(user.wallet),
+                        Number(
+                            user.wallet
+                        ),
 
                     required:
-                        cost
+                        service.cost
 
                 });
 
@@ -1307,7 +1830,7 @@ app.post(
                                 wallet - ?
                             WHERE id = ?
                         `).run(
-                            cost,
+                            service.cost,
                             user.id
                         );
 
@@ -1320,10 +1843,16 @@ app.post(
                                 amount,
                                 description
                             )
-                            VALUES (?, 'debit', ?, ?)
+                            VALUES
+                            (
+                                ?,
+                                'debit',
+                                ?,
+                                ?
+                            )
                         `).run(
                             user.id,
-                            cost,
+                            service.cost,
                             service.name
                         );
 
@@ -1349,7 +1878,7 @@ app.post(
                 success: true,
 
                 message:
-                    `${service.name} साठी ${cost} points deduct झाले.`,
+                    `${service.name} साठी ${service.cost} points deduct झाले.`,
 
                 service:
                     serviceKey,
@@ -1358,10 +1887,12 @@ app.post(
                     service.name,
 
                 deducted:
-                    cost,
+                    service.cost,
 
                 wallet:
-                    updatedUser.wallet,
+                    Number(
+                        updatedUser.wallet
+                    ),
 
                 redirect:
                     service.page
@@ -1369,7 +1900,6 @@ app.post(
             });
 
         }
-
         catch (error) {
 
             console.error(
@@ -1393,7 +1923,322 @@ app.post(
 
 
 // ============================================================
-// SERVICE INFO
+// FARMER ID PDF DOWNLOAD PAYMENT
+// ============================================================
+
+app.post(
+    "/api/farmer-id/download",
+    requireLogin,
+    (req, res) => {
+
+        try {
+
+            const user =
+                db.prepare(`
+                    SELECT
+                        id,
+                        mobile,
+                        wallet
+                    FROM users
+                    WHERE id = ?
+                `).get(
+                    req.session.userId
+                );
+
+
+            if (!user) {
+
+                return res.status(404).json({
+
+                    success: false,
+
+                    message:
+                        "Customer सापडला नाही.",
+
+                    downloadAllowed:
+                        false
+
+                });
+
+            }
+
+
+            const cost =
+                Number(
+                    SERVICES["farmer-id"]?.cost || 20
+                );
+
+
+            if (
+                Number(user.wallet) <
+                cost
+            ) {
+
+                return res.status(400).json({
+
+                    success: false,
+
+                    message:
+                        `Wallet मध्ये पुरेसे points नाहीत. ${cost} points आवश्यक आहेत.`,
+
+                    wallet:
+                        Number(
+                            user.wallet
+                        ),
+
+                    required:
+                        cost,
+
+                    downloadAllowed:
+                        false
+
+                });
+
+            }
+
+
+            const paymentTransaction =
+                db.transaction(
+                    () => {
+
+                        const currentUser =
+                            db.prepare(`
+                                SELECT wallet
+                                FROM users
+                                WHERE id = ?
+                            `).get(
+                                user.id
+                            );
+
+
+                        if (!currentUser) {
+
+                            throw new Error(
+                                "CUSTOMER_NOT_FOUND"
+                            );
+
+                        }
+
+
+                        if (
+                            Number(
+                                currentUser.wallet
+                            ) < cost
+                        ) {
+
+                            throw new Error(
+                                "INSUFFICIENT_WALLET"
+                            );
+
+                        }
+
+
+                        const updateResult =
+                            db.prepare(`
+                                UPDATE users
+
+                                SET wallet =
+                                    wallet - ?
+
+                                WHERE id = ?
+
+                                AND wallet >= ?
+                            `).run(
+                                cost,
+                                user.id,
+                                cost
+                            );
+
+
+                        if (
+                            updateResult.changes !== 1
+                        ) {
+
+                            throw new Error(
+                                "WALLET_UPDATE_FAILED"
+                            );
+
+                        }
+
+
+                        db.prepare(`
+                            INSERT INTO wallet_transactions
+                            (
+                                user_id,
+                                type,
+                                amount,
+                                description
+                            )
+
+                            VALUES
+                            (
+                                ?,
+                                'debit',
+                                ?,
+                                ?
+                            )
+                        `).run(
+
+                            user.id,
+
+                            cost,
+
+                            "Farmer ID PDF Download"
+
+                        );
+
+                    }
+                );
+
+
+            paymentTransaction();
+
+
+            const updatedUser =
+                db.prepare(`
+                    SELECT wallet
+                    FROM users
+                    WHERE id = ?
+                `).get(
+                    user.id
+                );
+
+
+            if (!updatedUser) {
+
+                return res.status(500).json({
+
+                    success: false,
+
+                    message:
+                        "Wallet update नंतर Customer data मिळाला नाही.",
+
+                    downloadAllowed:
+                        false
+
+                });
+
+            }
+
+
+            return res.status(200).json({
+
+                success: true,
+
+                message:
+                    `Farmer ID PDF Download साठी ${cost} points deduct झाले.`,
+
+                service:
+                    "farmer-id",
+
+                serviceName:
+                    "Farmer ID Service",
+
+                deducted:
+                    cost,
+
+                wallet:
+                    Number(
+                        updatedUser.wallet
+                    ),
+
+                downloadAllowed:
+                    true
+
+            });
+
+        }
+        catch (error) {
+
+            console.error(
+                "FARMER ID DOWNLOAD PAYMENT ERROR:",
+                error
+            );
+
+
+            if (
+                error &&
+                error.message ===
+                "INSUFFICIENT_WALLET"
+            ) {
+
+                return res.status(400).json({
+
+                    success: false,
+
+                    message:
+                        "Wallet मध्ये पुरेसे points नाहीत.",
+
+                    downloadAllowed:
+                        false
+
+                });
+
+            }
+
+
+            if (
+                error &&
+                error.message ===
+                "CUSTOMER_NOT_FOUND"
+            ) {
+
+                return res.status(404).json({
+
+                    success: false,
+
+                    message:
+                        "Customer सापडला नाही.",
+
+                    downloadAllowed:
+                        false
+
+                });
+
+            }
+
+
+            if (
+                error &&
+                error.message ===
+                "WALLET_UPDATE_FAILED"
+            ) {
+
+                return res.status(400).json({
+
+                    success: false,
+
+                    message:
+                        "Wallet update करता आले नाही. कृपया पुन्हा प्रयत्न करा.",
+
+                    downloadAllowed:
+                        false
+
+                });
+
+            }
+
+
+            return res.status(500).json({
+
+                success: false,
+
+                message:
+                    "PDF Download payment करताना server error आला.",
+
+                downloadAllowed:
+                    false
+
+            });
+
+        }
+
+    }
+);
+
+
+// ============================================================
+// SERVICES API
 // ============================================================
 
 app.get(
@@ -1406,8 +2251,7 @@ app.get(
             ).map(
                 ([key, value]) => ({
 
-                    key:
-                        key,
+                    key,
 
                     name:
                         value.name,
@@ -1426,8 +2270,7 @@ app.get(
 
             success: true,
 
-            services:
-                services
+            services
 
         });
 
@@ -1440,14 +2283,23 @@ app.get(
 // ============================================================
 
 const serviceFolders = [
+
     "farmer-id",
+
     "aadhaar",
+
     "pan",
+
     "voter",
+
     "ncmc",
+
     "abha",
+
     "maha-id"
+
 ];
+
 
 serviceFolders.forEach(
     (folder) => {
@@ -1457,14 +2309,17 @@ serviceFolders.forEach(
             requireServiceLogin,
             (req, res) => {
 
-                res.sendFile(
+                sendHtmlFile(
+
+                    res,
+
                     path.join(
-                        __dirname,
-                        "public",
+                        PUBLIC_DIR,
                         "services",
                         folder,
                         "index.html"
                     )
+
                 );
 
             }
@@ -1562,11 +2417,6 @@ app.post(
 
                     if (sessionError) {
 
-                        console.error(
-                            "ADMIN SESSION ERROR:",
-                            sessionError
-                        );
-
                         return res.status(500).json({
 
                             success: false,
@@ -1589,11 +2439,6 @@ app.post(
                         (saveError) => {
 
                             if (saveError) {
-
-                                console.error(
-                                    "ADMIN SESSION SAVE ERROR:",
-                                    saveError
-                                );
 
                                 return res.status(500).json({
 
@@ -1626,7 +2471,6 @@ app.post(
             );
 
         }
-
         catch (error) {
 
             console.error(
@@ -1661,6 +2505,7 @@ app.post(
         req.session.adminId =
             null;
 
+
         res.json({
 
             success: true,
@@ -1678,7 +2523,7 @@ app.post(
 
 
 // ============================================================
-// ADMIN CURRENT LOGIN
+// ADMIN ME
 // ============================================================
 
 app.get(
@@ -1716,8 +2561,7 @@ app.get(
 
             success: true,
 
-            admin:
-                admin
+            admin
 
         });
 
@@ -1726,7 +2570,7 @@ app.get(
 
 
 // ============================================================
-// ADMIN CUSTOMER LIST
+// ADMIN USERS
 // ============================================================
 
 app.get(
@@ -1752,19 +2596,12 @@ app.get(
 
                 success: true,
 
-                users:
-                    users
+                users
 
             });
 
         }
-
         catch (error) {
-
-            console.error(
-                "ADMIN USERS ERROR:",
-                error
-            );
 
             res.status(500).json({
 
@@ -1782,7 +2619,7 @@ app.get(
 
 
 // ============================================================
-// ADMIN SINGLE CUSTOMER
+// ADMIN SINGLE USER
 // ============================================================
 
 app.get(
@@ -1799,7 +2636,9 @@ app.get(
 
 
             if (
-                !Number.isInteger(userId)
+                !Number.isInteger(
+                    userId
+                )
             ) {
 
                 return res.status(400).json({
@@ -1846,19 +2685,12 @@ app.get(
 
                 success: true,
 
-                user:
-                    user
+                user
 
             });
 
         }
-
         catch (error) {
-
-            console.error(
-                "ADMIN SINGLE USER ERROR:",
-                error
-            );
 
             res.status(500).json({
 
@@ -1897,12 +2729,16 @@ app.get(
                         wallet_requests.status,
                         wallet_requests.created_at,
                         wallet_requests.verified_at
+
                     FROM wallet_requests
+
                     JOIN users
-                        ON users.id =
-                           wallet_requests.user_id
+                    ON users.id =
+                       wallet_requests.user_id
+
                     ORDER BY
                         wallet_requests.id DESC
+
                 `).all();
 
 
@@ -1910,19 +2746,12 @@ app.get(
 
                 success: true,
 
-                requests:
-                    requests
+                requests
 
             });
 
         }
-
         catch (error) {
-
-            console.error(
-                "ADMIN WALLET REQUESTS ERROR:",
-                error
-            );
 
             res.status(500).json({
 
@@ -1940,7 +2769,7 @@ app.get(
 
 
 // ============================================================
-// ADMIN PENDING WALLET REQUEST COUNT
+// PENDING COUNT
 // ============================================================
 
 app.get(
@@ -1952,9 +2781,14 @@ app.get(
 
             const result =
                 db.prepare(`
-                    SELECT COUNT(*) AS count
+                    SELECT
+                        COUNT(*) AS count
+
                     FROM wallet_requests
-                    WHERE status = 'pending'
+
+                    WHERE status =
+                        'pending'
+
                 `).get();
 
 
@@ -1970,13 +2804,7 @@ app.get(
             });
 
         }
-
         catch (error) {
-
-            console.error(
-                "PENDING COUNT ERROR:",
-                error
-            );
 
             res.status(500).json({
 
@@ -1994,7 +2822,7 @@ app.get(
 
 
 // ============================================================
-// ADMIN APPROVE WALLET REQUEST
+// APPROVE WALLET
 // ============================================================
 
 app.post(
@@ -2075,22 +2903,33 @@ app.post(
 
                         db.prepare(`
                             UPDATE users
+
                             SET wallet =
                                 wallet + ?
+
                             WHERE id = ?
+
                         `).run(
+
                             request.amount,
+
                             request.user_id
+
                         );
 
 
                         db.prepare(`
                             UPDATE wallet_requests
+
                             SET
-                                status = 'approved',
+                                status =
+                                    'approved',
+
                                 verified_at =
                                     CURRENT_TIMESTAMP
+
                             WHERE id = ?
+
                         `).run(
                             requestId
                         );
@@ -2104,16 +2943,23 @@ app.post(
                                 amount,
                                 description
                             )
-                            VALUES (
+
+                            VALUES
+                            (
                                 ?,
                                 'credit',
                                 ?,
                                 ?
                             )
+
                         `).run(
+
                             request.user_id,
+
                             request.amount,
+
                             "Wallet Add Money"
+
                         );
 
                     }
@@ -2144,12 +2990,13 @@ app.post(
                     request.amount,
 
                 wallet:
-                    updatedUser.wallet
+                    Number(
+                        updatedUser.wallet
+                    )
 
             });
 
         }
-
         catch (error) {
 
             console.error(
@@ -2173,7 +3020,7 @@ app.post(
 
 
 // ============================================================
-// ADMIN REJECT WALLET REQUEST
+// REJECT WALLET
 // ============================================================
 
 app.post(
@@ -2187,24 +3034,6 @@ app.post(
                 Number(
                     req.params.id
                 );
-
-
-            if (
-                !Number.isInteger(
-                    requestId
-                )
-            ) {
-
-                return res.status(400).json({
-
-                    success: false,
-
-                    message:
-                        "Invalid Request ID."
-
-                });
-
-            }
 
 
             const request =
@@ -2250,11 +3079,16 @@ app.post(
 
             db.prepare(`
                 UPDATE wallet_requests
+
                 SET
-                    status = 'rejected',
+                    status =
+                        'rejected',
+
                     verified_at =
                         CURRENT_TIMESTAMP
+
                 WHERE id = ?
+
             `).run(
                 requestId
             );
@@ -2270,13 +3104,7 @@ app.post(
             });
 
         }
-
         catch (error) {
-
-            console.error(
-                "REJECT WALLET ERROR:",
-                error
-            );
 
             res.status(500).json({
 
@@ -2294,7 +3122,7 @@ app.post(
 
 
 // ============================================================
-// ADMIN ADD POINTS MANUALLY
+// ADMIN ADD POINTS
 // ============================================================
 
 app.post(
@@ -2365,9 +3193,12 @@ app.post(
 
                         db.prepare(`
                             UPDATE users
+
                             SET wallet =
                                 wallet + ?
+
                             WHERE id = ?
+
                         `).run(
                             points,
                             userId
@@ -2382,16 +3213,23 @@ app.post(
                                 amount,
                                 description
                             )
-                            VALUES (
+
+                            VALUES
+                            (
                                 ?,
                                 'credit',
                                 ?,
                                 ?
                             )
+
                         `).run(
+
                             userId,
+
                             points,
+
                             "Admin Manual Points"
+
                         );
 
                     }
@@ -2422,18 +3260,14 @@ app.post(
                     user.mobile,
 
                 wallet:
-                    updatedUser.wallet
+                    Number(
+                        updatedUser.wallet
+                    )
 
             });
 
         }
-
         catch (error) {
-
-            console.error(
-                "ADD POINTS ERROR:",
-                error
-            );
 
             res.status(500).json({
 
@@ -2451,7 +3285,7 @@ app.post(
 
 
 // ============================================================
-// ADMIN DASHBOARD DATA
+// ADMIN DASHBOARD
 // ============================================================
 
 app.get(
@@ -2463,35 +3297,49 @@ app.get(
 
             const customers =
                 db.prepare(`
-                    SELECT COUNT(*) AS total
+                    SELECT
+                        COUNT(*) AS total
                     FROM users
                 `).get().total;
 
 
             const pendingRequests =
                 db.prepare(`
-                    SELECT COUNT(*) AS total
+                    SELECT
+                        COUNT(*) AS total
+
                     FROM wallet_requests
-                    WHERE status = 'pending'
+
+                    WHERE status =
+                        'pending'
+
                 `).get().total;
 
 
             const approvedRequests =
                 db.prepare(`
-                    SELECT COUNT(*) AS total
+                    SELECT
+                        COUNT(*) AS total
+
                     FROM wallet_requests
-                    WHERE status = 'approved'
+
+                    WHERE status =
+                        'approved'
+
                 `).get().total;
 
 
             const totalWallet =
                 db.prepare(`
                     SELECT
+
                         COALESCE(
                             SUM(wallet),
                             0
                         ) AS total
+
                     FROM users
+
                 `).get().total;
 
 
@@ -2502,29 +3350,31 @@ app.get(
                 stats: {
 
                     customers:
-                        customers,
+                        Number(
+                            customers || 0
+                        ),
 
                     pendingRequests:
-                        pendingRequests,
+                        Number(
+                            pendingRequests || 0
+                        ),
 
                     approvedRequests:
-                        approvedRequests,
+                        Number(
+                            approvedRequests || 0
+                        ),
 
                     totalWallet:
-                        totalWallet
+                        Number(
+                            totalWallet || 0
+                        )
 
                 }
 
             });
 
         }
-
         catch (error) {
-
-            console.error(
-                "ADMIN DASHBOARD ERROR:",
-                error
-            );
 
             res.status(500).json({
 
@@ -2542,7 +3392,210 @@ app.get(
 
 
 // ============================================================
-// 404 PAGE
+// FILE WATCHER
+// ============================================================
+
+let reloadTimer =
+    null;
+
+
+function notifyLiveReload() {
+
+    liveVersion =
+        Date.now();
+
+
+    console.log(
+        "LIVE RELOAD: CHANGE DETECTED"
+    );
+
+
+    for (
+        const client of liveReloadClients
+    ) {
+
+        try {
+
+            client.write(
+                "data: reload\n\n"
+            );
+
+        }
+        catch (error) {
+
+            liveReloadClients.delete(
+                client
+            );
+
+        }
+
+    }
+
+}
+
+
+function startFileWatcher() {
+
+    if (
+        !fs.existsSync(
+            PUBLIC_DIR
+        )
+    ) {
+
+        console.log(
+            "WARNING: public folder सापडला नाही."
+        );
+
+        return;
+
+    }
+
+
+    try {
+
+        fs.watch(
+            PUBLIC_DIR,
+            {
+                recursive: true
+            },
+            (eventType, filename) => {
+
+                if (!filename) {
+
+                    return;
+
+                }
+
+
+                const fileName =
+                    String(
+                        filename
+                    );
+
+
+                if (
+                    fileName.includes(
+                        "node_modules"
+                    )
+                ) {
+
+                    return;
+
+                }
+
+
+                if (
+                    fileName.endsWith(
+                        ".tmp"
+                    )
+                ) {
+
+                    return;
+
+                }
+
+
+                if (
+                    fileName.endsWith(
+                        ".log"
+                    )
+                ) {
+
+                    return;
+
+                }
+
+
+                console.log(
+                    `FILE CHANGED: ${fileName}`
+                );
+
+
+                clearTimeout(
+                    reloadTimer
+                );
+
+
+                reloadTimer =
+                    setTimeout(
+                        () => {
+
+                            notifyLiveReload();
+
+                        },
+                        250
+                    );
+
+            }
+        );
+
+
+        console.log(
+            "LIVE FILE WATCHER ACTIVE."
+        );
+
+        console.log(
+            "HTML / CSS / JS changes will auto-refresh."
+        );
+
+    }
+    catch (error) {
+
+        console.error(
+            "LIVE FILE WATCHER ERROR:",
+            error
+        );
+
+    }
+
+}
+
+
+startFileWatcher();
+
+
+// ============================================================
+// STATIC FILES
+// ============================================================
+
+app.use(
+    express.static(
+        PUBLIC_DIR,
+        {
+
+            etag: false,
+
+            lastModified: false,
+
+            maxAge: 0,
+
+            setHeaders:
+                (res) => {
+
+                    res.setHeader(
+                        "Cache-Control",
+                        "no-store, no-cache, must-revalidate, proxy-revalidate"
+                    );
+
+                    res.setHeader(
+                        "Pragma",
+                        "no-cache"
+                    );
+
+                    res.setHeader(
+                        "Expires",
+                        "0"
+                    );
+
+                }
+
+        }
+    )
+);
+
+
+// ============================================================
+// 404
 // ============================================================
 
 app.use(
@@ -2632,13 +3685,6 @@ a {
 
 }
 
-a:hover {
-
-    background:
-        #0b4d9c;
-
-}
-
 </style>
 
 </head>
@@ -2657,6 +3703,8 @@ a:hover {
 ← Home Page
 </a>
 
+<script src="/__live-reload.js"></script>
+
 </body>
 
 </html>
@@ -2668,52 +3716,195 @@ a:hover {
 
 
 // ============================================================
-// START SERVER
+// SERVER START
 // ============================================================
 
-app.listen(
-    PORT,
-    () => {
+const server =
+    app.listen(
+        PORT,
+        () => {
 
-        console.log(
-            "================================================"
+            console.log("");
+
+            console.log(
+                "================================================"
+            );
+
+            console.log(
+                "        APANI ONLINE SARKAR"
+            );
+
+            console.log(
+                "================================================"
+            );
+
+            console.log(
+                `Server Started: http://localhost:${PORT}`
+            );
+
+            console.log(
+                "================================================"
+            );
+
+            console.log(
+                "Customer Login: /login/"
+            );
+
+            console.log(
+                "Customer Register: /register/"
+            );
+
+            console.log(
+                "Customer Home : /home/"
+            );
+
+            console.log(
+                "Admin Panel   : /admin/"
+            );
+
+            console.log(
+                "Admin Username: admin"
+            );
+
+            console.log(
+                "Admin Password: admin123"
+            );
+
+            console.log(
+                "================================================"
+            );
+
+            console.log(
+                "LIVE RELOAD: ACTIVE"
+            );
+
+            console.log(
+                "HTML / CSS / JS changes will auto-refresh."
+            );
+
+            console.log(
+                "================================================"
+            );
+
+            console.log("");
+
+        }
+    );
+
+
+// ============================================================
+// SERVER ERROR
+// ============================================================
+
+server.on(
+    "error",
+    (error) => {
+
+        console.error(
+            "SERVER ERROR:",
+            error
         );
 
-        console.log(
-            "APANI ONLINE SARKAR"
-        );
 
-        console.log(
-            `Server Started: http://localhost:${PORT}`
-        );
+        if (
+            error.code ===
+            "EADDRINUSE"
+        ) {
 
-        console.log(
-            "================================================"
-        );
+            console.error(
+                `Port ${PORT} already वापरात आहे.`
+            );
 
-        console.log(
-            "Customer Login: /login/"
-        );
+            console.error(
+                "आधी चालू असलेला Node server बंद करा."
+            );
 
-        console.log(
-            "Customer Home: /home/"
-        );
+            process.exit(1);
 
-        console.log(
-            "Admin Panel: /admin/"
-        );
+        }
 
-        console.log(
-            "Admin Username: admin"
-        );
+    }
+);
 
-        console.log(
-            "Admin Password: admin123"
-        );
 
-        console.log(
-            "================================================"
+// ============================================================
+// PROCESS ERRORS
+// ============================================================
+
+process.on(
+    "uncaughtException",
+    (error) => {
+
+        console.error(
+            "UNCAUGHT EXCEPTION:",
+            error
         );
 
     }
+);
+
+
+process.on(
+    "unhandledRejection",
+    (error) => {
+
+        console.error(
+            "UNHANDLED REJECTION:",
+            error
+        );
+
+    }
+);
+
+
+// ============================================================
+// GRACEFUL SHUTDOWN
+// ============================================================
+
+function shutdown(
+    signal
+) {
+
+    console.log(
+        `${signal} received. Server shutting down...`
+    );
+
+
+    server.close(
+        () => {
+
+            try {
+
+                db.close();
+
+            }
+            catch (error) {
+
+                console.error(
+                    "Database close error:",
+                    error
+                );
+
+            }
+
+
+            process.exit(0);
+
+        }
+    );
+
+}
+
+
+process.on(
+    "SIGINT",
+    () =>
+        shutdown("SIGINT")
+);
+
+
+process.on(
+    "SIGTERM",
+    () =>
+        shutdown("SIGTERM")
 );

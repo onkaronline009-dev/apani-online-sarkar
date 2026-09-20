@@ -1,3491 +1,1022 @@
 <!DOCTYPE html>
-<html lang="mr">
-
+<html lang="en">
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Farmer ID Services | अपनी ONLINE SARKAR</title>
-
-<!-- QR CODE -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-
-<!-- HTML2CANVAS -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-
-<!-- JSPDF -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-
-
-<style>
-
-/* =========================================================
-   BASIC
-========================================================= */
-
-*{
-    box-sizing:border-box;
-}
-
-html{
-    scroll-behavior:smooth;
-}
-
-body{
-    margin:0;
-    padding:0;
-    background:#f5f8fc;
-    color:#111;
-    font-family:Arial, Helvetica, sans-serif;
-}
-
-
-/* =========================================================
-   MESSAGE
-========================================================= */
-
-#serviceMessage{
-    position:fixed;
-    top:20px;
-    left:50%;
-    transform:translateX(-50%);
-    z-index:99999;
-    width:calc(100% - 30px);
-    max-width:550px;
-    display:none;
-    padding:15px 18px;
-    border-radius:12px;
-    font-size:15px;
-    font-weight:700;
-    text-align:center;
-    box-shadow:0 8px 30px rgba(0,0,0,.18);
-}
-
-#serviceMessage.success{
-    display:block;
-    background:#e8fff1;
-    border:1px solid #83dca4;
-    color:#137333;
-}
-
-#serviceMessage.error{
-    display:block;
-    background:#fff0f0;
-    border:1px solid #f0a0a0;
-    color:#b42318;
-}
-
-
-/* =========================================================
-   HEADER
-========================================================= */
-
-.main-header{
-    background:#fff;
-    border-bottom:1px solid #e0e6ef;
-    padding:14px 20px;
-    position:sticky;
-    top:0;
-    z-index:5000;
-    box-shadow:0 2px 10px rgba(0,0,0,.06);
-}
-
-.header-inner{
-    max-width:1100px;
-    margin:auto;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:15px;
-}
-
-.logo-area{
-    display:flex;
-    align-items:center;
-    gap:10px;
-}
-
-.logo-icon{
-    width:42px;
-    height:42px;
-    border-radius:10px;
-    background:#eaf2ff;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:24px;
-}
-
-.logo-text{
-    font-size:18px;
-    font-weight:800;
-    color:#123f86;
-}
-
-.logo-text span{
-    display:block;
-    color:#f05a28;
-    font-size:12px;
-    margin-top:2px;
-}
-
-.back-home{
-    text-decoration:none;
-    background:#0b3d82;
-    color:white;
-    padding:9px 15px;
-    border-radius:7px;
-    font-size:13px;
-    font-weight:700;
-}
-
-
-/* =========================================================
-   PAGE
-========================================================= */
-
-.page-container{
-    width:100%;
-    max-width:1100px;
-    margin:auto;
-    padding:25px 15px 50px;
-}
-
-
-/* =========================================================
-   TOP AREA
-========================================================= */
-
-.top-area{
-    text-align:center;
-    margin-bottom:25px;
-}
-
-.service-label{
-    display:inline-block;
-    color:#f05a28;
-    font-size:13px;
-    font-weight:700;
-    margin-bottom:5px;
-}
-
-.top-area h1{
-    margin:0;
-    color:#173f86;
-    font-size:28px;
-}
-
-.top-area p{
-    margin:7px 0 0;
-    color:#777;
-    font-size:14px;
-}
-
-.back-button{
-    display:inline-block;
-    margin-bottom:15px;
-    text-decoration:none;
-    color:#0b3d82;
-    font-size:14px;
-    font-weight:700;
-}
-
-
-/* =========================================================
-   SERVICE PANELS
-========================================================= */
-
-.service-panels{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:16px;
-    margin:25px auto 30px;
-}
-
-.service-panel{
-    background:#fff;
-    border:1px solid #dce2ea;
-    border-radius:14px;
-    min-height:225px;
-    padding:20px 15px;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-    box-shadow:0 3px 12px rgba(0,0,0,.09);
-    cursor:pointer;
-    transition:.2s ease;
-}
-
-.service-panel:hover{
-    transform:translateY(-4px);
-    box-shadow:0 8px 20px rgba(0,0,0,.14);
-    border-color:#b8cbe7;
-}
-
-.panel-icon{
-    width:60px;
-    height:60px;
-    border-radius:13px;
-    background:#eef5ff;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:31px;
-    margin-bottom:12px;
-}
-
-.service-panel h3{
-    margin:0;
-    color:#123f86;
-    font-size:17px;
-    line-height:1.35;
-}
-
-.service-panel h3 span{
-    display:block;
-    color:#f05a28;
-    font-size:13px;
-    font-weight:500;
-    margin-top:4px;
-}
-
-.service-panel p{
-    color:#777;
-    font-size:12px;
-    line-height:1.5;
-    margin:8px 0 14px;
-}
-
-.panel-button{
-    border:0;
-    background:#0b3d82;
-    color:#fff;
-    border-radius:6px;
-    padding:9px 16px;
-    font-size:12px;
-    font-weight:700;
-    cursor:pointer;
-}
-
-.service-panel.active{
-    border-color:#0b3d82;
-    box-shadow:0 0 0 2px rgba(11,61,130,.08);
-}
-
-
-/* =========================================================
-   SERVICE CONTENT
-========================================================= */
-
-.service-content{
-    display:none;
-    background:#fff;
-    border:1px solid #dbe3ee;
-    border-radius:14px;
-    padding:25px;
-    margin-top:20px;
-    box-shadow:0 3px 12px rgba(0,0,0,.07);
-}
-
-.service-content.active{
-    display:block;
-}
-
-.content-title{
-    text-align:center;
-    margin-bottom:20px;
-}
-
-.content-title h2{
-    margin:0;
-    color:#173f86;
-    font-size:23px;
-}
-
-.content-title p{
-    color:#777;
-    font-size:14px;
-}
-
-.notice-box{
-    background:#f7faff;
-    border:1px solid #cbdcf5;
-    color:#17418a;
-    padding:16px;
-    border-radius:8px;
-    text-align:center;
-    line-height:1.6;
-    margin-bottom:20px;
-}
-
-.action-center{
-    text-align:center;
-}
-
-.large-button{
-    border:0;
-    background:#0b3d82;
-    color:#fff;
-    padding:12px 25px;
-    border-radius:7px;
-    font-size:14px;
-    font-weight:700;
-    cursor:pointer;
-}
-
-.close-panel{
-    margin-left:8px;
-    border:1px solid #ccc;
-    background:#fff;
-    color:#333;
-    padding:11px 20px;
-    border-radius:7px;
-    font-weight:700;
-    cursor:pointer;
-}
-
-
-/* =========================================================
-   FORM
-========================================================= */
-
-.form-section{
-    display:none;
-    background:#fff;
-    border:1px solid #dce2ea;
-    border-radius:14px;
-    padding:25px;
-    margin-top:20px;
-    box-shadow:0 3px 15px rgba(0,0,0,.08);
-}
-
-.form-section.active{
-    display:block;
-}
-
-.form-title{
-    text-align:center;
-    margin-bottom:25px;
-}
-
-.form-title span{
-    color:#f05a28;
-    font-size:13px;
-    font-weight:700;
-}
-
-.form-title h2{
-    color:#173f86;
-    margin:5px 0;
-    font-size:24px;
-}
-
-.form-title p{
-    color:#777;
-    font-size:14px;
-    margin:0;
-}
-
-.form-group-title{
-    margin:25px 0 15px;
-    padding:10px 13px;
-    background:#f1f6ff;
-    border-left:4px solid #0b3d82;
-    color:#173f86;
-    font-size:16px;
-    font-weight:800;
-    border-radius:5px;
-}
-
-.form-grid{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:15px;
-}
-
-.input-box{
-    display:flex;
-    flex-direction:column;
-}
-
-.input-box label{
-    font-size:13px;
-    font-weight:700;
-    color:#333;
-    margin-bottom:6px;
-}
-
-.input-box input,
-.input-box select,
-.input-box textarea{
-    width:100%;
-    border:1px solid #cfd7e3;
-    border-radius:7px;
-    padding:11px;
-    font-size:14px;
-    outline:none;
-    background:#fff;
-}
-
-.input-box input:focus,
-.input-box select:focus,
-.input-box textarea:focus{
-    border-color:#0b3d82;
-    box-shadow:0 0 0 2px rgba(11,61,130,.08);
-}
-
-.full-width{
-    grid-column:1 / -1;
-}
-
-
-/* =========================================================
-   LAND
-========================================================= */
-
-.land-row{
-    display:grid;
-    grid-template-columns:1fr 1fr 1fr 45px;
-    gap:12px;
-    align-items:end;
-    margin-bottom:12px;
-}
-
-.remove-land{
-    height:40px;
-    border:0;
-    background:#ffe9e9;
-    color:#b42318;
-    border-radius:6px;
-    cursor:pointer;
-    font-size:17px;
-    font-weight:bold;
-}
-
-.add-land-button{
-    border:0;
-    background:#eaf2ff;
-    color:#0b3d82;
-    padding:10px 17px;
-    border-radius:6px;
-    cursor:pointer;
-    font-weight:700;
-}
-
-
-/* =========================================================
-   PHOTO UPLOAD PREVIEW
-========================================================= */
-
-.photo-upload{
-    display:flex;
-    flex-direction:column;
-    gap:10px;
-}
-
-.photo-upload label{
-    font-weight:700;
-    font-size:13px;
-}
-
-.photo-preview{
-    width:150px;
-    height:180px;
-    border:1px dashed #9aa9bc;
-    border-radius:8px;
-    background:#f7f9fc;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    overflow:hidden;
-    position:relative;
-}
-
-.photo-preview img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    display:none;
-}
-
-.photo-preview span{
-    color:#888;
-    font-size:12px;
-    text-align:center;
-}
-
-
-/* =========================================================
-   FORM BUTTONS
-========================================================= */
-
-.form-buttons{
-    display:flex;
-    justify-content:center;
-    flex-wrap:wrap;
-    gap:10px;
-    margin-top:30px;
-}
-
-.form-buttons button{
-    border:0;
-    border-radius:7px;
-    padding:11px 18px;
-    cursor:pointer;
-    font-weight:700;
-    font-size:13px;
-}
-
-.preview-button{
-    background:#eef5ff;
-    color:#0b3d82;
-}
-
-.pdf-button{
-    background:#e8fff1;
-    color:#137333;
-}
-
-.print-button{
-    background:#fff4df;
-    color:#9a6700;
-}
-
-
-/* =========================================================
-   PREVIEW SECTION
-========================================================= */
-
-.preview-section{
-    display:none;
-    background:#fff;
-    border:1px solid #dce2ea;
-    border-radius:14px;
-    padding:25px;
-    margin-top:25px;
-    box-shadow:0 3px 15px rgba(0,0,0,.08);
-}
-
-.preview-section.active{
-    display:block;
-}
-
-.preview-title{
-    text-align:center;
-}
-
-.preview-title span{
-    color:#f05a28;
-    font-size:12px;
-    font-weight:800;
-}
-
-.preview-title h2{
-    margin:5px 0;
-    color:#173f86;
-}
-
-.preview-title p{
-    color:#777;
-    font-size:13px;
-}
-
-.sample-warning{
-    max-width:700px;
-    margin:15px auto;
-    text-align:center;
-    padding:8px;
-    background:#fff4df;
-    border:1px solid #f0d49a;
-    color:#9a6700;
-    border-radius:6px;
-    font-size:11px;
-    font-weight:800;
-}
-
-.card-heading{
-    text-align:center;
-    color:#173f86;
-    font-weight:800;
-    margin:25px 0 10px;
-    font-size:14px;
-}
-
-
-/* =========================================================
-   CARD WRAPPER
-========================================================= */
-
-.card-wrapper{
-    position:relative;
-    width:100%;
-    max-width:760px;
-    margin:auto;
-    overflow:hidden;
-    background:#fff;
-    line-height:normal;
-}
-
-.card-template{
-    display:block;
-    width:100%;
-    height:auto;
-    position:relative;
-    z-index:1;
-}
-
-
-/* =========================================================
-   ⭐ FARMER PHOTO ON CARD
-========================================================= */
-
-.card-photo-overlay{
-
-    position:absolute;
-
-    /*
-       PHOTO POSITION
-       template प्रमाणे photo box:
-       left 6%
-       top 24.5%
-    */
-
-    left:6%;
-    top:24.5%;
-
-    /*
-       PHOTO SIZE
-    */
-
-    width:24%;
-    height:50%;
-
-    object-fit:cover;
-
-    /*
-       photo box मध्येच crop
-    */
-
-    object-position:center;
-
-    border:0;
-    border-radius:5px;
-
-    display:none;
-
-    z-index:10;
-
-    background:#fff;
-
-}
-
-
-/* =========================================================
-   CARD TEXT OVERLAYS
-========================================================= */
-
-.overlay{
-    position:absolute;
-    z-index:20;
-    color:#111;
-    font-size:14px;
-    font-weight:600;
-    white-space:nowrap;
-}
-
-.field-label{
-    font-weight:800;
-}
-
-.approval-overlay{
-    top:9%;
-    left:67%;
-}
-
-.name-marathi{
-    top:30%;
-    left:35%;
-}
-
-.name-english{
-    top:37%;
-    left:35%;
-}
-
-.gender-overlay{
-    top:44%;
-    left:35%;
-}
-
-.dob-overlay{
-    top:51%;
-    left:35%;
-}
-
-.caste-overlay{
-    top:58%;
-    left:35%;
-}
-
-.area-overlay{
-    top:65%;
-    left:35%;
-}
-
-.aadhaar-overlay{
-    top:72%;
-    left:35%;
-}
-
-.farmer-id-overlay{
-    top:80%;
-    left:35%;
-}
-
-
-/* =========================================================
-   ⭐ QR CODE - BIGGER
-========================================================= */
-
-.qr-overlay{
-
-    position:absolute;
-
-    right:5%;
-
-    bottom:7%;
-
-    width:120px;
-
-    height:120px;
-
-    background:#fff;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    z-index:30;
-
-    padding:3px;
-
-    border:1px solid #ddd;
-
-    border-radius:3px;
-
-    overflow:hidden;
-}
-
-.qr-overlay img,
-.qr-overlay canvas{
-
-    width:100% !important;
-    height:100% !important;
-
-    display:block;
-}
-
-
-/* =========================================================
-   BACK CARD
-========================================================= */
-
-.address-overlay{
-    top:15%;
-    left:10%;
-    width:80%;
-    white-space:normal;
-}
-
-.location-overlay{
-    top:35%;
-    left:10%;
-}
-
-.download-date-overlay{
-    top:82%;
-    left:10%;
-}
-
-.land-table-overlay{
-    position:absolute;
-    top:48%;
-    left:8%;
-    width:84%;
-    z-index:20;
-}
-
-.land-details-table{
-    width:100%;
-    border-collapse:collapse;
-    font-size:12px;
-    background:rgba(255,255,255,.88);
-}
-
-.land-details-table th,
-.land-details-table td{
-    border:1px solid #333;
-    padding:5px;
-    text-align:center;
-}
-
-
-/* =========================================================
-   PDF NOTE
-========================================================= */
-
-.pdf-note{
-    text-align:center;
-    margin-top:20px;
-    padding:10px;
-    background:#f7faff;
-    color:#17418a;
-    border:1px solid #cbdcf5;
-    border-radius:7px;
-    font-size:12px;
-}
-
-
-/* =========================================================
-   FOOTER
-========================================================= */
-
-footer{
-    margin-top:40px;
-    text-align:center;
-    color:#777;
-    font-size:12px;
-    line-height:1.6;
-}
-
-footer strong{
-    color:#173f86;
-}
-
-
-/* =========================================================
-   TABLET
-========================================================= */
-
-@media(max-width:850px){
-
-    .service-panels{
-        grid-template-columns:repeat(2,1fr);
-    }
-
-}
-
-
-/* =========================================================
-   MOBILE
-========================================================= */
-
-@media(max-width:650px){
-
-    .main-header{
-        padding:10px 12px;
-    }
-
-    .logo-text{
-        font-size:15px;
-    }
-
-    .back-home{
-        padding:8px 10px;
-        font-size:11px;
-    }
-
-    .page-container{
-        padding:20px 10px 40px;
-    }
-
-    .top-area h1{
-        font-size:23px;
-    }
-
-    .service-panels{
-        grid-template-columns:1fr;
-    }
-
-    .service-panel{
-        min-height:190px;
-    }
-
-    .form-section,
-    .preview-section,
-    .service-content{
-        padding:16px;
-    }
-
-    .form-grid{
-        grid-template-columns:1fr;
-    }
-
-    .land-row{
-        grid-template-columns:1fr;
-        padding:12px;
-        border:1px solid #ddd;
-        border-radius:8px;
-    }
-
-    .remove-land{
-        width:100%;
-    }
-
-    .overlay{
-        font-size:8px;
-    }
-
-    /*
-       MOBILE PHOTO
-    */
-
-    .card-photo-overlay{
-        left:6%;
-        top:24.5%;
-        width:24%;
-        height:50%;
-    }
-
-    /*
-       MOBILE QR
-    */
-
-    .qr-overlay{
-        width:85px;
-        height:85px;
-        right:4%;
-        bottom:6%;
-    }
-
-}
-
-
-/* =========================================================
-   PRINT
-========================================================= */
-
-@media print{
-
-    body{
-        background:white;
-    }
-
-    .main-header,
-    .top-area,
-    .service-panels,
-    .service-content,
-    .form-section,
-    footer,
-    .preview-title,
-    .sample-warning,
-    .card-heading,
-    .pdf-note{
-        display:none !important;
-    }
-
-    .page-container{
-        max-width:none;
-        padding:0;
-    }
-
-    .preview-section{
-        display:block !important;
-        border:0;
-        box-shadow:none;
-        margin:0;
-        padding:0;
-    }
-
-    .card-wrapper{
-        max-width:760px;
-        page-break-inside:avoid;
-        margin:10px auto;
-    }
-
-    .card-photo-overlay{
-        display:block !important;
-    }
-
-}
-
-
-/* =========================================================
-   PDF/SCREEN PHOTO FORCE
-========================================================= */
-
-#cardPhoto[src]{
-    z-index:10;
-}
-
-
-/* =========================================================
-   PREVENT QR SIZE FROM LIBRARY
-========================================================= */
-
-#qrcode canvas,
-#qrcode img{
-    width:100% !important;
-    height:100% !important;
-}
-
-</style>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Farmer ID Card</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* LAND LOCATION */
+        .land-location-row{
+            display:grid;
+            grid-template-columns:1fr 1fr 1fr;
+            gap:10px;
+            margin-bottom:8px;
+        }
+
+        .land-location-row input{
+            width:100%;
+            padding:8px 10px;
+            border:1px solid #aaa;
+            border-radius:4px;
+            font-size:14px;
+        }
+
+        .land-row{
+            display:grid;
+            grid-template-columns:1fr 1fr 1fr;
+            gap:10px;
+            margin-bottom:8px;
+        }
+
+        .land-row input{
+            width:100%;
+            padding:8px 10px;
+            border:1px solid #aaa;
+            border-radius:4px;
+            font-size:14px;
+        }
+
+        .land-item{
+            margin-bottom:10px;
+            padding:10px;
+            border:1px solid #ddd;
+            border-radius:5px;
+            background:#fafafa;
+        }
+
+        .land-heading{
+            font-weight:bold;
+            margin-bottom:6px;
+        }
+
+        .remove-land{
+            background:#d9534f;
+            color:white;
+            border:0;
+            padding:5px 10px;
+            border-radius:4px;
+            cursor:pointer;
+            margin-top:5px;
+        }
+
+        .add-land-btn{
+            background:#198754;
+            color:white;
+            border:0;
+            padding:7px 14px;
+            border-radius:4px;
+            cursor:pointer;
+            margin-bottom:10px;
+        }
+
+        .pdf-btn{
+            background:#0d6efd;
+            color:white;
+            border:0;
+            padding:8px 15px;
+            border-radius:4px;
+            cursor:pointer;
+            margin-left:5px;
+        }
+
+        .pdf-btn:disabled{
+            opacity:0.6;
+            cursor:not-allowed;
+        }
+
+        /* PDF मध्ये buttons दिसू नयेत */
+        .pdf-hide{
+            display:none !important;
+        }
+    </style>
 </head>
-
 
 <body>
 
+<div class="page">
 
-<!-- =========================================================
-     MESSAGE
-========================================================= -->
+    <!-- ================= FORM ================= -->
 
-<div id="serviceMessage"></div>
+    <div class="form-box">
 
+        <h2>Farmer Details</h2>
 
-<!-- =========================================================
-     HEADER
-========================================================= -->
+        <div class="form-grid">
 
-<header class="main-header">
-
-    <div class="header-inner">
-
-        <div class="logo-area">
-
-            <div class="logo-icon">
-                🌾
+            <div>
+                <label>Customer Name</label>
+                <input type="text" id="name" placeholder="Enter Name">
             </div>
 
-            <div class="logo-text">
+            <div>
+                <label>Gender</label>
+                <select id="gender">
+                    <option value="">Select</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                </select>
+            </div>
 
-                अपनी ONLINE SARKAR
+            <div>
+                <label>Date of Birth</label>
+                <input type="text" id="dob" placeholder="DD/MM/YYYY">
+            </div>
 
-                <span>
-                    Farmer ID Services
-                </span>
+            <div>
+                <label>Caste</label>
+                <input type="text" id="caste" placeholder="Enter Caste">
+            </div>
+
+            <div>
+                <label>Area</label>
+                <input type="text" id="area" placeholder="Rural / Urban">
+            </div>
+
+            <div>
+                <label>Aadhaar</label>
+                <input type="text" id="aadhaar" placeholder="Enter Aadhaar">
+            </div>
+
+            <div>
+                <label>Farmer ID</label>
+                <input type="text" id="farmerId" placeholder="Enter Farmer ID">
+            </div>
+
+            <div>
+                <label>Photo</label>
+                <input type="file" id="photo" accept="image/*">
+            </div>
+
+        </div>
+
+
+        <!-- ================= ADDRESS ================= -->
+
+        <h3>Address Details</h3>
+
+        <textarea id="address"
+                  placeholder="Enter Address"></textarea>
+
+
+        <!-- ================= LAND DETAILS ================= -->
+
+        <h3>Land Details</h3>
+
+        <div id="landContainer">
+
+            <!-- LAND 1 -->
+
+            <div class="land-item">
+
+                <div class="land-heading">
+                    Land 1
+                </div>
+
+                <div class="land-location-row">
+
+                    <input type="text"
+                           class="district"
+                           placeholder="District">
+
+                    <input type="text"
+                           class="taluka"
+                           placeholder="Taluka">
+
+                    <input type="text"
+                           class="village"
+                           placeholder="Village">
+
+                </div>
+
+                <div class="land-row">
+
+                    <input type="text"
+                           class="survey"
+                           placeholder="Survey">
+
+                    <input type="text"
+                           class="khata"
+                           placeholder="Khata">
+
+                    <input type="text"
+                           class="land-area"
+                           placeholder="Area">
+
+                </div>
 
             </div>
 
         </div>
 
 
-        <a
-            href="/home/"
-            class="back-home">
+        <!-- ADD LAND -->
 
-            ← Home
+        <button type="button"
+                class="add-land-btn"
+                onclick="addLand()">
+            + Add Land
+        </button>
 
-        </a>
-
-    </div>
-
-</header>
-
-
-
-<main class="page-container">
-
-
-<!-- =========================================================
-     PAGE TITLE
-========================================================= -->
-
-<section class="top-area">
-
-    <a
-        href="/home/"
-        class="back-button">
-
-        ← Home Page
-
-    </a>
-
-    <span class="service-label">
-        FARMER ID SERVICES
-    </span>
-
-    <h1>
-        Farmer ID कार्ड संबंधित सेवा
-    </h1>
-
-    <p>
-        Farmer ID तयार करणे, डाउनलोड करणे, अपडेट व KYC सेवा
-    </p>
-
-</section>
-
-
-
-<!-- =========================================================
-     SERVICE PANELS
-========================================================= -->
-
-<section class="service-panels">
-
-
-<div
-    class="service-panel"
-    onclick="openCreatePanel(this)">
-
-    <div class="panel-icon">
-        🪪
-    </div>
-
-    <h3>
-
-        Farmer ID कार्ड तयार करा
-
-        <span>
-            Create Farmer ID
-        </span>
-
-    </h3>
-
-    <p>
-        नवीन Farmer ID कार्ड तयार करण्यासाठी अर्ज भरा.
-    </p>
-
-    <button
-        type="button"
-        class="panel-button"
-        onclick="event.stopPropagation(); openCreatePanel(this.parentElement)">
-
-        कार्ड तयार करा →
-
-    </button>
-
-</div>
-
-
-
-<div
-    class="service-panel"
-    onclick="openDownloadPanel(this)">
-
-    <div class="panel-icon">
-        📥
-    </div>
-
-    <h3>
-
-        Farmer ID डाउनलोड करा
-
-        <span>
-            Download Card
-        </span>
-
-    </h3>
-
-    <p>
-        तयार झालेले Farmer ID Card शोधा आणि डाउनलोड करा.
-    </p>
-
-    <button
-        type="button"
-        class="panel-button"
-        onclick="event.stopPropagation(); openDownloadPanel(this.parentElement)">
-
-        Card डाउनलोड करा →
-
-    </button>
-
-</div>
-
-
-
-<div
-    class="service-panel"
-    onclick="openUpdatePanel(this)">
-
-    <div class="panel-icon">
-        ✏️
-    </div>
-
-    <h3>
-
-        Farmer ID अपडेट करा
-
-        <span>
-            Update Card
-        </span>
-
-    </h3>
-
-    <p>
-        Farmer ID मधील उपलब्ध माहिती अपडेट करण्यासाठी वापरा.
-    </p>
-
-    <button
-        type="button"
-        class="panel-button"
-        onclick="event.stopPropagation(); openUpdatePanel(this.parentElement)">
-
-        अपडेट करा →
-
-    </button>
-
-</div>
-
-
-
-<div
-    class="service-panel"
-    onclick="openKycPanel(this)">
-
-    <div class="panel-icon">
-        🔐
-    </div>
-
-    <h3>
-
-        Farmer ID KYC
-
-        <span>
-            KYC Service
-        </span>
-
-    </h3>
-
-    <p>
-        Farmer ID साठी KYC प्रक्रिया पूर्ण करण्यासाठी वापरा.
-    </p>
-
-    <button
-        type="button"
-        class="panel-button"
-        onclick="event.stopPropagation(); openKycPanel(this.parentElement)">
-
-        KYC करा →
-
-    </button>
-
-</div>
-
-
-</section>
-
-
-
-<!-- =========================================================
-     DOWNLOAD PANEL
-========================================================= -->
-
-<section
-    id="downloadPanel"
-    class="service-content">
-
-    <div class="content-title">
-
-        <h2>
-            📥 Farmer ID Card डाउनलोड
-        </h2>
-
-        <p>
-            तयार झालेले Farmer ID Card शोधा आणि डाउनलोड करा.
-        </p>
-
-    </div>
-
-    <div class="notice-box">
-
-        <strong>
-            Farmer ID Card Download
-        </strong>
 
         <br>
 
-        तुमचा Farmer ID नंबर टाकून तयार झालेले
-        कार्ड शोधता येईल.
+
+        <!-- GENERATE CARD -->
+
+        <button type="button"
+                onclick="updateFarmerCard()">
+            Generate Farmer Card
+        </button>
+
+
+        <!-- PDF -->
+
+        <button type="button"
+                id="generatePdfBtn"
+                class="pdf-btn"
+                onclick="generatePDF()">
+            Generate PDF
+        </button>
 
     </div>
 
-    <div class="form-grid">
 
-        <div class="input-box">
+    <!-- ================= CARDS ================= -->
 
-            <label>
-                Farmer ID Number
-            </label>
+    <div id="cardSheet">
 
-            <input
-                type="text"
-                id="downloadFarmerId"
-                placeholder="उदा. 88449342405">
+
+        <!-- ================= FRONT CARD ================= -->
+
+        <div class="farmer-card front-card">
+
+            <div class="front-header">
+
+                <div>
+                    <span></span>
+                </div>
+
+                <div class="government"></div>
+
+                <div class="emblem"></div>
+
+            </div>
+
+
+            <div class="front-content">
+
+                <!-- PHOTO -->
+
+                <div class="photo-box">
+
+                    <img id="cardPhoto"
+                         src=""
+                         alt="Photo">
+
+                </div>
+
+
+                <!-- DETAILS -->
+
+                <div class="details">
+
+                    <div>
+                        <b>Name</b>
+                        <span id="cardName"></span>
+                    </div>
+
+                    <div>
+                        <b>Gender</b>
+                        <span id="cardGender"></span>
+                    </div>
+
+                    <div>
+                        <b>DOB</b>
+                        <span id="cardDob"></span>
+                    </div>
+
+                    <div>
+                        <b>Caste</b>
+                        <span id="cardCaste"></span>
+                    </div>
+
+                    <div>
+                        <b>Area</b>
+                        <span id="cardArea"></span>
+                    </div>
+
+                    <div>
+                        <b>Aadhaar</b>
+                        <span id="cardAadhaar"></span>
+                    </div>
+
+                </div>
+
+
+                <!-- QR -->
+
+                <div class="qr-box">
+
+                    <div id="qrcode"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- FARMER ID -->
+
+            <div class="farmer-number">
+
+                Farmer ID :
+                <span id="cardFarmerId"></span>
+
+            </div>
+
+
+            <div class="registry"></div>
+
+        </div>
+
+
+
+        <!-- ================= BACK CARD ================= -->
+
+        <div class="farmer-card back-card">
+
+            <div class="back-header">
+
+                <div class="emblem"></div>
+
+            </div>
+
+
+            <div class="back-content">
+
+                <div class="address-title">
+                    Address
+                </div>
+
+
+                <div class="address-text"
+                     id="cardAddress">
+                </div>
+
+
+                <div class="land-title">
+                    Land Details :
+                </div>
+
+
+                <!-- LAND TABLE -->
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>District</th>
+                            <th>Taluka</th>
+                            <th>Village</th>
+                            <th>Survey</th>
+                            <th>Khata</th>
+                            <th>Area</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="landTableBody">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- BACK FOOTER -->
+
+            <div class="back-footer">
+
+                <span></span>
+
+                <span></span>
+
+            </div>
 
         </div>
 
     </div>
 
-    <br>
-
-    <div class="action-center">
-
-        <button
-            type="button"
-            class="large-button"
-            onclick="downloadExistingCard()">
-
-            🔍 Card शोधा
-
-        </button>
-
-        <button
-            type="button"
-            class="close-panel"
-            onclick="closeServicePanels()">
-
-            बंद करा
-
-        </button>
-
-    </div>
-
-</section>
-
-
-
-<!-- =========================================================
-     UPDATE PANEL
-========================================================= -->
-
-<section
-    id="updatePanel"
-    class="service-content">
-
-    <div class="content-title">
-
-        <h2>
-            ✏️ Farmer ID Card अपडेट
-        </h2>
-
-        <p>
-            Farmer ID मधील माहिती अपडेट करण्यासाठी सेवा.
-        </p>
-
-    </div>
-
-    <div class="notice-box">
-
-        <strong>
-            Update Farmer ID
-        </strong>
-
-        <br>
-
-        Farmer ID नंबर टाकल्यानंतर उपलब्ध माहिती
-        तपासून अपडेट प्रक्रिया सुरू करता येईल.
-
-    </div>
-
-    <div class="form-grid">
-
-        <div class="input-box">
-
-            <label>
-                Farmer ID Number
-            </label>
-
-            <input
-                type="text"
-                id="updateFarmerId"
-                placeholder="Farmer ID टाका">
-
-        </div>
-
-        <div class="input-box">
-
-            <label>
-                अपडेट करायची माहिती
-            </label>
-
-            <select id="updateType">
-
-                <option value="">
-                    माहिती निवडा
-                </option>
-
-                <option value="name">
-                    नाव
-                </option>
-
-                <option value="address">
-                    पत्ता
-                </option>
-
-                <option value="mobile">
-                    मोबाईल
-                </option>
-
-                <option value="land">
-                    जमीन माहिती
-                </option>
-
-                <option value="other">
-                    इतर माहिती
-                </option>
-
-            </select>
-
-        </div>
-
-    </div>
-
-    <br>
-
-    <div class="action-center">
-
-        <button
-            type="button"
-            class="large-button"
-            onclick="startUpdate()">
-
-            ✏️ Update सुरू करा
-
-        </button>
-
-        <button
-            type="button"
-            class="close-panel"
-            onclick="closeServicePanels()">
-
-            बंद करा
-
-        </button>
-
-    </div>
-
-</section>
-
-
-
-<!-- =========================================================
-     KYC PANEL
-========================================================= -->
-
-<section
-    id="kycPanel"
-    class="service-content">
-
-    <div class="content-title">
-
-        <h2>
-            🔐 Farmer ID KYC
-        </h2>
-
-        <p>
-            Farmer ID KYC प्रक्रिया पूर्ण करण्यासाठी सेवा.
-        </p>
-
-    </div>
-
-    <div class="notice-box">
-
-        <strong>
-            Farmer ID KYC Service
-        </strong>
-
-        <br>
-
-        KYC प्रक्रिया सुरू करण्यासाठी Farmer ID
-        आणि आवश्यक माहिती भरा.
-
-    </div>
-
-    <div class="form-grid">
-
-        <div class="input-box">
-
-            <label>
-                Farmer ID Number
-            </label>
-
-            <input
-                type="text"
-                id="kycFarmerId"
-                placeholder="Farmer ID टाका">
-
-        </div>
-
-        <div class="input-box">
-
-            <label>
-                Aadhaar Number
-            </label>
-
-            <input
-                type="text"
-                id="kycAadhaar"
-                maxlength="12"
-                inputmode="numeric"
-                placeholder="12 अंकी Aadhaar">
-
-        </div>
-
-    </div>
-
-    <br>
-
-    <div class="action-center">
-
-        <button
-            type="button"
-            class="large-button"
-            onclick="startKyc()">
-
-            🔐 KYC सुरू करा
-
-        </button>
-
-        <button
-            type="button"
-            class="close-panel"
-            onclick="closeServicePanels()">
-
-            बंद करा
-
-        </button>
-
-    </div>
-
-</section>
-
-
-
-<!-- =========================================================
-     FARMER FORM
-========================================================= -->
-
-<section
-    id="farmerFormSection"
-    class="form-section">
-
-
-<div class="form-title">
-
-    <span>
-        FARMER ID CARD
-    </span>
-
-    <h2>
-        अर्जाची माहिती
-    </h2>
-
-    <p>
-        कार्डवर दाखवायची माहिती येथे भरा.
-    </p>
-
 </div>
 
 
+<!-- ================= QR CODE ================= -->
 
-<form id="farmerForm">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 
-<div class="form-group-title">
-    वैयक्तिक माहिती
-</div>
+<!-- ================= HTML2CANVAS ================= -->
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
-<div class="form-grid">
 
+<!-- ================= JSPDF ================= -->
 
-<div class="input-box">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
-<label for="farmerId">
-    Farmer ID *
-</label>
 
-<input
-    type="text"
-    id="farmerId"
-    maxlength="20"
-    placeholder="उदा. 88449342405"
-    required>
+<!-- ================= SCRIPT ================= -->
 
-</div>
-
-
-
-<div class="input-box">
-
-<label for="name">
-    नाव (मराठी) *
-</label>
-
-<input
-    type="text"
-    id="name"
-    placeholder="उदा. अशोक करभारी दळे"
-    required>
-
-</div>
-
-
-
-<div class="input-box">
-
-<label for="nameEnglish">
-    Name (English) *
-</label>
-
-<input
-    type="text"
-    id="nameEnglish"
-    placeholder="उदा. Ashok Karbhari Dale"
-    required>
-
-</div>
-
-
-
-<div class="input-box">
-
-<label for="gender">
-    Gender *
-</label>
-
-<select id="gender" required>
-
-<option value="">
-    Select Gender
-</option>
-
-<option value="Male">
-    Male
-</option>
-
-<option value="Female">
-    Female
-</option>
-
-<option value="Other">
-    Other
-</option>
-
-</select>
-
-</div>
-
-
-
-<div class="input-box">
-
-<label for="dob">
-    Date of Birth *
-</label>
-
-<input
-    type="date"
-    id="dob"
-    required>
-
-</div>
-
-
-
-<div class="input-box">
-
-<label for="caste">
-    Caste
-</label>
-
-<input
-    type="text"
-    id="caste"
-    placeholder="उदा. General">
-
-</div>
-
-
-
-<div class="input-box">
-
-<label for="area">
-    Area
-</label>
-
-<input
-    type="text"
-    id="area"
-    placeholder="उदा. Rural">
-
-</div>
-
-
-
-<div class="input-box">
-
-<label for="aadhaar">
-    Aadhaar Number
-</label>
-
-<input
-    type="text"
-    id="aadhaar"
-    maxlength="12"
-    inputmode="numeric"
-    placeholder="12 अंकी Aadhaar">
-
-</div>
-
-
-
-<div class="input-box">
-
-<label for="approvalDate">
-    Approval Date
-</label>
-
-<input
-    type="date"
-    id="approvalDate">
-
-</div>
-
-
-</div>
-
-
-
-<div class="form-group-title">
-    पत्ता
-</div>
-
-
-<div class="form-grid">
-
-<div class="input-box full-width">
-
-<label for="address">
-    Address *
-</label>
-
-<textarea
-    id="address"
-    rows="3"
-    placeholder="पूर्ण पत्ता"
-    required></textarea>
-
-</div>
-
-</div>
-
-
-
-<div class="form-group-title">
-    जिल्हा / तालुका / गाव
-</div>
-
-
-<div class="form-grid">
-
-
-<div class="input-box">
-
-<label for="district">
-    District / जिल्हा
-</label>
-
-<select id="district">
-
-<option value="">
-    जिल्हा निवडा
-</option>
-
-<option>Ahmednagar</option>
-<option>Akola</option>
-<option>Amravati</option>
-<option>Aurangabad</option>
-<option>Beed</option>
-<option>Bhandara</option>
-<option>Buldhana</option>
-<option>Chandrapur</option>
-<option>Dhule</option>
-<option>Gadchiroli</option>
-<option>Gondia</option>
-<option>Hingoli</option>
-<option>Jalgaon</option>
-<option>Jalna</option>
-<option>Kolhapur</option>
-<option>Latur</option>
-<option>Mumbai</option>
-<option>Nagpur</option>
-<option>Nanded</option>
-<option>Nandurbar</option>
-<option>Nashik</option>
-<option>Osmanabad</option>
-<option>Palghar</option>
-<option>Parbhani</option>
-<option>Pune</option>
-<option>Raigad</option>
-<option>Ratnagiri</option>
-<option>Sangli</option>
-<option>Satara</option>
-<option>Sindhudurg</option>
-<option>Solapur</option>
-<option>Thane</option>
-<option>Wardha</option>
-<option>Washim</option>
-<option>Yavatmal</option>
-
-</select>
-
-</div>
-
-
-
-<div class="input-box">
-
-<label for="taluka">
-    Taluka / तालुका
-</label>
-
-<input
-    type="text"
-    id="taluka"
-    placeholder="उदा. Shrirampur">
-
-</div>
-
-
-
-<div class="input-box">
-
-<label for="village">
-    Village / गाव
-</label>
-
-<input
-    type="text"
-    id="village"
-    placeholder="उदा. Dalegaon">
-
-</div>
-
-
-</div>
-
-
-
-<div class="form-group-title">
-    जमीन / Land Details
-</div>
-
-
-<div id="landRows">
-
-
-<div class="land-row">
-
-<div class="input-box">
-
-<label>
-    Khata
-</label>
-
-<input
-    type="text"
-    class="khata-input"
-    placeholder="उदा. 243">
-
-</div>
-
-
-<div class="input-box">
-
-<label>
-    Khasra
-</label>
-
-<input
-    type="text"
-    class="khasra-input"
-    placeholder="उदा. 78">
-
-</div>
-
-
-<div class="input-box">
-
-<label>
-    Area
-</label>
-
-<input
-    type="text"
-    class="land-area-input"
-    placeholder="उदा. 0.2 Ha">
-
-</div>
-
-
-<button
-    type="button"
-    class="remove-land"
-    onclick="removeLand(this)">
-
-    ✕
-
-</button>
-
-</div>
-
-</div>
-
-
-<button
-    type="button"
-    class="add-land-button"
-    onclick="addLand()">
-
-    ＋ Add जमीन
-
-</button>
-
-
-
-<!-- =========================================================
-     PHOTO
-========================================================= -->
-
-<div class="form-group-title">
-    Farmer Photo
-</div>
-
-
-<div class="photo-upload">
-
-<label for="photo">
-    Farmer Photo निवडा
-</label>
-
-<input
-    type="file"
-    id="photo"
-    accept="image/*">
-
-
-<div class="photo-preview">
-
-<img
-    id="photoPreview"
-    alt="Photo Preview">
-
-<span id="photoPlaceholder">
-    फोटो येथे दिसेल
-</span>
-
-</div>
-
-</div>
-
-
-
-<div class="form-buttons">
-
-
-<button
-    type="button"
-    class="preview-button"
-    onclick="previewCard()">
-
-    👁️ Card Preview
-
-</button>
-
-
-<button
-    type="button"
-    class="pdf-button"
-    onclick="downloadPDF()">
-
-    📄 Download PDF
-
-</button>
-
-
-<button
-    type="button"
-    class="print-button"
-    onclick="printCard()">
-
-    🖨️ Print
-
-</button>
-
-
-</div>
-
-
-</form>
-
-</section>
-
-
-
-<!-- =========================================================
-     PREVIEW
-========================================================= -->
-
-<section
-    class="preview-section"
-    id="previewSection">
-
-
-<div class="preview-title">
-
-<span>
-    LIVE PREVIEW
-</span>
-
-<h2>
-    Farmer ID Card
-</h2>
-
-<p>
-    माहिती भरल्यावर Front आणि Back दोन्ही येथे अपडेट होतील.
-</p>
-
-</div>
-
-
-<div class="sample-warning">
-    SAMPLE / PRIVATE SERVICE — NOT A GOVERNMENT ID
-</div>
-
-
-
-<!-- =========================================================
-     FRONT CARD
-========================================================= -->
-
-<div class="card-heading">
-    FRONT SIDE
-</div>
-
-
-<div
-    class="card-wrapper"
-    id="frontCard">
-
-
-<img
-    class="card-template"
-    src="/services/farmer-id/images/farme-front.png"
-    alt="Farmer ID Front Template">
-
-
-<!-- ⭐ PHOTO -->
-<img
-    id="cardPhoto"
-    class="card-photo-overlay"
-    alt="Farmer Photo">
-
-
-<div class="overlay approval-overlay">
-
-<span class="field-label">
-    Approval Date :
-</span>
-
-<span id="cardApprovalDate">
-    —
-</span>
-
-</div>
-
-
-<div class="overlay name-marathi">
-
-<span class="field-label">
-    नाव :
-</span>
-
-<span id="cardName">
-    —
-</span>
-
-</div>
-
-
-<div class="overlay name-english">
-
-<span class="field-label">
-    Name :
-</span>
-
-<span id="cardNameEnglish">
-    —
-</span>
-
-</div>
-
-
-<div class="overlay gender-overlay">
-
-<span class="field-label">
-    Gender :
-</span>
-
-<span id="cardGender">
-    —
-</span>
-
-</div>
-
-
-<div class="overlay dob-overlay">
-
-<span class="field-label">
-    DOB :
-</span>
-
-<span id="cardDob">
-    —
-</span>
-
-</div>
-
-
-<div class="overlay caste-overlay">
-
-<span class="field-label">
-    Caste :
-</span>
-
-<span id="cardCaste">
-    —
-</span>
-
-</div>
-
-
-<div class="overlay area-overlay">
-
-<span class="field-label">
-    Area :
-</span>
-
-<span id="cardArea">
-    —
-</span>
-
-</div>
-
-
-<div class="overlay aadhaar-overlay">
-
-<span class="field-label">
-    Aadhaar :
-</span>
-
-<span id="cardAadhaar">
-    —
-</span>
-
-</div>
-
-
-<div class="overlay farmer-id-overlay">
-
-<span class="field-label">
-    Farmer ID :
-</span>
-
-<span id="cardFarmerId">
-    —
-</span>
-
-</div>
-
-
-<!-- ⭐ BIG QR -->
-<div
-    id="qrcode"
-    class="qr-overlay">
-</div>
-
-
-</div>
-
-
-
-<!-- =========================================================
-     BACK CARD
-========================================================= -->
-
-<div class="card-heading">
-    BACK SIDE
-</div>
-
-
-<div
-    class="card-wrapper"
-    id="backCard">
-
-
-<img
-    class="card-template"
-    src="/services/farmer-id/images/farme-back.png"
-    alt="Farmer ID Back Template">
-
-
-<div
-    id="cardAddress"
-    class="overlay address-overlay">
-
-<span class="field-label">
-    Address :
-</span>
-
-<span id="cardAddressValue">
-    —
-</span>
-
-</div>
-
-
-<div
-    id="cardLocation"
-    class="overlay location-overlay">
-
-<span class="field-label">
-    Location :
-</span>
-
-<span id="cardLocationValue">
-    —
-</span>
-
-</div>
-
-
-<div class="overlay download-date-overlay">
-
-<span class="field-label">
-    Date :
-</span>
-
-<span id="cardDownloadDate">
-    —
-</span>
-
-</div>
-
-
-<div
-    id="landTableOverlay"
-    class="land-table-overlay">
-
-
-<table class="land-details-table">
-
-<thead>
-
-<tr>
-
-<th>
-    Khata
-</th>
-
-<th>
-    Khasra
-</th>
-
-<th>
-    Area
-</th>
-
-</tr>
-
-</thead>
-
-
-<tbody
-    id="backLandTableBody">
-</tbody>
-
-
-</table>
-
-</div>
-
-
-</div>
-
-
-
-<div class="pdf-note">
-
-PDF मध्ये Front आणि Back दोन्ही card-size मध्ये
-एकाच A4 पानावर येतील.
-
-</div>
-
-
-</section>
-
-
-
-<footer>
-
-<p>
-© 2026 अपनी ONLINE SARKAR.
-All Rights Reserved.
-</p>
-
-<p>
-
-<strong>
-सूचना:
-</strong>
-
-अपनी ONLINE SARKAR ही स्वतंत्र खाजगी ऑनलाइन सेवा आहे.
-ही भारत सरकारची अधिकृत वेबसाइट नाही.
-
-</p>
-
-</footer>
-
-
-</main>
-
+<script src="script.js"></script>
 
 
 <script>
 
-/* =========================================================
-   MESSAGE
-========================================================= */
+let landCount = 1;
 
-function showServiceMessage(message,type="success"){
 
-    const box=document.getElementById("serviceMessage");
-
-    box.textContent=message;
-    box.className=type;
-    box.style.display="block";
-
-    setTimeout(function(){
-
-        box.style.display="none";
-
-    },4000);
-
-}
-
-
-/* =========================================================
-   CLOSE PANELS
-========================================================= */
-
-function closeServicePanels(){
-
-    document
-    .querySelectorAll(".service-content")
-    .forEach(function(panel){
-
-        panel.classList.remove("active");
-
-    });
-
-    document
-    .querySelectorAll(".service-panel")
-    .forEach(function(panel){
-
-        panel.classList.remove("active");
-
-    });
-
-    document
-    .getElementById("farmerFormSection")
-    .classList.remove("active");
-
-    document
-    .getElementById("previewSection")
-    .classList.remove("active");
-
-}
-
-
-/* =========================================================
-   CREATE
-========================================================= */
-
-function openCreatePanel(card){
-
-    closeServicePanels();
-
-    card.classList.add("active");
-
-    document
-    .getElementById("farmerFormSection")
-    .classList.add("active");
-
-    document
-    .getElementById("farmerFormSection")
-    .scrollIntoView({
-        behavior:"smooth",
-        block:"start"
-    });
-
-}
-
-
-/* =========================================================
-   DOWNLOAD
-========================================================= */
-
-function openDownloadPanel(card){
-
-    closeServicePanels();
-
-    card.classList.add("active");
-
-    document
-    .getElementById("downloadPanel")
-    .classList.add("active");
-
-    document
-    .getElementById("downloadPanel")
-    .scrollIntoView({
-        behavior:"smooth",
-        block:"start"
-    });
-
-}
-
-
-/* =========================================================
-   UPDATE
-========================================================= */
-
-function openUpdatePanel(card){
-
-    closeServicePanels();
-
-    card.classList.add("active");
-
-    document
-    .getElementById("updatePanel")
-    .classList.add("active");
-
-    document
-    .getElementById("updatePanel")
-    .scrollIntoView({
-        behavior:"smooth",
-        block:"start"
-    });
-
-}
-
-
-/* =========================================================
-   KYC
-========================================================= */
-
-function openKycPanel(card){
-
-    closeServicePanels();
-
-    card.classList.add("active");
-
-    document
-    .getElementById("kycPanel")
-    .classList.add("active");
-
-    document
-    .getElementById("kycPanel")
-    .scrollIntoView({
-        behavior:"smooth",
-        block:"start"
-    });
-
-}
-
-
-/* =========================================================
-   DOWNLOAD EXISTING
-========================================================= */
-
-function downloadExistingCard(){
-
-    const id=document
-    .getElementById("downloadFarmerId")
-    .value
-    .trim();
-
-    if(!id){
-
-        showServiceMessage(
-            "❌ कृपया Farmer ID Number टाका.",
-            "error"
-        );
-
-        return;
-    }
-
-    showServiceMessage(
-        "ℹ️ Farmer ID शोधण्याची प्रक्रिया येथे सुरू होईल.",
-        "success"
-    );
-
-}
-
-
-/* =========================================================
-   UPDATE
-========================================================= */
-
-function startUpdate(){
-
-    const id=document
-    .getElementById("updateFarmerId")
-    .value
-    .trim();
-
-    const type=document
-    .getElementById("updateType")
-    .value;
-
-    if(!id){
-
-        showServiceMessage(
-            "❌ कृपया Farmer ID Number टाका.",
-            "error"
-        );
-
-        return;
-    }
-
-    if(!type){
-
-        showServiceMessage(
-            "❌ कृपया अपडेट करायची माहिती निवडा.",
-            "error"
-        );
-
-        return;
-    }
-
-    showServiceMessage(
-        "ℹ️ Update प्रक्रिया येथे सुरू होईल.",
-        "success"
-    );
-
-}
-
-
-/* =========================================================
-   KYC
-========================================================= */
-
-function startKyc(){
-
-    const id=document
-    .getElementById("kycFarmerId")
-    .value
-    .trim();
-
-    const aadhaar=document
-    .getElementById("kycAadhaar")
-    .value
-    .trim();
-
-    if(!id){
-
-        showServiceMessage(
-            "❌ कृपया Farmer ID Number टाका.",
-            "error"
-        );
-
-        return;
-    }
-
-    if(aadhaar.length!==12){
-
-        showServiceMessage(
-            "❌ कृपया 12 अंकी Aadhaar Number टाका.",
-            "error"
-        );
-
-        return;
-    }
-
-    showServiceMessage(
-        "ℹ️ KYC प्रक्रिया येथे सुरू होईल.",
-        "success"
-    );
-
-}
-
-
-/* =========================================================
-   ADD LAND
-========================================================= */
+/* =====================================================
+   ADD NEW LAND
+===================================================== */
 
 function addLand(){
 
-    const container=document.getElementById("landRows");
+    landCount++;
 
-    const row=document.createElement("div");
+    const container =
+        document.getElementById("landContainer");
 
-    row.className="land-row";
+    const land =
+        document.createElement("div");
 
-    row.innerHTML=`
+    land.className = "land-item";
 
-        <div class="input-box">
+    land.innerHTML = `
 
-            <label>Khata</label>
+        <div class="land-heading">
+            Land ${landCount}
+        </div>
 
-            <input
-                type="text"
-                class="khata-input"
-                placeholder="उदा. 243">
+        <div class="land-location-row">
+
+            <input type="text"
+                   class="district"
+                   placeholder="District">
+
+            <input type="text"
+                   class="taluka"
+                   placeholder="Taluka">
+
+            <input type="text"
+                   class="village"
+                   placeholder="Village">
 
         </div>
 
-        <div class="input-box">
+        <div class="land-row">
 
-            <label>Khasra</label>
+            <input type="text"
+                   class="survey"
+                   placeholder="Survey">
 
-            <input
-                type="text"
-                class="khasra-input"
-                placeholder="उदा. 78">
+            <input type="text"
+                   class="khata"
+                   placeholder="Khata">
 
-        </div>
-
-        <div class="input-box">
-
-            <label>Area</label>
-
-            <input
-                type="text"
-                class="land-area-input"
-                placeholder="उदा. 0.2 Ha">
+            <input type="text"
+                   class="land-area"
+                   placeholder="Area">
 
         </div>
 
-        <button
-            type="button"
-            class="remove-land"
-            onclick="removeLand(this)">
-
-            ✕
-
+        <button type="button"
+                class="remove-land"
+                onclick="removeLand(this)">
+            Remove
         </button>
+
     `;
 
-    container.appendChild(row);
-
+    container.appendChild(land);
 }
 
 
-/* =========================================================
+/* =====================================================
    REMOVE LAND
-========================================================= */
+===================================================== */
 
 function removeLand(button){
 
-    const rows=document.querySelectorAll(".land-row");
+    button.parentElement.remove();
 
-    if(rows.length<=1){
+    const lands =
+        document.querySelectorAll(".land-item");
 
-        showServiceMessage(
-            "किमान एक जमीन माहितीची row ठेवावी.",
-            "error"
-        );
+    landCount =
+        lands.length;
 
-        return;
-    }
+    lands.forEach((land, index) => {
 
-    button.closest(".land-row").remove();
+        land.querySelector(".land-heading").innerText =
+            "Land " + (index + 1);
 
-}
-
-
-/* =========================================================
-   ⭐ PHOTO UPLOAD
-========================================================= */
-
-document
-.getElementById("photo")
-.addEventListener("change",function(){
-
-    const file=this.files[0];
-
-    if(!file){
-
-        return;
-    }
-
-
-    /* IMAGE FILE CHECK */
-
-    if(!file.type.startsWith("image/")){
-
-        showServiceMessage(
-            "❌ कृपया image file निवडा.",
-            "error"
-        );
-
-        this.value="";
-
-        return;
-    }
-
-
-    const reader=new FileReader();
-
-
-    reader.onload=function(event){
-
-        const imageData=event.target.result;
-
-
-        /* FORM PHOTO PREVIEW */
-
-        const img=document
-        .getElementById("photoPreview");
-
-        img.src=imageData;
-
-        img.style.display="block";
-
-
-        document
-        .getElementById("photoPlaceholder")
-        .style.display="none";
-
-
-        /* =================================================
-           ⭐ CARD PHOTO
-        ================================================= */
-
-        const cardPhoto=document
-        .getElementById("cardPhoto");
-
-        cardPhoto.onload=function(){
-
-            cardPhoto.style.display="block";
-
-        };
-
-        cardPhoto.src=imageData;
-
-        cardPhoto.style.display="block";
-
-
-        /*
-           Preview section visible असेल तर
-           card मध्ये photo लगेच दाखवा
-        */
-
-        document
-        .getElementById("previewSection")
-        .classList.add("active");
-
-    };
-
-
-    reader.readAsDataURL(file);
-
-});
-
-
-/* =========================================================
-   DATE FORMAT
-========================================================= */
-
-function formatDate(value){
-
-    if(!value){
-
-        return "—";
-    }
-
-    const parts=value.split("-");
-
-    if(parts.length!==3){
-
-        return value;
-    }
-
-    return parts[2]+"-"+parts[1]+"-"+parts[0];
+    });
 
 }
 
 
-/* =========================================================
-   ⭐ UPDATE CARD PHOTO
-========================================================= */
+/* =====================================================
+   UPDATE CARD
+===================================================== */
 
-function updateCardPhoto(){
+function updateFarmerCard(){
 
-    const photoInput=document.getElementById("photo");
+    document.getElementById("cardName").innerText =
+        document.getElementById("name").value;
 
-    const cardPhoto=document.getElementById("cardPhoto");
+    document.getElementById("cardGender").innerText =
+        document.getElementById("gender").value;
+
+    document.getElementById("cardDob").innerText =
+        document.getElementById("dob").value;
+
+    document.getElementById("cardCaste").innerText =
+        document.getElementById("caste").value;
+
+    document.getElementById("cardArea").innerText =
+        document.getElementById("area").value;
+const aadhaarNumber = document
+    .getElementById("aadhaar")
+    .value
+    .replace(/\D/g, "");
+
+const last4 = aadhaarNumber.slice(-4);
+
+document.getElementById("cardAadhaar").innerText =
+    aadhaarNumber.length >= 4
+        ? "XXXX XXXX " + last4
+        : "";
+
+    document.getElementById("cardFarmerId").innerText =
+        document.getElementById("farmerId").value;
+
+    document.getElementById("cardAddress").innerText =
+        document.getElementById("address").value;
+
+
+    /* ================= PHOTO ================= */
+
+    const photoInput =
+        document.getElementById("photo");
 
     if(
-        photoInput &&
         photoInput.files &&
         photoInput.files[0]
     ){
 
-        const file=photoInput.files[0];
+        const reader =
+            new FileReader();
 
-        const reader=new FileReader();
+        reader.onload =
+            function(e){
 
-        reader.onload=function(event){
+                document.getElementById("cardPhoto").src =
+                    e.target.result;
 
-            cardPhoto.src=event.target.result;
+            };
 
-            cardPhoto.style.display="block";
-
-        };
-
-        reader.readAsDataURL(file);
-
-    }
-
-}
-
-
-/* =========================================================
-   PREVIEW CARD
-========================================================= */
-
-function previewCard(){
-
-    const form=document.getElementById("farmerForm");
-
-    if(!form.checkValidity()){
-
-        form.reportValidity();
-
-        return;
-    }
-
-
-    /* MAKE SURE PHOTO IS ON CARD */
-
-    updateCardPhoto();
-
-
-    const farmerId=document
-    .getElementById("farmerId")
-    .value.trim();
-
-    const name=document
-    .getElementById("name")
-    .value.trim();
-
-    const nameEnglish=document
-    .getElementById("nameEnglish")
-    .value.trim();
-
-    const gender=document
-    .getElementById("gender")
-    .value;
-
-    const dob=document
-    .getElementById("dob")
-    .value;
-
-    const caste=document
-    .getElementById("caste")
-    .value.trim();
-
-    const area=document
-    .getElementById("area")
-    .value.trim();
-
-    const aadhaar=document
-    .getElementById("aadhaar")
-    .value.trim();
-
-    const approvalDate=document
-    .getElementById("approvalDate")
-    .value;
-
-    const address=document
-    .getElementById("address")
-    .value.trim();
-
-    const district=document
-    .getElementById("district")
-    .value;
-
-    const taluka=document
-    .getElementById("taluka")
-    .value.trim();
-
-    const village=document
-    .getElementById("village")
-    .value.trim();
-
-
-    /* =====================================================
-       FRONT
-    ===================================================== */
-
-    document.getElementById("cardFarmerId").textContent=
-        farmerId || "—";
-
-    document.getElementById("cardName").textContent=
-        name || "—";
-
-    document.getElementById("cardNameEnglish").textContent=
-        nameEnglish || "—";
-
-    document.getElementById("cardGender").textContent=
-        gender || "—";
-
-    document.getElementById("cardDob").textContent=
-        formatDate(dob);
-
-    document.getElementById("cardCaste").textContent=
-        caste || "—";
-
-    document.getElementById("cardArea").textContent=
-        area || "—";
-
-    document.getElementById("cardAadhaar").textContent=
-        aadhaar || "—";
-
-    document.getElementById("cardApprovalDate").textContent=
-        formatDate(approvalDate);
-
-
-    /* =====================================================
-       BACK
-    ===================================================== */
-
-    document.getElementById("cardAddressValue").textContent=
-        address || "—";
-
-
-    let locationText="";
-
-    if(district){
-
-        locationText+=district;
-
-    }
-
-    if(taluka){
-
-        if(locationText){
-            locationText+=" / ";
-        }
-
-        locationText+=taluka;
-
-    }
-
-    if(village){
-
-        if(locationText){
-            locationText+=" / ";
-        }
-
-        locationText+=village;
+        reader.readAsDataURL(
+            photoInput.files[0]
+        );
 
     }
 
 
-    document.getElementById("cardLocationValue").textContent=
-        locationText || "—";
+    /* ================= LAND TABLE ================= */
+
+    const tableBody =
+        document.getElementById("landTableBody");
+
+    tableBody.innerHTML = "";
 
 
-    /* =====================================================
-       CURRENT DATE
-    ===================================================== */
-
-    const now=new Date();
-
-    const currentDate=
-        String(now.getDate()).padStart(2,"0")+
-        "-"+
-        String(now.getMonth()+1).padStart(2,"0")+
-        "-"+
-        now.getFullYear();
-
-    document.getElementById("cardDownloadDate").textContent=
-        currentDate;
+    const lands =
+        document.querySelectorAll(".land-item");
 
 
-    /* =====================================================
-       LAND TABLE
-    ===================================================== */
+    lands.forEach(function(land){
 
-    const tableBody=document
-    .getElementById("backLandTableBody");
+        const district =
+            land.querySelector(".district").value;
 
-    tableBody.innerHTML="";
+        const taluka =
+            land.querySelector(".taluka").value;
 
+        const village =
+            land.querySelector(".village").value;
 
-    const rows=document.querySelectorAll(".land-row");
+        const survey =
+            land.querySelector(".survey").value;
 
+        const khata =
+            land.querySelector(".khata").value;
 
-    rows.forEach(function(row){
-
-        const khata=row
-        .querySelector(".khata-input")
-        .value.trim();
-
-        const khasra=row
-        .querySelector(".khasra-input")
-        .value.trim();
-
-        const landArea=row
-        .querySelector(".land-area-input")
-        .value.trim();
+        const area =
+            land.querySelector(".land-area").value;
 
 
-        if(khata || khasra || landArea){
+        /* एक Land = एक row */
 
-            const tr=document.createElement("tr");
-
-            tr.innerHTML=`
-
-                <td>${escapeHtml(khata || "—")}</td>
-
-                <td>${escapeHtml(khasra || "—")}</td>
-
-                <td>${escapeHtml(landArea || "—")}</td>
-
-            `;
-
-            tableBody.appendChild(tr);
-
-        }
-
-    });
+        const row =
+            document.createElement("tr");
 
 
-    if(tableBody.children.length===0){
+        row.innerHTML = `
 
-        const tr=document.createElement("tr");
-
-        tr.innerHTML=`
-
-            <td>—</td>
-            <td>—</td>
-            <td>—</td>
+            <td>${district}</td>
+            <td>${taluka}</td>
+            <td>${village}</td>
+            <td>${survey}</td>
+            <td>${khata}</td>
+            <td>${area}</td>
 
         `;
 
-        tableBody.appendChild(tr);
 
-    }
+        tableBody.appendChild(row);
 
-
-    /* =====================================================
-       ⭐ BIG QR CODE
-    ===================================================== */
-
-    const qrBox=document.getElementById("qrcode");
-
-    qrBox.innerHTML="";
-
-
-    if(typeof QRCode!=="undefined"){
-
-        new QRCode(
-            qrBox,
-            {
-                text:"Farmer ID: "+farmerId,
-
-                width:120,
-
-                height:120,
-
-                correctLevel:QRCode.CorrectLevel.H
-            }
-        );
-
-    }
-    else{
-
-        console.error("QRCode library not loaded.");
-
-    }
-
-
-    /* =====================================================
-       SHOW PREVIEW
-    ===================================================== */
-
-    document
-    .getElementById("previewSection")
-    .classList.add("active");
-
-
-    document
-    .getElementById("previewSection")
-    .scrollIntoView({
-        behavior:"smooth",
-        block:"start"
     });
 
 
-    /* PHOTO FORCE */
+    /* ================= QR ================= */
 
-    setTimeout(function(){
+    const qr =
+        document.getElementById("qrcode");
 
-        const cardPhoto=document.getElementById("cardPhoto");
+    qr.innerHTML = "";
 
-        if(cardPhoto.src){
 
-            cardPhoto.style.display="block";
+    const qrText =
 
-        }
+        "Farmer ID: " +
+        document.getElementById("farmerId").value +
 
-    },100);
+        "\nName: " +
+        document.getElementById("name").value +
+
+        "\nAadhaar: " +
+        document.getElementById("aadhaar").value;
+
+
+    new QRCode(qr, {
+
+        text: qrText,
+
+        width:85,
+
+        height:85
+
+    });
 
 }
 
 
-/* =========================================================
-   ESCAPE HTML
-========================================================= */
+/* =====================================================
+   FARMER ID PDF PAYMENT + GENERATE PDF
+===================================================== */
 
-function escapeHtml(text){
+async function generatePDF(){
 
-    const div=document.createElement("div");
-
-    div.textContent=text;
-
-    return div.innerHTML;
-
-}
+    const pdfButton =
+        document.getElementById("generatePdfBtn");
 
 
-/* =========================================================
-   DOWNLOAD PDF
-========================================================= */
-
-async function downloadPDF(){
-
-    const form=document.getElementById("farmerForm");
-
-    if(!form.checkValidity()){
-
-        form.reportValidity();
-
-        return;
-    }
-
-
-    previewCard();
-
-
-    await new Promise(function(resolve){
-
-        setTimeout(resolve,800);
-
-    });
-
+    /* =================================================
+       DOUBLE CLICK PREVENT
+    ================================================= */
 
     if(
-        typeof html2canvas==="undefined" ||
-        !window.jspdf
+        pdfButton &&
+        pdfButton.disabled
     ){
 
-        showServiceMessage(
-            "❌ PDF library load झाली नाही.",
-            "error"
-        );
-
         return;
+
     }
 
 
-    const front=document.getElementById("frontCard");
+    /* =================================================
+       BUTTON DISABLE
+    ================================================= */
 
-    const back=document.getElementById("backCard");
+    if(pdfButton){
 
+        pdfButton.disabled = true;
 
-    showServiceMessage(
-        "⏳ PDF तयार होत आहे...",
-        "success"
-    );
+        pdfButton.innerText =
+            "Checking Wallet...";
+
+    }
 
 
     try{
 
-        const frontCanvas=
-            await html2canvas(
-                front,
+        /* =================================================
+           FIRST UPDATE FARMER CARD
+        ================================================= */
+
+        updateFarmerCard();
+
+
+        /* =================================================
+           CALL SERVER PAYMENT API
+           
+           20 POINTS WILL BE DEDUCTED
+           ONLY AFTER SERVER VALIDATES WALLET.
+        ================================================= */
+
+        const paymentResponse =
+            await fetch(
+                "/api/farmer-id/download",
                 {
-                    scale:3,
-                    useCORS:true,
-                    allowTaint:false,
-                    backgroundColor:"#ffffff"
+                    method:"POST",
+
+                    headers:{
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    credentials:"same-origin"
                 }
             );
 
 
-        const backCanvas=
-            await html2canvas(
-                back,
-                {
-                    scale:3,
-                    useCORS:true,
-                    allowTaint:false,
-                    backgroundColor:"#ffffff"
-                }
-            );
+        let paymentData = null;
 
 
-        const frontImage=
-            frontCanvas.toDataURL("image/png");
+        try{
 
-        const backImage=
-            backCanvas.toDataURL("image/png");
+            paymentData =
+                await paymentResponse.json();
 
+        }
+        catch(error){
 
-        const {jsPDF}=window.jspdf;
-
-
-        const pdf=new jsPDF({
-            orientation:"portrait",
-            unit:"mm",
-            format:"a4"
-        });
-
-
-        const pageWidth=210;
-
-        const pageHeight=297;
-
-        const margin=10;
-
-        const usableWidth=
-            pageWidth-margin*2;
-
-
-        const frontRatio=
-            frontCanvas.height/frontCanvas.width;
-
-        const frontHeight=
-            usableWidth*frontRatio;
-
-
-        const backRatio=
-            backCanvas.height/backCanvas.width;
-
-        const backHeight=
-            usableWidth*backRatio;
-
-
-        pdf.addImage(
-            frontImage,
-            "PNG",
-            margin,
-            10,
-            usableWidth,
-            frontHeight
-        );
-
-
-        let backY=
-            15+frontHeight;
-
-
-        if(backY+backHeight>pageHeight-10){
-
-            pdf.addPage();
-
-            backY=10;
+            paymentData = null;
 
         }
 
 
-        pdf.addImage(
-            backImage,
-            "PNG",
-            margin,
-            backY,
-            usableWidth,
-            backHeight
+        /* =================================================
+           PAYMENT FAILED
+        ================================================= */
+
+        if(
+            !paymentResponse.ok ||
+            !paymentData ||
+            !paymentData.success
+        ){
+
+            if(
+                paymentData &&
+                paymentData.loginRequired
+            ){
+
+                alert(
+                    "कृपया आधी Login करा."
+                );
+
+                window.location.href =
+                    "/login/";
+
+                return;
+
+            }
+
+
+            if(
+                paymentData &&
+                typeof paymentData.wallet !==
+                "undefined"
+            ){
+
+                alert(
+                    paymentData.message +
+                    "\n\nCurrent Wallet: " +
+                    paymentData.wallet +
+                    " Points"
+                );
+
+            }
+            else{
+
+                alert(
+                    paymentData &&
+                    paymentData.message
+                        ? paymentData.message
+                        : "Payment करता आले नाही. कृपया पुन्हा प्रयत्न करा."
+                );
+
+            }
+
+            return;
+
+        }
+
+
+        /* =================================================
+           PAYMENT SUCCESS
+        ================================================= */
+
+        console.log(
+            "Farmer ID Payment Success:",
+            paymentData
         );
 
 
-        const farmerId=document
-        .getElementById("farmerId")
-        .value.trim();
+        /*
+           येथे server ने 20 points deduct केलेले आहेत.
+        */
 
+        if(pdfButton){
+
+            pdfButton.innerText =
+                "Generating PDF...";
+
+        }
+
+
+        /* =================================================
+           PDF GENERATION
+        ================================================= */
+
+        const cards =
+            document.querySelectorAll(
+                ".farmer-card"
+            );
+
+
+        const { jsPDF } =
+            window.jspdf;
+
+
+        /*
+           540 x 320 card
+           PDF मध्ये 20 point margin
+        */
+
+        const margin = 20;
+
+        const cardWidth = 540;
+
+        const cardHeight = 320;
+
+
+        const pdfWidth =
+            cardWidth +
+            (margin * 2);
+
+        const pdfHeight =
+            cardHeight +
+            (margin * 2);
+
+
+        const pdf =
+            new jsPDF({
+
+                orientation:"landscape",
+
+                unit:"pt",
+
+                format:[
+                    pdfWidth,
+                    pdfHeight
+                ]
+
+            });
+
+
+        for(
+            let i = 0;
+            i < cards.length;
+            i++
+        ){
+
+            if(i > 0){
+
+                pdf.addPage(
+                    [
+                        pdfWidth,
+                        pdfHeight
+                    ],
+                    "landscape"
+                );
+
+            }
+
+
+            const canvas =
+                await html2canvas(
+                    cards[i],
+                    {
+
+                        scale:3,
+
+                        useCORS:true,
+
+                        backgroundColor:"#ffffff"
+
+                    }
+                );
+
+
+            const imgData =
+                canvas.toDataURL(
+                    "image/png"
+                );
+
+
+            pdf.addImage(
+
+                imgData,
+
+                "PNG",
+
+                margin,
+
+                margin,
+
+                cardWidth,
+
+                cardHeight
+
+            );
+
+        }
+
+
+        /* =================================================
+           SAVE PDF
+        ================================================= */
 
         pdf.save(
-            "Farmer-ID-"+farmerId+".pdf"
+            "Farmer-ID-Card.pdf"
         );
 
 
-        showServiceMessage(
-            "✅ Farmer ID PDF डाउनलोड झाला.",
-            "success"
+        /* =================================================
+           SUCCESS MESSAGE
+        ================================================= */
+
+        alert(
+            "Farmer ID PDF तयार झाले.\n\n" +
+            "20 Points Wallet मधून कट झाले.\n" +
+            "Remaining Wallet: " +
+            paymentData.wallet +
+            " Points"
         );
+
 
     }
     catch(error){
 
-        console.error("PDF ERROR:",error);
+        console.error(
+            "FARMER ID PDF ERROR:",
+            error
+        );
 
-        showServiceMessage(
-            "❌ PDF तयार करता आला नाही.",
-            "error"
+
+        alert(
+            "PDF तयार करताना error आला.\n" +
+            "Points payment झाले असल्यास Transaction History तपासा."
         );
 
     }
+    finally{
 
-}
+        /* =================================================
+           BUTTON ENABLE
+        ================================================= */
 
+        if(pdfButton){
 
-/* =========================================================
-   PRINT
-========================================================= */
+            pdfButton.disabled = false;
 
-function printCard(){
+            pdfButton.innerText =
+                "Generate PDF";
 
-    const form=document.getElementById("farmerForm");
-
-    if(!form.checkValidity()){
-
-        form.reportValidity();
-
-        return;
-    }
-
-
-    previewCard();
-
-
-    setTimeout(function(){
-
-        window.print();
-
-    },800);
-
-}
-
-
-/* =========================================================
-   LIVE PREVIEW ON INPUT
-========================================================= */
-
-document
-.getElementById("farmerForm")
-.addEventListener("input",function(){
-
-    updateLivePreview();
-
-});
-
-
-/* =========================================================
-   LIVE PREVIEW
-========================================================= */
-
-function updateLivePreview(){
-
-    const farmerId=document
-    .getElementById("farmerId")
-    .value.trim();
-
-    const name=document
-    .getElementById("name")
-    .value.trim();
-
-    const nameEnglish=document
-    .getElementById("nameEnglish")
-    .value.trim();
-
-    const gender=document
-    .getElementById("gender")
-    .value;
-
-    const dob=document
-    .getElementById("dob")
-    .value;
-
-    const caste=document
-    .getElementById("caste")
-    .value.trim();
-
-    const area=document
-    .getElementById("area")
-    .value.trim();
-
-    const aadhaar=document
-    .getElementById("aadhaar")
-    .value.trim();
-
-    const approvalDate=document
-    .getElementById("approvalDate")
-    .value;
-
-
-    document.getElementById("cardFarmerId").textContent=
-        farmerId || "—";
-
-    document.getElementById("cardName").textContent=
-        name || "—";
-
-    document.getElementById("cardNameEnglish").textContent=
-        nameEnglish || "—";
-
-    document.getElementById("cardGender").textContent=
-        gender || "—";
-
-    document.getElementById("cardDob").textContent=
-        formatDate(dob);
-
-    document.getElementById("cardCaste").textContent=
-        caste || "—";
-
-    document.getElementById("cardArea").textContent=
-        area || "—";
-
-    document.getElementById("cardAadhaar").textContent=
-        aadhaar || "—";
-
-    document.getElementById("cardApprovalDate").textContent=
-        formatDate(approvalDate);
-
-
-    /* PHOTO */
-
-    updateCardPhoto();
-
-}
-
-
-/* =========================================================
-   PAGE LOAD
-========================================================= */
-
-document.addEventListener(
-    "DOMContentLoaded",
-    function(){
-
-        closeServicePanels();
+        }
 
     }
-);
+
+}
 
 </script>
 
-
 </body>
-
 </html>

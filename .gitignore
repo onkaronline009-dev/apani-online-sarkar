@@ -1,5 +1,43 @@
+# ================================
+# Node.js
+# ================================
 node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ================================
+# Environment / Secrets
+# ================================
+.env
+.env.*
+!.env.example
+
+# ================================
+# SQLite Database
+# ================================
+apani-online.db
+apani-online.db-shm
+apani-online.db-wal
+
+# SQLite backups
 *.db
 *.db-shm
 *.db-wal
-.env
+
+# ================================
+# Logs
+# ================================
+logs/
+*.log
+
+# ================================
+# OS files
+# ================================
+.DS_Store
+Thumbs.db
+
+# ================================
+# VS Code
+# ================================
+.vscode/
