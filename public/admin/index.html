@@ -1,2382 +1,1194 @@
 <!DOCTYPE html>
 <html lang="mr">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>
-        APANI ONLINE SARKAR - Admin Panel
-    </title>
-
-    <style>
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-
-            margin: 0;
-
-            font-family:
-                Arial,
-                "Noto Sans Devanagari",
-                sans-serif;
-
-            background: #f3f6fa;
-
-            color: #12345b;
-        }
-
-
-        /* =====================================================
-           LOGIN PAGE
-        ===================================================== */
-
-        #adminLoginPage {
-
-            min-height: 100vh;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            padding: 20px;
-
-            background:
-                linear-gradient(
-                    135deg,
-                    #073875,
-                    #0d5bb5
-                );
-        }
-
-
-        .login-box {
-
-            width: 100%;
-
-            max-width: 430px;
-
-            background: white;
-
-            border-radius: 16px;
-
-            padding: 35px;
-
-            box-shadow:
-                0 20px 60px
-                rgba(0,0,0,0.25);
-        }
-
-
-        .login-logo {
-
-            width: 65px;
-
-            height: 65px;
-
-            border-radius: 14px;
-
-            background: #0b4f9c;
-
-            color: white;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            font-size: 30px;
-
-            font-weight: bold;
-
-            margin: 0 auto 15px;
-        }
-
-
-        .login-title {
-
-            text-align: center;
-
-            margin: 0;
-
-            color: #073875;
-
-            font-size: 25px;
-        }
-
-
-        .login-subtitle {
-
-            text-align: center;
-
-            color: #718096;
-
-            margin-top: 7px;
-
-            margin-bottom: 25px;
-
-            font-size: 14px;
-        }
-
-
-        .form-group {
-
-            margin-bottom: 18px;
-        }
-
-
-        .form-group label {
-
-            display: block;
-
-            margin-bottom: 7px;
-
-            font-weight: bold;
-
-            color: #173f6d;
-
-            font-size: 14px;
-        }
-
-
-        .form-group input {
-
-            width: 100%;
-
-            height: 46px;
-
-            border: 1px solid #ccd7e5;
-
-            border-radius: 8px;
-
-            padding: 0 13px;
-
-            font-size: 15px;
-
-            outline: none;
-        }
-
-
-        .form-group input:focus {
-
-            border-color: #1670d2;
-
-            box-shadow:
-                0 0 0 3px
-                rgba(22,112,210,0.10);
-        }
-
-
-        .login-button {
-
-            width: 100%;
-
-            height: 48px;
-
-            border: none;
-
-            border-radius: 8px;
-
-            background: #1268c9;
-
-            color: white;
-
-            font-size: 16px;
-
-            font-weight: bold;
-
-            cursor: pointer;
-        }
-
-
-        .login-button:hover {
-
-            background: #0d58ac;
-        }
-
-
-        .login-error {
-
-            display: none;
-
-            background: #fff1f1;
-
-            color: #c62828;
-
-            border: 1px solid #ffcaca;
-
-            padding: 11px;
-
-            border-radius: 8px;
-
-            margin-bottom: 15px;
-
-            font-size: 14px;
-
-            text-align: center;
-        }
-
-
-        .login-info {
-
-            margin-top: 18px;
-
-            text-align: center;
-
-            color: #7a8795;
-
-            font-size: 12px;
-        }
-
-
-        /* =====================================================
-           ADMIN PANEL
-        ===================================================== */
-
-        #adminPanel {
-
-            display: none;
-
-            min-height: 100vh;
-        }
-
-
-        /* TOP HEADER */
-
-        .top-header {
-
-            height: 76px;
-
-            background:
-                linear-gradient(
-                    90deg,
-                    #073875,
-                    #0b4f9c
-                );
-
-            color: white;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: space-between;
-
-            padding: 0 22px;
-
-            box-shadow:
-                0 3px 12px
-                rgba(0,0,0,0.12);
-        }
-
-
-        .brand {
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 13px;
-        }
-
-
-        .brand-logo {
-
-            width: 43px;
-
-            height: 43px;
-
-            background: white;
-
-            color: #073875;
-
-            border-radius: 9px;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            font-size: 22px;
-
-            font-weight: bold;
-        }
-
-
-        .brand-title {
-
-            font-size: 20px;
-
-            font-weight: bold;
-
-            line-height: 1.1;
-        }
-
-
-        .brand-subtitle {
-
-            font-size: 12px;
-
-            opacity: 0.85;
-
-            margin-top: 4px;
-        }
-
-
-        .admin-right {
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 12px;
-        }
-
-
-        .admin-name {
-
-            background:
-                rgba(255,255,255,0.12);
-
-            padding: 9px 14px;
-
-            border-radius: 8px;
-
-            font-size: 13px;
-        }
-
-
-        .logout-button {
-
-            border: none;
-
-            background: #e83c47;
-
-            color: white;
-
-            padding: 10px 18px;
-
-            border-radius: 7px;
-
-            font-weight: bold;
-
-            cursor: pointer;
-        }
-
-
-        .logout-button:hover {
-
-            background: #c92d38;
-        }
-
-
-        /* MAIN */
-
-        .main-container {
-
-            max-width: 1235px;
-
-            margin: 0 auto;
-
-            padding: 22px 20px 50px;
-        }
-
-
-        /* STATS */
-
-        .stats-grid {
-
-            display: grid;
-
-            grid-template-columns:
-                repeat(3, 1fr);
-
-            gap: 17px;
-
-            margin-bottom: 22px;
-        }
-
-
-        .stat-card {
-
-            background: white;
-
-            border-radius: 11px;
-
-            padding: 20px;
-
-            box-shadow:
-                0 3px 14px
-                rgba(20,60,100,0.08);
-
-            border: 1px solid #e7edf4;
-        }
-
-
-        .stat-title {
-
-            color: #52677e;
-
-            font-size: 13px;
-
-            margin-bottom: 8px;
-        }
-
-
-        .stat-number {
-
-            font-size: 26px;
-
-            font-weight: bold;
-
-            color: #073875;
-        }
-
-
-        .online {
-
-            color: #079447;
-
-            font-size: 18px;
-
-            font-weight: bold;
-        }
-
-
-        /* CARD */
-
-        .panel-card {
-
-            background: white;
-
-            border-radius: 12px;
-
-            padding: 20px;
-
-            margin-bottom: 22px;
-
-            border: 1px solid #e3eaf2;
-
-            box-shadow:
-                0 3px 14px
-                rgba(20,60,100,0.07);
-        }
-
-
-        .panel-header {
-
-            display: flex;
-
-            justify-content: space-between;
-
-            align-items: center;
-
-            gap: 15px;
-
-            margin-bottom: 16px;
-        }
-
-
-        .panel-title {
-
-            margin: 0;
-
-            color: #073875;
-
-            font-size: 18px;
-        }
-
-
-        /* ADD POINTS */
-
-        .add-points-grid {
-
-            display: grid;
-
-            grid-template-columns:
-                1fr 1fr auto;
-
-            gap: 10px;
-
-            align-items: end;
-        }
-
-
-        .field label {
-
-            display: block;
-
-            font-size: 13px;
-
-            font-weight: bold;
-
-            margin-bottom: 7px;
-
-            color: #425a73;
-        }
-
-
-        .field input {
-
-            width: 100%;
-
-            height: 38px;
-
-            border: 1px solid #ccd7e5;
-
-            border-radius: 7px;
-
-            padding: 0 11px;
-
-            outline: none;
-        }
-
-
-        .field input:focus {
-
-            border-color: #1670d2;
-        }
-
-
-        .primary-button {
-
-            height: 38px;
-
-            border: none;
-
-            border-radius: 7px;
-
-            background: #1268c9;
-
-            color: white;
-
-            padding: 0 18px;
-
-            font-weight: bold;
-
-            cursor: pointer;
-
-            white-space: nowrap;
-        }
-
-
-        .primary-button:hover {
-
-            background: #0c59ae;
-        }
-
-
-        /* SEARCH */
-
-        .search-input {
-
-            width: 100%;
-
-            height: 38px;
-
-            border: 1px solid #ccd7e5;
-
-            border-radius: 7px;
-
-            padding: 0 12px;
-
-            margin-bottom: 14px;
-
-            outline: none;
-        }
-
-
-        /* REFRESH */
-
-        .refresh-button {
-
-            border: none;
-
-            background: #edf2f7;
-
-            color: #26496d;
-
-            padding: 9px 14px;
-
-            border-radius: 7px;
-
-            cursor: pointer;
-
-            font-weight: bold;
-        }
-
-
-        .refresh-button:hover {
-
-            background: #dfe8f2;
-        }
-
-
-        /* TABLE */
-
-        .table-wrapper {
-
-            width: 100%;
-
-            overflow-x: auto;
-
-            border: 1px solid #e3e9ef;
-
-            border-radius: 9px;
-        }
-
-
-        table {
-
-            width: 100%;
-
-            border-collapse: collapse;
-
-            min-width: 900px;
-        }
-
-
-        th {
-
-            background: #f7f9fb;
-
-            color: #173f6d;
-
-            text-align: left;
-
-            padding: 11px 10px;
-
-            font-size: 12px;
-
-            border-bottom:
-                1px solid #e0e7ef;
-        }
-
-
-        td {
-
-            padding: 11px 10px;
-
-            font-size: 13px;
-
-            border-bottom:
-                1px solid #edf1f5;
-
-            color: #23466c;
-        }
-
-
-        tr:last-child td {
-
-            border-bottom: none;
-        }
-
-
-        /* STATUS */
-
-        .status {
-
-            display: inline-block;
-
-            padding: 5px 10px;
-
-            border-radius: 20px;
-
-            font-size: 11px;
-
-            font-weight: bold;
-        }
-
-
-        .status-pending {
-
-            color: #a85b00;
-
-            background: #fff3d9;
-        }
-
-
-        .status-approved {
-
-            color: #087d3d;
-
-            background: #e5f8ed;
-        }
-
-
-        .status-rejected {
-
-            color: #b4232d;
-
-            background: #ffebed;
-        }
-
-
-        /* ACTION BUTTONS */
-
-        .action-button {
-
-            border: none;
-
-            border-radius: 6px;
-
-            padding: 7px 10px;
-
-            cursor: pointer;
-
-            font-size: 12px;
-
-            font-weight: bold;
-
-            margin-right: 4px;
-
-            margin-bottom: 4px;
-        }
-
-
-        .view-button {
-
-            background: #eaf2ff;
-
-            color: #1268c9;
-        }
-
-
-        .add-point-button {
-
-            background: #e4f8ec;
-
-            color: #087d3d;
-        }
-
-
-        .approve-button {
-
-            background: #e4f8ec;
-
-            color: #087d3d;
-        }
-
-
-        .reject-button {
-
-            background: #ffe9eb;
-
-            color: #c62b36;
-        }
-
-
-        .action-button:disabled {
-
-            opacity: 0.55;
-
-            cursor: not-allowed;
-        }
-
-
-        /* EMPTY */
-
-        .empty {
-
-            text-align: center;
-
-            padding: 25px;
-
-            color: #7c8b9c;
-
-            font-size: 14px;
-        }
-
-
-        /* =====================================================
-           MODAL
-        ===================================================== */
-
-        .modal {
-
-            display: none;
-
-            position: fixed;
-
-            z-index: 9999;
-
-            left: 0;
-
-            top: 0;
-
-            width: 100%;
-
-            height: 100%;
-
-            background:
-                rgba(0,0,0,0.45);
-
-            align-items: center;
-
-            justify-content: center;
-
-            padding: 20px;
-        }
-
-
-        .modal-box {
-
-            background: white;
-
-            width: 100%;
-
-            max-width: 440px;
-
-            border-radius: 13px;
-
-            padding: 23px;
-
-            box-shadow:
-                0 20px 60px
-                rgba(0,0,0,0.25);
-        }
-
-
-        .modal-header {
-
-            display: flex;
-
-            justify-content: space-between;
-
-            align-items: center;
-
-            margin-bottom: 18px;
-        }
-
-
-        .modal-header h3 {
-
-            margin: 0;
-
-            color: #073875;
-        }
-
-
-        .close-modal {
-
-            border: none;
-
-            background: #edf2f7;
-
-            width: 32px;
-
-            height: 32px;
-
-            border-radius: 50%;
-
-            cursor: pointer;
-
-            font-size: 18px;
-        }
-
-
-        .detail-row {
-
-            display: flex;
-
-            justify-content: space-between;
-
-            gap: 20px;
-
-            padding: 10px 0;
-
-            border-bottom:
-                1px solid #edf1f5;
-        }
-
-
-        .detail-row:last-child {
-
-            border-bottom: none;
-        }
-
-
-        .detail-label {
-
-            color: #718096;
-
-            font-size: 13px;
-        }
-
-
-        .detail-value {
-
-            color: #173f6d;
-
-            font-weight: bold;
-
-            font-size: 13px;
-
-            text-align: right;
-        }
-
-
-        /* ADD POINT MODAL */
-
-        .add-point-modal-title {
-
-            font-size: 20px;
-
-            font-weight: bold;
-
-            color: #073875;
-
-            margin-bottom: 6px;
-        }
-
-
-        .add-point-modal-subtitle {
-
-            color: #718096;
-
-            font-size: 13px;
-
-            margin-bottom: 20px;
-        }
-
-
-        .add-point-input {
-
-            width: 100%;
-
-            height: 45px;
-
-            border: 1px solid #ccd7e5;
-
-            border-radius: 8px;
-
-            padding: 0 13px;
-
-            font-size: 16px;
-
-            outline: none;
-
-            margin-bottom: 15px;
-        }
-
-
-        .add-point-input:focus {
-
-            border-color: #1670d2;
-
-            box-shadow:
-                0 0 0 3px
-                rgba(22,112,210,0.10);
-        }
-
-
-        .modal-buttons {
-
-            display: flex;
-
-            gap: 10px;
-        }
-
-
-        .modal-cancel-button {
-
-            flex: 1;
-
-            height: 43px;
-
-            border: none;
-
-            border-radius: 7px;
-
-            background: #edf2f7;
-
-            color: #34495e;
-
-            font-weight: bold;
-
-            cursor: pointer;
-        }
-
-
-        .modal-add-button {
-
-            flex: 1;
-
-            height: 43px;
-
-            border: none;
-
-            border-radius: 7px;
-
-            background: #1268c9;
-
-            color: white;
-
-            font-weight: bold;
-
-            cursor: pointer;
-        }
-
-
-        .modal-add-button:hover {
-
-            background: #0c59ae;
-        }
-
-
-        /* TOAST */
-
-        #toast {
-
-            position: fixed;
-
-            right: 20px;
-
-            bottom: 20px;
-
-            z-index: 20000;
-
-            display: none;
-
-            min-width: 280px;
-
-            max-width: 420px;
-
-            padding: 13px 16px;
-
-            border-radius: 8px;
-
-            color: white;
-
-            font-size: 14px;
-
-            box-shadow:
-                0 8px 25px
-                rgba(0,0,0,0.20);
-        }
-
-
-        .toast-success {
-
-            background: #07863e;
-        }
-
-
-        .toast-error {
-
-            background: #d9303e;
-        }
-
-
-        .toast-info {
-
-            background: #1769c2;
-        }
-
-
-        /* RESPONSIVE */
-
-        @media (max-width: 800px) {
-
-            .stats-grid {
-
-                grid-template-columns: 1fr;
-            }
-
-
-            .add-points-grid {
-
-                grid-template-columns: 1fr;
-            }
-
-
-            .top-header {
-
-                height: auto;
-
-                padding: 13px;
-
-                gap: 12px;
-
-                flex-wrap: wrap;
-            }
-
-
-            .admin-right {
-
-                width: 100%;
-
-                justify-content: space-between;
-            }
-
-
-            .brand-title {
-
-                font-size: 17px;
-            }
-
-
-            .panel-header {
-
-                align-items: flex-start;
-
-                flex-direction: column;
-            }
-
-        }
-
-    </style>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>APANI SARKAR - Admin Panel</title>
+
+<style>
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:Arial,"Noto Sans Devanagari",sans-serif;
+    background:#f3f6fa;
+    color:#222;
+}
+
+button,
+input,
+select,
+textarea{
+    font-family:inherit;
+}
+
+.login{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#0d47a1,#1976d2);
+}
+
+.login-box{
+    width:390px;
+    max-width:94%;
+    background:white;
+    padding:30px;
+    border-radius:18px;
+    box-shadow:0 20px 50px rgba(0,0,0,.25);
+}
+
+.login-box h1{
+    margin:0;
+    text-align:center;
+    color:#0d47a1;
+}
+
+.login-box p{
+    text-align:center;
+    color:#777;
+}
+
+.input,
+.form-control{
+    width:100%;
+    padding:12px;
+    border:1px solid #d7dce2;
+    border-radius:8px;
+    outline:none;
+    font-size:14px;
+}
+
+.input:focus,
+.form-control:focus{
+    border-color:#1976d2;
+}
+
+.btn{
+    border:0;
+    border-radius:8px;
+    padding:10px 15px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.btn-primary{background:#1976d2;color:white;}
+.btn-success{background:#2e7d32;color:white;}
+.btn-danger{background:#d32f2f;color:white;}
+.btn-warning{background:#f9a825;color:#111;}
+.btn-info{background:#0288d1;color:white;}
+.btn-dark{background:#263238;color:white;}
+.btn-light{background:#eceff1;color:#222;}
+
+.btn:hover{
+    opacity:.85;
+}
+
+#adminPage{
+    display:none;
+}
+
+.header{
+    background:#0d47a1;
+    color:white;
+    padding:14px 22px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.header h2{
+    margin:0;
+    font-size:21px;
+}
+
+.header-right{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.container{
+    width:96%;
+    max-width:1500px;
+    margin:20px auto;
+}
+
+.menu{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+.menu button{
+    border:0;
+    background:white;
+    padding:12px 16px;
+    border-radius:9px;
+    cursor:pointer;
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+    font-weight:bold;
+}
+
+.menu button.active{
+    background:#1976d2;
+    color:white;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.stat{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,.07);
+}
+
+.stat small{
+    color:#777;
+}
+
+.stat h2{
+    margin:8px 0 0;
+    color:#0d47a1;
+}
+
+.section{
+    display:none;
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,.07);
+    margin-bottom:20px;
+}
+
+.section.active{
+    display:block;
+}
+
+.section-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:18px;
+}
+
+.section-head h2{
+    margin:0;
+    color:#0d47a1;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+}
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+}
+
+.form-group label{
+    font-weight:bold;
+    font-size:14px;
+}
+
+.full{
+    grid-column:1/-1;
+}
+
+textarea{
+    min-height:90px;
+    resize:vertical;
+}
+
+.form-actions{
+    display:flex;
+    gap:10px;
+    margin-top:15px;
+}
+
+.service-form{
+    background:#f7f9fc;
+    padding:20px;
+    border-radius:12px;
+    margin-bottom:25px;
+}
+
+.search{
+    width:300px;
+    max-width:100%;
+    padding:11px;
+    border:1px solid #ddd;
+    border-radius:8px;
+}
+
+.table-wrap{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:850px;
+}
+
+th{
+    background:#0d47a1;
+    color:white;
+    padding:11px;
+    text-align:left;
+}
+
+td{
+    padding:11px;
+    border-bottom:1px solid #eee;
+}
+
+tr:hover{
+    background:#f8fbff;
+}
+
+.badge{
+    display:inline-block;
+    padding:5px 9px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.active-badge{
+    background:#d9f6df;
+    color:#16742b;
+}
+
+.inactive-badge{
+    background:#fde0e0;
+    color:#a00000;
+}
+
+.pending-badge{
+    background:#fff0c4;
+    color:#795b00;
+}
+
+.processing-badge{
+    background:#d9ebff;
+    color:#07589e;
+}
+
+.completed-badge{
+    background:#d9f6df;
+    color:#16742b;
+}
+
+.rejected-badge{
+    background:#fde0e0;
+    color:#a00000;
+}
+
+.actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:5px;
+}
+
+.actions button{
+    padding:7px 9px;
+    font-size:12px;
+}
+
+.toast{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    background:#222;
+    color:white;
+    padding:14px 18px;
+    border-radius:9px;
+    display:none;
+    z-index:9999;
+}
+
+.toast.show{
+    display:block;
+}
+
+.toast.success{
+    background:#2e7d32;
+}
+
+.toast.error{
+    background:#c62828;
+}
+
+@media(max-width:900px){
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .full{
+        grid-column:auto;
+    }
+}
+
+@media(max-width:600px){
+
+    .header{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:10px;
+    }
+
+    .stats{
+        grid-template-columns:1fr;
+    }
+
+    .menu{
+        display:grid;
+        grid-template-columns:1fr 1fr;
+    }
+
+    .section{
+        padding:14px;
+    }
+}
+</style>
 </head>
-
 
 <body>
 
+<!-- ==============================
+     LOGIN
+================================ -->
 
-<!-- =========================================================
-     ADMIN LOGIN
-========================================================= -->
-
-<div id="adminLoginPage">
+<div id="loginPage" class="login">
 
     <div class="login-box">
 
-        <div class="login-logo">
-            A
-        </div>
+        <h1>APANI SARKAR</h1>
 
-        <h1 class="login-title">
-            APANI ONLINE SARKAR
-        </h1>
+        <p>Admin Panel Login</p>
 
-        <div class="login-subtitle">
-            Admin Management Panel
-        </div>
+        <input
+            id="username"
+            class="input"
+            type="text"
+            placeholder="Admin Username"
+        >
 
-        <div
-            id="loginError"
-            class="login-error"
-        ></div>
+        <br><br>
 
-        <form id="adminLoginForm">
+        <input
+            id="password"
+            class="input"
+            type="password"
+            placeholder="Password"
+        >
 
-            <div class="form-group">
+        <br><br>
 
-                <label>
-                    Admin Username
-                </label>
-
-                <input
-                    type="text"
-                    id="adminUsername"
-                    placeholder="Username"
-                    autocomplete="username"
-                    required
-                >
-
-            </div>
-
-
-            <div class="form-group">
-
-                <label>
-                    Password
-                </label>
-
-                <input
-                    type="password"
-                    id="adminPassword"
-                    placeholder="Password"
-                    autocomplete="current-password"
-                    required
-                >
-
-            </div>
-
-
-            <button
-                type="submit"
-                class="login-button"
-                id="loginButton"
-            >
-                🔐 Admin Login
-            </button>
-
-        </form>
-
-
-        <div class="login-info">
-            Admin Panel सुरक्षित Login
-        </div>
+        <button
+            class="btn btn-primary"
+            style="width:100%;"
+            onclick="login()"
+        >
+            LOGIN
+        </button>
 
     </div>
 
 </div>
 
 
+<!-- ==============================
+     ADMIN PAGE
+================================ -->
 
-<!-- =========================================================
-     ADMIN PANEL
-========================================================= -->
+<div id="adminPage">
 
-<div id="adminPanel">
+<header class="header">
 
+    <h2>APANI SARKAR - ADMIN</h2>
 
-    <!-- HEADER -->
+    <div class="header-right">
 
-    <header class="top-header">
+        <span id="adminName">
+            Admin
+        </span>
 
-        <div class="brand">
+        <button
+            class="btn btn-danger"
+            onclick="logout()"
+        >
+            Logout
+        </button>
 
-            <div class="brand-logo">
-                A
-            </div>
+    </div>
 
-            <div>
+</header>
 
-                <div class="brand-title">
-                    APANI ONLINE SARKAR
-                </div>
 
-                <div class="brand-subtitle">
-                    Admin Management Panel
-                </div>
+<div class="container">
 
-            </div>
 
-        </div>
+<!-- ==============================
+     MENU
+================================ -->
 
+<div class="menu">
 
-        <div class="admin-right">
+    <button
+        class="active"
+        onclick="openSection('dashboard',this)"
+    >
+        🏠 Dashboard
+    </button>
 
-            <div
-                class="admin-name"
-                id="loggedAdminName"
-            >
-                Admin : admin
-            </div>
+    <button
+        onclick="openSection('newUsers',this)"
+    >
+        👤 New Users
+    </button>
 
-            <button
-                class="logout-button"
-                id="logoutButton"
-            >
-                Logout
-            </button>
+    <button
+        onclick="openSection('recharge',this)"
+    >
+        💰 Recharge
+    </button>
 
-        </div>
+    <button
+        onclick="openSection('requests',this)"
+    >
+        📋 Service Requests
+    </button>
 
-    </header>
+    <button
+        onclick="openSection('customers',this)"
+    >
+        👥 Customers
+    </button>
 
-
-
-    <!-- MAIN -->
-
-    <main class="main-container">
-
-
-        <!-- =================================================
-             STATISTICS
-        ================================================= -->
-
-        <section class="stats-grid">
-
-
-            <div class="stat-card">
-
-                <div class="stat-title">
-                    Total Customers
-                </div>
-
-                <div
-                    class="stat-number"
-                    id="totalCustomers"
-                >
-                    0
-                </div>
-
-            </div>
-
-
-            <div class="stat-card">
-
-                <div class="stat-title">
-                    Pending Wallet Requests
-                </div>
-
-                <div
-                    class="stat-number"
-                    id="pendingRequests"
-                >
-                    0
-                </div>
-
-            </div>
-
-
-            <div class="stat-card">
-
-                <div class="stat-title">
-                    Admin Panel Status
-                </div>
-
-                <div class="online">
-                    ONLINE
-                </div>
-
-            </div>
-
-
-        </section>
-
-
-
-        <!-- =================================================
-             MANUAL ADD POINTS
-        ================================================= -->
-
-        <section class="panel-card">
-
-            <div class="panel-header">
-
-                <h2 class="panel-title">
-                    Customer Wallet मध्ये Points Add करा
-                </h2>
-
-            </div>
-
-
-            <form id="addPointsForm">
-
-                <div class="add-points-grid">
-
-
-                    <div class="field">
-
-                        <label>
-                            Customer ID
-                        </label>
-
-                        <input
-                            type="number"
-                            id="customerId"
-                            placeholder="Customer ID"
-                            min="1"
-                            required
-                        >
-
-                    </div>
-
-
-                    <div class="field">
-
-                        <label>
-                            Points
-                        </label>
-
-                        <input
-                            type="number"
-                            id="points"
-                            placeholder="उदा. 200"
-                            min="1"
-                            required
-                        >
-
-                    </div>
-
-
-                    <button
-                        type="submit"
-                        class="primary-button"
-                    >
-                        + Add Points
-                    </button>
-
-
-                </div>
-
-            </form>
-
-        </section>
-
-
-
-        <!-- =================================================
-             CUSTOMERS
-        ================================================= -->
-
-        <section class="panel-card">
-
-
-            <div class="panel-header">
-
-                <h2 class="panel-title">
-                    Customers
-                </h2>
-
-                <button
-                    class="refresh-button"
-                    id="refreshCustomers"
-                >
-                    ↻ Refresh
-                </button>
-
-            </div>
-
-
-            <input
-                type="text"
-                id="customerSearch"
-                class="search-input"
-                placeholder="Customer ID किंवा Mobile Number शोधा..."
-            >
-
-
-            <div class="table-wrapper">
-
-                <table>
-
-                    <thead>
-
-                        <tr>
-
-                            <th>
-                                Customer ID
-                            </th>
-
-                            <th>
-                                Mobile
-                            </th>
-
-                            <th>
-                                Wallet Points
-                            </th>
-
-                            <th>
-                                Created
-                            </th>
-
-                            <th>
-                                Action
-                            </th>
-
-                            <!-- नवीन Column -->
-                            <th>
-                                Add Points
-                            </th>
-
-                        </tr>
-
-                    </thead>
-
-
-                    <tbody id="customersTableBody">
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- =================================================
-             WALLET REQUESTS
-        ================================================= -->
-
-        <section class="panel-card">
-
-
-            <div class="panel-header">
-
-                <h2 class="panel-title">
-                    Wallet / Payment Requests
-                </h2>
-
-                <button
-                    class="refresh-button"
-                    id="refreshRequests"
-                >
-                    ↻ Refresh
-                </button>
-
-            </div>
-
-
-            <input
-                type="text"
-                id="requestSearch"
-                class="search-input"
-                placeholder="Request ID, Customer ID, Mobile, UTR किंवा Status शोधा..."
-            >
-
-
-            <div class="table-wrapper">
-
-                <table>
-
-                    <thead>
-
-                        <tr>
-
-                            <th>
-                                Request ID
-                            </th>
-
-                            <th>
-                                Customer ID
-                            </th>
-
-                            <th>
-                                Mobile
-                            </th>
-
-                            <th>
-                                Amount
-                            </th>
-
-                            <th>
-                                UTR
-                            </th>
-
-                            <th>
-                                Status
-                            </th>
-
-                            <th>
-                                Created
-                            </th>
-
-                            <th>
-                                Verified
-                            </th>
-
-                            <th>
-                                Action
-                            </th>
-
-                        </tr>
-
-                    </thead>
-
-
-                    <tbody id="requestsTableBody">
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        </section>
-
-
-    </main>
+    <button
+        onclick="openSection('services',this)"
+    >
+        ⚙️ Services
+    </button>
 
 </div>
 
 
+<!-- ==============================
+     STATS
+================================ -->
 
-<!-- =========================================================
-     CUSTOMER MODAL
-========================================================= -->
+<div class="stats">
 
-<div
-    id="customerModal"
-    class="modal"
->
+    <div class="stat">
+        <small>Total Customers</small>
+        <h2 id="totalCustomers">0</h2>
+    </div>
 
-    <div class="modal-box">
+    <div class="stat">
+        <small>Pending Recharge</small>
+        <h2 id="pendingRecharge">0</h2>
+    </div>
 
-        <div class="modal-header">
+    <div class="stat">
+        <small>Pending Services</small>
+        <h2 id="pendingServices">0</h2>
+    </div>
 
-            <h3>
-                Customer Details
-            </h3>
-
-            <button
-                class="close-modal"
-                id="closeModal"
-            >
-                ×
-            </button>
-
-        </div>
-
-        <div id="customerDetails">
-
-        </div>
-
+    <div class="stat">
+        <small>Total Services</small>
+        <h2 id="totalServices">0</h2>
     </div>
 
 </div>
 
 
+<!-- ==============================
+     DASHBOARD
+================================ -->
 
-<!-- =========================================================
-     ADD POINTS MODAL
-========================================================= -->
-
-<div
-    id="addPointModal"
-    class="modal"
+<section
+    id="dashboard"
+    class="section active"
 >
 
-    <div class="modal-box">
+    <div class="section-head">
 
-        <div class="modal-header">
+        <h2>🏠 Dashboard</h2>
 
-            <div>
+        <button
+            class="btn btn-info"
+            onclick="refreshAll()"
+        >
+            🔄 Refresh
+        </button>
 
-                <div class="add-point-modal-title">
-                    Add Wallet Points
-                </div>
+    </div>
 
-                <div
-                    class="add-point-modal-subtitle"
-                    id="addPointCustomerInfo"
+    <p>
+        APANI SARKAR Admin Panel मध्ये आपले स्वागत आहे.
+    </p>
+
+    <p>
+        येथे Customer, Recharge, Service Requests
+        आणि Services manage करू शकता.
+    </p>
+
+</section>
+
+
+<!-- ==============================
+     NEW USERS
+================================ -->
+
+<section
+    id="newUsers"
+    class="section"
+>
+
+    <div class="section-head">
+
+        <h2>👤 New User Requests</h2>
+
+        <button
+            class="btn btn-info"
+            onclick="loadNewUsers()"
+        >
+            Refresh
+        </button>
+
+    </div>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Mobile</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="newUsersTable">
+
+                <tr>
+                    <td colspan="5">
+                        Loading...
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- ==============================
+     RECHARGE
+================================ -->
+
+<section
+    id="recharge"
+    class="section"
+>
+
+    <div class="section-head">
+
+        <h2>💰 Recharge Requests</h2>
+
+        <button
+            class="btn btn-info"
+            onclick="loadRecharge()"
+        >
+            Refresh
+        </button>
+
+    </div>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>Amount</th>
+                    <th>UTR</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="rechargeTable">
+
+                <tr>
+                    <td colspan="7">
+                        Loading...
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- ==============================
+     SERVICE REQUESTS
+================================ -->
+
+<section
+    id="requests"
+    class="section"
+>
+
+    <div class="section-head">
+
+        <h2>📋 Service Requests</h2>
+
+        <button
+            class="btn btn-info"
+            onclick="loadRequests()"
+        >
+            Refresh
+        </button>
+
+    </div>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>Service</th>
+                    <th>Points</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="requestsTable">
+
+                <tr>
+                    <td colspan="7">
+                        Loading...
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- ==============================
+     CUSTOMERS
+================================ -->
+
+<section
+    id="customers"
+    class="section"
+>
+
+    <div class="section-head">
+
+        <h2>👥 Customers</h2>
+
+        <input
+            id="customerSearch"
+            class="search"
+            placeholder="Search Mobile..."
+            oninput="filterCustomers()"
+        >
+
+    </div>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Mobile</th>
+                    <th>Wallet</th>
+                    <th>Created</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="customersTable">
+
+                <tr>
+                    <td colspan="5">
+                        Loading...
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- ==============================
+     SERVICES
+================================ -->
+
+<section
+    id="services"
+    class="section"
+>
+
+    <div class="section-head">
+
+        <h2>⚙️ Service Management</h2>
+
+        <button
+            class="btn btn-info"
+            onclick="loadServices()"
+        >
+            🔄 Refresh
+        </button>
+
+    </div>
+
+
+    <!-- SERVICE FORM -->
+
+    <div class="service-form">
+
+        <h3 id="serviceTitle">
+            ➕ Add New Service
+        </h3>
+
+
+        <input
+            type="hidden"
+            id="editServiceId"
+        >
+
+
+        <div class="form-grid">
+
+
+            <!-- NAME -->
+
+            <div class="form-group">
+
+                <label>
+                    Service Name *
+                </label>
+
+                <input
+                    id="serviceName"
+                    class="form-control"
+                    placeholder="उदा. Aadhaar Update"
                 >
-                    Customer
-                </div>
 
             </div>
 
+
+            <!-- ICON -->
+
+            <div class="form-group">
+
+                <label>
+                    Icon
+                </label>
+
+                <input
+                    id="serviceIcon"
+                    class="form-control"
+                    value="📄"
+                    placeholder="📄"
+                >
+
+            </div>
+
+
+            <!-- COST -->
+
+            <div class="form-group">
+
+                <label>
+                    Cost / Points *
+                </label>
+
+                <input
+                    id="serviceCost"
+                    class="form-control"
+                    type="number"
+                    min="0"
+                    value="0"
+                    placeholder="20"
+                >
+
+            </div>
+
+
+            <!-- ORDER -->
+
+            <div class="form-group">
+
+                <label>
+                    Display Order
+                </label>
+
+                <input
+                    id="serviceOrder"
+                    class="form-control"
+                    type="number"
+                    min="0"
+                    value="0"
+                >
+
+            </div>
+
+
+            <!-- DESCRIPTION -->
+
+            <div class="form-group full">
+
+                <label>
+                    Description
+                </label>
+
+                <textarea
+                    id="serviceDescription"
+                    class="form-control"
+                    placeholder="Service माहिती..."
+                ></textarea>
+
+            </div>
+
+
+            <!-- PAGE -->
+
+            <div class="form-group">
+
+                <label>
+                    Service Page
+                </label>
+
+                <input
+                    id="servicePage"
+                    class="form-control"
+                    placeholder="/services/service-name/"
+                >
+
+            </div>
+
+
+            <!-- STATUS -->
+
+            <div class="form-group">
+
+                <label>
+                    Status
+                </label>
+
+                <select
+                    id="serviceStatus"
+                    class="form-control"
+                >
+
+                    <option value="active">
+                        Active
+                    </option>
+
+                    <option value="inactive">
+                        Inactive
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <div class="form-actions">
+
             <button
-                class="close-modal"
-                id="closeAddPointModal"
+                id="saveServiceBtn"
+                class="btn btn-success"
+                onclick="saveService()"
             >
-                ×
+                ➕ Add Service
             </button>
 
-        </div>
-
-
-        <div class="field">
-
-            <label>
-                किती Points Add करायचे?
-            </label>
-
-            <input
-                type="number"
-                id="modalPoints"
-                class="add-point-input"
-                placeholder="उदा. 200"
-                min="1"
-                required
-            >
-
-        </div>
-
-
-        <div class="modal-buttons">
-
             <button
-                type="button"
-                class="modal-cancel-button"
-                id="cancelAddPoint"
+                id="cancelEditBtn"
+                class="btn btn-light"
+                onclick="cancelEdit()"
+                style="display:none;"
             >
                 Cancel
             </button>
 
-            <button
-                type="button"
-                class="modal-add-button"
-                id="confirmAddPoint"
-            >
-                + Add Points
-            </button>
-
         </div>
 
     </div>
 
+
+    <!-- SERVICE SEARCH -->
+
+    <div class="section-head">
+
+        <h3>
+            📋 All Services
+        </h3>
+
+        <input
+            id="serviceSearch"
+            class="search"
+            placeholder="Search Service..."
+            oninput="filterServices()"
+        >
+
+    </div>
+
+
+    <!-- SERVICE TABLE -->
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Icon</th>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Cost</th>
+                    <th>Page</th>
+                    <th>Status</th>
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="servicesTable">
+
+                <tr>
+                    <td colspan="8">
+                        Loading...
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+</div>
+
 </div>
 
 
-
-<!-- =========================================================
-     TOAST
-========================================================= -->
-
-<div id="toast"></div>
-
+<div id="toast" class="toast"></div>
 
 
 <script>
 
-
-/* ============================================================
-   GLOBAL DATA
-============================================================ */
-
+let services = [];
 let customers = [];
 
-let walletRequests = [];
 
-let selectedCustomerIdForPoints = null;
-
-
-
-/* ============================================================
-   ELEMENTS
-============================================================ */
-
-const loginPage =
-    document.getElementById(
-        "adminLoginPage"
-    );
-
-
-const adminPanel =
-    document.getElementById(
-        "adminPanel"
-    );
-
-
-const loginForm =
-    document.getElementById(
-        "adminLoginForm"
-    );
-
-
-const loginError =
-    document.getElementById(
-        "loginError"
-    );
-
-
-const loginButton =
-    document.getElementById(
-        "loginButton"
-    );
-
-
-const logoutButton =
-    document.getElementById(
-        "logoutButton"
-    );
-
-
-const addPointsForm =
-    document.getElementById(
-        "addPointsForm"
-    );
-
-
-const customerSearch =
-    document.getElementById(
-        "customerSearch"
-    );
-
-
-const requestSearch =
-    document.getElementById(
-        "requestSearch"
-    );
-
-
-const customerIdInput =
-    document.getElementById(
-        "customerId"
-    );
-
-
-const pointsInput =
-    document.getElementById(
-        "points"
-    );
-
-
-const totalCustomers =
-    document.getElementById(
-        "totalCustomers"
-    );
-
-
-const pendingRequests =
-    document.getElementById(
-        "pendingRequests"
-    );
-
-
-const customersTableBody =
-    document.getElementById(
-        "customersTableBody"
-    );
-
-
-const requestsTableBody =
-    document.getElementById(
-        "requestsTableBody"
-    );
-
-
-const loggedAdminName =
-    document.getElementById(
-        "loggedAdminName"
-    );
-
-
-const customerModal =
-    document.getElementById(
-        "customerModal"
-    );
-
-
-const customerDetails =
-    document.getElementById(
-        "customerDetails"
-    );
-
-
-const closeModal =
-    document.getElementById(
-        "closeModal"
-    );
-
-
-const toast =
-    document.getElementById(
-        "toast"
-    );
-
-
-/* ADD POINT MODAL ELEMENTS */
-
-const addPointModal =
-    document.getElementById(
-        "addPointModal"
-    );
-
-
-const addPointCustomerInfo =
-    document.getElementById(
-        "addPointCustomerInfo"
-    );
-
-
-const modalPoints =
-    document.getElementById(
-        "modalPoints"
-    );
-
-
-const closeAddPointModal =
-    document.getElementById(
-        "closeAddPointModal"
-    );
-
-
-const cancelAddPoint =
-    document.getElementById(
-        "cancelAddPoint"
-    );
-
-
-const confirmAddPoint =
-    document.getElementById(
-        "confirmAddPoint"
-    );
-
-
-
-/* ============================================================
+/* ============================
    TOAST
-============================================================ */
+============================ */
 
-function showToast(
-    message,
-    type = "info"
-) {
+function toast(message,type="success"){
 
-    toast.textContent =
-        message;
+    const box =
+        document.getElementById("toast");
 
-    toast.className = "";
+    box.innerText = message;
 
-    toast.id = "toast";
+    box.className =
+        "toast show " + type;
 
-    toast.classList.add(
-        type === "success"
-            ? "toast-success"
-            : type === "error"
-                ? "toast-error"
-                : "toast-info"
-    );
-
-    toast.style.display =
-        "block";
-
-
-    setTimeout(() => {
-
-        toast.style.display =
-            "none";
-
-    }, 3000);
+    setTimeout(()=>{
+        box.className="toast";
+    },3000);
 
 }
 
 
+/* ============================
+   API
+============================ */
 
-/* ============================================================
-   FORMAT DATE
-============================================================ */
-
-function formatDate(value) {
-
-    if (!value) {
-
-        return "-";
-
-    }
-
-
-    const date =
-        new Date(
-            value.replace(
-                " ",
-                "T"
-            ) + "Z"
-        );
-
-
-    if (
-        Number.isNaN(
-            date.getTime()
-        )
-    ) {
-
-        return value;
-
-    }
-
-
-    return date.toLocaleString(
-        "en-IN",
-        {
-            day: "2-digit",
-            month: "2-digit",
-            year: "4-digit",
-            hour: "2-digit",
-            minute: "2-digit"
-        }
-    );
-
-}
-
-
-
-/* ============================================================
-   API HELPER
-============================================================ */
-
-async function api(
-    url,
-    options = {}
-) {
+async function api(url,options={}){
 
     const response =
-        await fetch(
-            url,
-            {
-                credentials:
-                    "same-origin",
+        await fetch(url,{
+            credentials:"include",
+            ...options,
+            headers:{
+                "Content-Type":"application/json",
+                ...(options.headers || {})
+            }
+        });
 
-                ...options,
 
-                headers: {
+    const data =
+        await response.json()
+        .catch(()=>({}));
 
-                    "Content-Type":
-                        "application/json",
 
-                    ...(options.headers || {})
+    if(response.status===401){
 
+        showLogin();
+
+        throw new Error(
+            "Admin login required"
+        );
+
+    }
+
+
+    if(!response.ok){
+
+        throw new Error(
+            data.message ||
+            data.error ||
+            "Request failed"
+        );
+
+    }
+
+
+    return data;
+
+}
+
+
+/* ============================
+   LOGIN
+============================ */
+
+async function login(){
+
+    const username =
+        document.getElementById(
+            "username"
+        ).value.trim();
+
+    const password =
+        document.getElementById(
+            "password"
+        ).value;
+
+
+    if(!username || !password){
+
+        toast(
+            "Username आणि Password टाका",
+            "error"
+        );
+
+        return;
+    }
+
+
+    try{
+
+        const data =
+            await api(
+                "/api/admin/login",
+                {
+                    method:"POST",
+                    body:JSON.stringify({
+                        username,
+                        password
+                    })
                 }
-
-            }
-        );
-
-
-    let data;
-
-
-    try {
-
-        data =
-            await response.json();
-
-    }
-
-    catch {
-
-        data = {
-
-            success: false,
-
-            message:
-                "Server response चुकीचा आहे."
-
-        };
-
-    }
-
-
-    if (
-        response.status === 401 &&
-        data.loginRequired
-    ) {
-
-        showLoginPage();
-
-    }
-
-
-    return {
-        response,
-        data
-    };
-
-}
-
-
-
-/* ============================================================
-   SHOW LOGIN
-============================================================ */
-
-function showLoginPage() {
-
-    loginPage.style.display =
-        "flex";
-
-    adminPanel.style.display =
-        "none";
-
-}
-
-
-
-/* ============================================================
-   SHOW ADMIN PANEL
-============================================================ */
-
-async function showAdminPanel() {
-
-    loginPage.style.display =
-        "none";
-
-    adminPanel.style.display =
-        "block";
-
-
-    await loadAdminInfo();
-
-    await loadCustomers();
-
-    await loadWalletRequests();
-
-    await updatePendingCount();
-
-}
-
-
-
-/* ============================================================
-   CHECK ADMIN LOGIN
-============================================================ */
-
-async function checkAdminLogin() {
-
-    try {
-
-        const result =
-            await api(
-                "/api/admin/me"
             );
 
 
-        if (
-            result.response.ok &&
-            result.data.success
-        ) {
+        if(data.success){
 
-            await showAdminPanel();
+            showAdmin();
 
-        }
-
-        else {
-
-            showLoginPage();
-
-        }
-
-    }
-
-    catch (error) {
-
-        console.error(
-            error
-        );
-
-        showLoginPage();
-
-    }
-
-}
-
-
-
-/* ============================================================
-   ADMIN LOGIN
-============================================================ */
-
-loginForm.addEventListener(
-    "submit",
-    async function(event) {
-
-        event.preventDefault();
-
-
-        loginError.style.display =
-            "none";
-
-
-        const username =
-            document
-                .getElementById(
-                    "adminUsername"
-                )
-                .value
-                .trim();
-
-
-        const password =
-            document
-                .getElementById(
-                    "adminPassword"
-                )
-                .value;
-
-
-        if (
-            !username ||
-            !password
-        ) {
-
-            loginError.textContent =
-                "Username आणि Password भरा.";
-
-            loginError.style.display =
-                "block";
-
-            return;
-
-        }
-
-
-        loginButton.disabled =
-            true;
-
-
-        loginButton.textContent =
-            "Login होत आहे...";
-
-
-        try {
-
-            const result =
-                await api(
-                    "/api/admin/login",
-                    {
-                        method: "POST",
-
-                        body:
-                            JSON.stringify({
-
-                                username:
-                                    username,
-
-                                password:
-                                    password
-
-                            })
-
-                    }
-                );
-
-
-            if (
-                result.response.ok &&
-                result.data.success
-            ) {
-
-                showToast(
-                    "Admin Login successful.",
-                    "success"
-                );
-
-
-                document
-                    .getElementById(
-                        "adminPassword"
-                    )
-                    .value = "";
-
-
-                await showAdminPanel();
-
-            }
-
-            else {
-
-                loginError.textContent =
-                    result.data.message ||
-                    "Admin Login failed.";
-
-                loginError.style.display =
-                    "block";
-
-            }
-
-        }
-
-        catch (error) {
-
-            console.error(
-                error
+            toast(
+                "Login Successful"
             );
 
+            refreshAll();
 
-            loginError.textContent =
-                "Server शी connection झाले नाही.";
+        }else{
 
-            loginError.style.display =
-                "block";
-
-        }
-
-        finally {
-
-            loginButton.disabled =
-                false;
-
-            loginButton.textContent =
-                "🔐 Admin Login";
-
-        }
-
-    }
-);
-
-
-
-/* ============================================================
-   ADMIN INFO
-============================================================ */
-
-async function loadAdminInfo() {
-
-    try {
-
-        const result =
-            await api(
-                "/api/admin/me"
+            toast(
+                data.message ||
+                "Login Failed",
+                "error"
             );
 
-
-        if (
-            result.data.success
-        ) {
-
-            loggedAdminName.textContent =
-                "Admin : " +
-                result.data.admin.username;
-
         }
 
-    }
+    }catch(error){
 
-    catch (error) {
-
-        console.error(
-            error
-        );
-
-    }
-
-}
-
-
-
-/* ============================================================
-   LOAD CUSTOMERS
-============================================================ */
-
-async function loadCustomers() {
-
-    try {
-
-        const result =
-            await api(
-                "/api/admin/users"
-            );
-
-
-        if (
-            result.response.ok &&
-            result.data.success
-        ) {
-
-            customers =
-                result.data.users || [];
-
-
-            totalCustomers.textContent =
-                customers.length;
-
-
-            renderCustomers();
-
-        }
-
-        else {
-
-            customers = [];
-
-            totalCustomers.textContent =
-                "0";
-
-            renderCustomers();
-
-        }
-
-    }
-
-    catch (error) {
-
-        console.error(
-            "CUSTOMERS ERROR:",
-            error
-        );
-
-
-        showToast(
-            "Customers load झाले नाहीत.",
+        toast(
+            error.message,
             "error"
         );
 
@@ -2385,427 +1197,296 @@ async function loadCustomers() {
 }
 
 
+/* ============================
+   CHECK LOGIN
+============================ */
 
-/* ============================================================
-   RENDER CUSTOMERS
-============================================================ */
+async function checkLogin(){
 
-function renderCustomers() {
+    try{
 
-    const search =
-        customerSearch
-            .value
-            .trim()
-            .toLowerCase();
+        const data =
+            await api(
+                "/api/admin/me"
+            );
 
 
-    const filtered =
-        customers.filter(
-            customer => {
+        if(data.success){
 
-                return (
+            showAdmin();
 
-                    String(
-                        customer.id
-                    )
-                    .toLowerCase()
-                    .includes(search)
+            if(data.admin){
 
-                    ||
-
-                    String(
-                        customer.mobile
-                    )
-                    .toLowerCase()
-                    .includes(search)
-
-                );
+                document.getElementById(
+                    "adminName"
+                ).innerText =
+                    data.admin.username ||
+                    "Admin";
 
             }
-        );
 
+            refreshAll();
 
-    if (
-        filtered.length === 0
-    ) {
+        }else{
 
-        customersTableBody.innerHTML = `
+            showLogin();
 
-            <tr>
+        }
 
-                <td
-                    colspan="6"
-                    class="empty"
-                >
-                    Customer सापडले नाहीत.
-                </td>
+    }catch(error){
 
-            </tr>
-
-        `;
-
-        return;
+        showLogin();
 
     }
 
+}
 
-    customersTableBody.innerHTML =
 
-        filtered.map(
-            customer => `
+/* ============================
+   SHOW ADMIN
+============================ */
+
+function showAdmin(){
+
+    document.getElementById(
+        "loginPage"
+    ).style.display="none";
+
+    document.getElementById(
+        "adminPage"
+    ).style.display="block";
+
+}
+
+
+/* ============================
+   SHOW LOGIN
+============================ */
+
+function showLogin(){
+
+    document.getElementById(
+        "loginPage"
+    ).style.display="flex";
+
+    document.getElementById(
+        "adminPage"
+    ).style.display="none";
+
+}
+
+
+/* ============================
+   LOGOUT
+============================ */
+
+async function logout(){
+
+    try{
+
+        await api(
+            "/api/admin/logout",
+            {
+                method:"POST"
+            }
+        );
+
+    }catch(e){}
+
+    showLogin();
+
+}
+
+
+/* ============================
+   SECTIONS
+============================ */
+
+function openSection(id,button){
+
+    document
+        .querySelectorAll(".section")
+        .forEach(x=>{
+            x.classList.remove("active");
+        });
+
+
+    document
+        .getElementById(id)
+        .classList.add("active");
+
+
+    document
+        .querySelectorAll(".menu button")
+        .forEach(x=>{
+            x.classList.remove("active");
+        });
+
+
+    button.classList.add("active");
+
+
+    if(id==="newUsers")
+        loadNewUsers();
+
+    if(id==="recharge")
+        loadRecharge();
+
+    if(id==="requests")
+        loadRequests();
+
+    if(id==="customers")
+        loadCustomers();
+
+    if(id==="services")
+        loadServices();
+
+}
+
+
+/* ============================
+   REFRESH
+============================ */
+
+function refreshAll(){
+
+    loadNewUsers();
+    loadRecharge();
+    loadRequests();
+    loadCustomers();
+    loadServices();
+
+}
+
+
+/* ============================
+   NEW USERS
+============================ */
+
+async function loadNewUsers(){
+
+    const table =
+        document.getElementById(
+            "newUsersTable"
+        );
+
+    try{
+
+        const data =
+            await api(
+                "/api/admin/new-customers"
+            );
+
+
+        const list =
+            data.users ||
+            data.customers ||
+            data.newCustomers ||
+            [];
+
+
+        if(!list.length){
+
+            table.innerHTML=`
+                <tr>
+                    <td colspan="5">
+                        No new requests
+                    </td>
+                </tr>
+            `;
+
+            return;
+
+        }
+
+
+        table.innerHTML =
+            list.map(user=>`
 
                 <tr>
 
+                    <td>${user.id}</td>
+
+                    <td>${user.mobile || ""}</td>
+
+                    <td>${date(user.created_at)}</td>
+
                     <td>
-                        ${escapeHtml(
-                            customer.id
-                        )}
+                        ${badge(user.status || "pending")}
                     </td>
 
-
-                    <td>
-                        ${escapeHtml(
-                            customer.mobile
-                        )}
-                    </td>
-
-
                     <td>
 
-                        <strong>
-                            ${Number(
-                                customer.wallet || 0
-                            )}
-                        </strong>
+                        <div class="actions">
 
-                    </td>
+                            <button
+                                class="btn btn-success"
+                                onclick="approveUser(${user.id})"
+                            >
+                                Approve
+                            </button>
 
+                            <button
+                                class="btn btn-danger"
+                                onclick="rejectUser(${user.id})"
+                            >
+                                Reject
+                            </button>
 
-                    <td>
-                        ${formatDate(
-                            customer.created_at
-                        )}
-                    </td>
-
-
-                    <td>
-
-                        <button
-                            class="action-button view-button"
-                            onclick="viewCustomer(${Number(customer.id)})"
-                        >
-                            View
-                        </button>
-
-                    </td>
-
-
-                    <!-- नवीन Add Points Button -->
-
-                    <td>
-
-                        <button
-                            class="action-button add-point-button"
-                            onclick="openAddPointModal(
-                                ${Number(customer.id)},
-                                '${escapeJs(customer.mobile)}',
-                                ${Number(customer.wallet || 0)}
-                            )"
-                        >
-                            + Add Points
-                        </button>
+                        </div>
 
                     </td>
 
                 </tr>
 
-            `
-        )
-        .join("");
-
-}
+            `).join("");
 
 
+    }catch(error){
 
-/* ============================================================
-   OPEN ADD POINT MODAL
-============================================================ */
-
-function openAddPointModal(
-    customerId,
-    mobile,
-    currentWallet
-) {
-
-    selectedCustomerIdForPoints =
-        Number(customerId);
-
-
-    addPointCustomerInfo.textContent =
-        `Customer ID: ${customerId} | Mobile: ${mobile} | Current Points: ${currentWallet}`;
-
-
-    modalPoints.value =
-        "";
-
-
-    addPointModal.style.display =
-        "flex";
-
-
-    setTimeout(() => {
-
-        modalPoints.focus();
-
-    }, 100);
-
-}
-
-
-
-/* ============================================================
-   CLOSE ADD POINT MODAL
-============================================================ */
-
-function closePointModal() {
-
-    selectedCustomerIdForPoints =
-        null;
-
-    modalPoints.value =
-        "";
-
-    addPointModal.style.display =
-        "none";
-
-}
-
-
-closeAddPointModal.addEventListener(
-    "click",
-    closePointModal
-);
-
-
-cancelAddPoint.addEventListener(
-    "click",
-    closePointModal
-);
-
-
-addPointModal.addEventListener(
-    "click",
-    function(event) {
-
-        if (
-            event.target ===
-            addPointModal
-        ) {
-
-            closePointModal();
-
-        }
+        table.innerHTML=`
+            <tr>
+                <td colspan="5">
+                    ${error.message}
+                </td>
+            </tr>
+        `;
 
     }
-);
+
+}
 
 
+/* ============================
+   APPROVE USER
+============================ */
 
-/* ============================================================
-   CONFIRM ADD POINTS FROM CUSTOMER ROW
-============================================================ */
+async function approveUser(id){
 
-confirmAddPoint.addEventListener(
-    "click",
-    async function() {
-
-        const userId =
-            Number(
-                selectedCustomerIdForPoints
-            );
+    if(!confirm("User approve करायचा?"))
+        return;
 
 
-        const points =
-            Number(
-                modalPoints.value
-            );
+    try{
 
-
-        if (
-            !Number.isInteger(userId) ||
-            userId <= 0
-        ) {
-
-            showToast(
-                "Customer ID योग्य नाही.",
-                "error"
-            );
-
-            return;
-
-        }
-
-
-        if (
-            !Number.isInteger(points) ||
-            points <= 0
-        ) {
-
-            showToast(
-                "कृपया योग्य Points टाका.",
-                "error"
-            );
-
-            modalPoints.focus();
-
-            return;
-
-        }
-
-
-        confirmAddPoint.disabled =
-            true;
-
-
-        confirmAddPoint.textContent =
-            "Adding...";
-
-
-        try {
-
-            const result =
-                await api(
-                    "/api/admin/add-points",
-                    {
-                        method: "POST",
-
-                        body:
-                            JSON.stringify({
-
-                                userId:
-                                    userId,
-
-                                points:
-                                    points
-
-                            })
-
-                    }
-                );
-
-
-            if (
-                result.response.ok &&
-                result.data.success
-            ) {
-
-                showToast(
-                    `${points} Points Customer ${userId} च्या wallet मध्ये add झाले.`,
-                    "success"
-                );
-
-
-                closePointModal();
-
-
-                await loadCustomers();
-
+        await api(
+            `/api/admin/new-customers/${id}/approve`,
+            {
+                method:"POST"
             }
-
-            else {
-
-                showToast(
-                    result.data.message ||
-                    "Points add झाले नाहीत.",
-                    "error"
-                );
-
-            }
-
-        }
-
-        catch (error) {
-
-            console.error(
-                "MODAL ADD POINTS ERROR:",
-                error
-            );
-
-
-            showToast(
-                "Points add करताना server error आला.",
-                "error"
-            );
-
-        }
-
-        finally {
-
-            confirmAddPoint.disabled =
-                false;
-
-            confirmAddPoint.textContent =
-                "+ Add Points";
-
-        }
-
-    }
-);
-
-
-
-/* ============================================================
-   LOAD WALLET REQUESTS
-============================================================ */
-
-async function loadWalletRequests() {
-
-    try {
-
-        const result =
-            await api(
-                "/api/admin/wallet-requests"
-            );
-
-
-        if (
-            result.response.ok &&
-            result.data.success
-        ) {
-
-            walletRequests =
-                result.data.requests || [];
-
-
-            renderWalletRequests();
-
-            updatePendingCount();
-
-        }
-
-        else {
-
-            walletRequests = [];
-
-            renderWalletRequests();
-
-            pendingRequests.textContent =
-                "0";
-
-        }
-
-    }
-
-    catch (error) {
-
-        console.error(
-            "REQUESTS ERROR:",
-            error
         );
 
+        toast(
+            "User Approved"
+        );
 
-        showToast(
-            "Payment Requests load झाल्या नाहीत.",
+        loadNewUsers();
+        loadCustomers();
+
+    }catch(error){
+
+        toast(
+            error.message,
             "error"
         );
 
@@ -2814,87 +1495,561 @@ async function loadWalletRequests() {
 }
 
 
+/* ============================
+   REJECT USER
+============================ */
 
-/* ============================================================
-   RENDER WALLET REQUESTS
-============================================================ */
+async function rejectUser(id){
 
-function renderWalletRequests() {
-
-    const search =
-        requestSearch
-            .value
-            .trim()
-            .toLowerCase();
+    if(!confirm("User reject करायचा?"))
+        return;
 
 
-    const filtered =
-        walletRequests.filter(
-            request => {
+    try{
 
-                return (
-
-                    String(
-                        request.id
-                    )
-                    .toLowerCase()
-                    .includes(search)
-
-                    ||
-
-                    String(
-                        request.user_id
-                    )
-                    .toLowerCase()
-                    .includes(search)
-
-                    ||
-
-                    String(
-                        request.mobile
-                    )
-                    .toLowerCase()
-                    .includes(search)
-
-                    ||
-
-                    String(
-                        request.utr
-                    )
-                    .toLowerCase()
-                    .includes(search)
-
-                    ||
-
-                    String(
-                        request.status
-                    )
-                    .toLowerCase()
-                    .includes(search)
-
-                );
-
+        await api(
+            `/api/admin/new-customers/${id}/reject`,
+            {
+                method:"POST"
             }
         );
 
+        toast(
+            "User Rejected"
+        );
 
-    if (
-        filtered.length === 0
-    ) {
+        loadNewUsers();
 
-        requestsTableBody.innerHTML = `
+    }catch(error){
 
+        toast(
+            error.message,
+            "error"
+        );
+
+    }
+
+}
+
+
+/* ============================
+   RECHARGE
+============================ */
+
+async function loadRecharge(){
+
+    const table =
+        document.getElementById(
+            "rechargeTable"
+        );
+
+
+    try{
+
+        const data =
+            await api(
+                "/api/admin/wallet-requests"
+            );
+
+
+        const list =
+            data.requests || [];
+
+
+        document.getElementById(
+            "pendingRecharge"
+        ).innerText =
+            list.filter(
+                x=>x.status==="pending"
+            ).length;
+
+
+        if(!list.length){
+
+            table.innerHTML=`
+                <tr>
+                    <td colspan="7">
+                        No recharge requests
+                    </td>
+                </tr>
+            `;
+
+            return;
+
+        }
+
+
+        table.innerHTML =
+            list.map(item=>`
+
+                <tr>
+
+                    <td>${item.id}</td>
+
+                    <td>
+                        ${item.mobile ||
+                          item.user_mobile ||
+                          item.user_id ||
+                          ""}
+                    </td>
+
+                    <td>
+                        ₹${Number(item.amount || 0)}
+                    </td>
+
+                    <td>
+                        ${item.utr || "-"}
+                    </td>
+
+                    <td>
+                        ${date(item.created_at)}
+                    </td>
+
+                    <td>
+                        ${badge(item.status)}
+                    </td>
+
+                    <td>
+
+                        ${
+                            item.status==="pending"
+                            ?
+                            `
+                            <div class="actions">
+
+                                <button
+                                    class="btn btn-success"
+                                    onclick="approveRecharge(${item.id})"
+                                >
+                                    Approve
+                                </button>
+
+                                <button
+                                    class="btn btn-danger"
+                                    onclick="rejectRecharge(${item.id})"
+                                >
+                                    Reject
+                                </button>
+
+                            </div>
+                            `
+                            :
+                            "-"
+                        }
+
+                    </td>
+
+                </tr>
+
+            `).join("");
+
+
+    }catch(error){
+
+        table.innerHTML=`
             <tr>
-
-                <td
-                    colspan="9"
-                    class="empty"
-                >
-                    कोणतीही Wallet / Payment Request नाही.
+                <td colspan="7">
+                    ${error.message}
                 </td>
-
             </tr>
+        `;
 
+    }
+
+}
+
+
+/* ============================
+   APPROVE RECHARGE
+============================ */
+
+async function approveRecharge(id){
+
+    try{
+
+        await api(
+            `/api/admin/wallet-requests/${id}/approve`,
+            {
+                method:"POST"
+            }
+        );
+
+        toast(
+            "Recharge Approved"
+        );
+
+        loadRecharge();
+        loadCustomers();
+
+    }catch(error){
+
+        toast(
+            error.message,
+            "error"
+        );
+
+    }
+
+}
+
+
+/* ============================
+   REJECT RECHARGE
+============================ */
+
+async function rejectRecharge(id){
+
+    try{
+
+        await api(
+            `/api/admin/wallet-requests/${id}/reject`,
+            {
+                method:"POST"
+            }
+        );
+
+        toast(
+            "Recharge Rejected"
+        );
+
+        loadRecharge();
+
+    }catch(error){
+
+        toast(
+            error.message,
+            "error"
+        );
+
+    }
+
+}
+
+
+/* ============================
+   SERVICE REQUESTS
+============================ */
+
+async function loadRequests(){
+
+    const table =
+        document.getElementById(
+            "requestsTable"
+        );
+
+
+    try{
+
+        const data =
+            await api(
+                "/api/admin/service-requests"
+            );
+
+
+        const list =
+            data.requests || [];
+
+
+        document.getElementById(
+            "pendingServices"
+        ).innerText =
+            list.filter(
+                x=>x.status==="pending"
+            ).length;
+
+
+        if(!list.length){
+
+            table.innerHTML=`
+                <tr>
+                    <td colspan="7">
+                        No service requests
+                    </td>
+                </tr>
+            `;
+
+            return;
+
+        }
+
+
+        table.innerHTML =
+            list.map(item=>`
+
+                <tr>
+
+                    <td>${item.id}</td>
+
+                    <td>
+                        ${item.mobile ||
+                          item.user_mobile ||
+                          item.user_id ||
+                          ""}
+                    </td>
+
+                    <td>
+                        ${item.service_name || "-"}
+                    </td>
+
+                    <td>
+                        ${item.points ||
+                          item.cost ||
+                          0}
+                    </td>
+
+                    <td>
+                        ${date(item.created_at)}
+                    </td>
+
+                    <td>
+                        ${badge(item.status)}
+                    </td>
+
+                    <td>
+
+                        <div class="actions">
+
+                            ${
+                                item.status==="pending"
+                                ?
+                                `
+                                <button
+                                    class="btn btn-warning"
+                                    onclick="processRequest(${item.id})"
+                                >
+                                    Process
+                                </button>
+                                `
+                                :
+                                ""
+                            }
+
+                            ${
+                                item.status==="processing"
+                                ?
+                                `
+                                <button
+                                    class="btn btn-success"
+                                    onclick="completeRequest(${item.id})"
+                                >
+                                    Complete
+                                </button>
+                                `
+                                :
+                                ""
+                            }
+
+                            ${
+                                item.status==="pending" ||
+                                item.status==="processing"
+                                ?
+                                `
+                                <button
+                                    class="btn btn-danger"
+                                    onclick="rejectRequest(${item.id})"
+                                >
+                                    Reject
+                                </button>
+                                `
+                                :
+                                ""
+                            }
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+            `).join("");
+
+
+    }catch(error){
+
+        table.innerHTML=`
+            <tr>
+                <td colspan="7">
+                    ${error.message}
+                </td>
+            </tr>
+        `;
+
+    }
+
+}
+
+
+/* ============================
+   SERVICE PROCESS
+============================ */
+
+async function processRequest(id){
+
+    try{
+
+        await api(
+            `/api/admin/service-requests/${id}/process`,
+            {
+                method:"POST"
+            }
+        );
+
+        toast(
+            "Service Processing"
+        );
+
+        loadRequests();
+
+    }catch(error){
+
+        toast(
+            error.message,
+            "error"
+        );
+
+    }
+
+}
+
+
+/* ============================
+   SERVICE COMPLETE
+============================ */
+
+async function completeRequest(id){
+
+    try{
+
+        await api(
+            `/api/admin/service-requests/${id}/complete`,
+            {
+                method:"POST"
+            }
+        );
+
+        toast(
+            "Service Completed"
+        );
+
+        loadRequests();
+
+    }catch(error){
+
+        toast(
+            error.message,
+            "error"
+        );
+
+    }
+
+}
+
+
+/* ============================
+   SERVICE REJECT
+============================ */
+
+async function rejectRequest(id){
+
+    try{
+
+        await api(
+            `/api/admin/service-requests/${id}/reject`,
+            {
+                method:"POST"
+            }
+        );
+
+        toast(
+            "Service Rejected"
+        );
+
+        loadRequests();
+
+    }catch(error){
+
+        toast(
+            error.message,
+            "error"
+        );
+
+    }
+
+}
+
+
+/* ============================
+   CUSTOMERS
+============================ */
+
+async function loadCustomers(){
+
+    const table =
+        document.getElementById(
+            "customersTable"
+        );
+
+
+    try{
+
+        const data =
+            await api(
+                "/api/admin/users"
+            );
+
+
+        customers =
+            data.users ||
+            data.customers ||
+            [];
+
+
+        document.getElementById(
+            "totalCustomers"
+        ).innerText =
+            customers.length;
+
+
+        renderCustomers(
+            customers
+        );
+
+
+    }catch(error){
+
+        table.innerHTML=`
+            <tr>
+                <td colspan="5">
+                    ${error.message}
+                </td>
+            </tr>
+        `;
+
+    }
+
+}
+
+
+/* ============================
+   RENDER CUSTOMERS
+============================ */
+
+function renderCustomers(list){
+
+    const table =
+        document.getElementById(
+            "customersTable"
+        );
+
+
+    if(!list.length){
+
+        table.innerHTML=`
+            <tr>
+                <td colspan="5">
+                    No customers
+                </td>
+            </tr>
         `;
 
         return;
@@ -2902,467 +2057,125 @@ function renderWalletRequests() {
     }
 
 
-    requestsTableBody.innerHTML =
+    table.innerHTML =
+        list.map(user=>`
 
-        filtered.map(
-            request => {
+            <tr>
 
-                const status =
-                    String(
-                        request.status || ""
-                    ).toLowerCase();
+                <td>${user.id}</td>
 
+                <td>${user.mobile || ""}</td>
 
-                let statusClass =
-                    "status-pending";
+                <td>
+                    ₹${Number(user.wallet || 0)}
+                </td>
 
+                <td>
+                    ${date(user.created_at)}
+                </td>
 
-                if (
-                    status === "approved"
-                ) {
+                <td>
 
-                    statusClass =
-                        "status-approved";
+                    <button
+                        class="btn btn-success"
+                        onclick="addPoints(${user.id})"
+                    >
+                        + Points
+                    </button>
 
-                }
+                </td>
 
+            </tr>
 
-                if (
-                    status === "rejected"
-                ) {
+        `).join("");
 
-                    statusClass =
-                        "status-rejected";
-
-                }
-
-
-                let actionHtml =
-
-                    `<span style="color:#6b7d91;">
-                        Completed
-                    </span>`;
+}
 
 
-                if (
-                    status === "pending"
-                ) {
+/* ============================
+   SEARCH CUSTOMERS
+============================ */
 
-                    actionHtml = `
+function filterCustomers(){
 
-                        <button
-                            class="action-button approve-button"
-                            onclick="approveRequest(${Number(request.id)})"
-                        >
-                            Approve
-                        </button>
-
-
-                        <button
-                            class="action-button reject-button"
-                            onclick="rejectRequest(${Number(request.id)})"
-                        >
-                            Reject
-                        </button>
-
-                    `;
-
-                }
+    const value =
+        document.getElementById(
+            "customerSearch"
+        ).value
+        .toLowerCase();
 
 
-                return `
-
-                    <tr>
-
-                        <td>
-                            ${escapeHtml(
-                                request.id
-                            )}
-                        </td>
-
-
-                        <td>
-                            ${escapeHtml(
-                                request.user_id
-                            )}
-                        </td>
+    const list =
+        customers.filter(user=>
+            String(
+                user.mobile || ""
+            )
+            .toLowerCase()
+            .includes(value)
+        );
 
 
-                        <td>
-                            ${escapeHtml(
-                                request.mobile
-                            )}
-                        </td>
+    renderCustomers(list);
+
+}
 
 
-                        <td>
+/* ============================
+   ADD POINTS
+============================ */
 
-                            <strong>
-                                ₹${Number(
-                                    request.amount || 0
-                                )}
-                            </strong>
+async function addPoints(userId){
 
-                        </td>
-
-
-                        <td>
-                            ${escapeHtml(
-                                request.utr
-                            )}
-                        </td>
+    const amount =
+        prompt(
+            "किती Points add करायचे?"
+        );
 
 
-                        <td>
-
-                            <span
-                                class="status ${statusClass}"
-                            >
-                                ${escapeHtml(
-                                    status.toUpperCase()
-                                )}
-                            </span>
-
-                        </td>
+    if(amount===null)
+        return;
 
 
-                        <td>
-                            ${formatDate(
-                                request.created_at
-                            )}
-                        </td>
+    const points =
+        Number(amount);
 
 
-                        <td>
-                            ${formatDate(
-                                request.verified_at
-                            )}
-                        </td>
+    if(!points || points<=0){
+
+        toast(
+            "Valid points टाका",
+            "error"
+        );
+
+        return;
+
+    }
 
 
-                        <td>
-                            ${actionHtml}
-                        </td>
+    try{
 
-                    </tr>
-
-                `;
-
+        await api(
+            "/api/admin/add-points",
+            {
+                method:"POST",
+                body:JSON.stringify({
+                    user_id:userId,
+                    amount:points
+                })
             }
-        )
-        .join("");
-
-}
-
-
-
-/* ============================================================
-   PENDING COUNT
-============================================================ */
-
-async function updatePendingCount() {
-
-    try {
-
-        const result =
-            await api(
-                "/api/admin/wallet-requests/pending-count"
-            );
-
-
-        if (
-            result.response.ok &&
-            result.data.success
-        ) {
-
-            pendingRequests.textContent =
-                Number(
-                    result.data.count || 0
-                );
-
-        }
-
-        else {
-
-            const count =
-                walletRequests.filter(
-                    item =>
-                        item.status ===
-                        "pending"
-                ).length;
-
-
-            pendingRequests.textContent =
-                count;
-
-        }
-
-    }
-
-    catch (error) {
-
-        const count =
-            walletRequests.filter(
-                item =>
-                    item.status ===
-                    "pending"
-            ).length;
-
-
-        pendingRequests.textContent =
-            count;
-
-    }
-
-}
-
-
-
-/* ============================================================
-   OLD MANUAL ADD POINTS
-============================================================ */
-
-addPointsForm.addEventListener(
-    "submit",
-    async function(event) {
-
-        event.preventDefault();
-
-
-        const userId =
-            Number(
-                customerIdInput.value
-            );
-
-
-        const points =
-            Number(
-                pointsInput.value
-            );
-
-
-        if (
-            !Number.isInteger(userId) ||
-            userId <= 0
-        ) {
-
-            showToast(
-                "योग्य Customer ID द्या.",
-                "error"
-            );
-
-            return;
-
-        }
-
-
-        if (
-            !Number.isInteger(points) ||
-            points <= 0
-        ) {
-
-            showToast(
-                "योग्य Points द्या.",
-                "error"
-            );
-
-            return;
-
-        }
-
-
-        try {
-
-            const result =
-                await api(
-                    "/api/admin/add-points",
-                    {
-                        method: "POST",
-
-                        body:
-                            JSON.stringify({
-
-                                userId:
-                                    userId,
-
-                                points:
-                                    points
-
-                            })
-
-                    }
-                );
-
-
-            if (
-                result.response.ok &&
-                result.data.success
-            ) {
-
-                showToast(
-                    `${points} Points Customer ${userId} च्या wallet मध्ये add झाले.`,
-                    "success"
-                );
-
-
-                customerIdInput.value =
-                    "";
-
-                pointsInput.value =
-                    "";
-
-
-                await loadCustomers();
-
-            }
-
-            else {
-
-                showToast(
-                    result.data.message ||
-                    "Points add झाले नाहीत.",
-                    "error"
-                );
-
-            }
-
-        }
-
-        catch (error) {
-
-            console.error(
-                error
-            );
-
-
-            showToast(
-                "Server error आला.",
-                "error"
-            );
-
-        }
-
-    }
-);
-
-
-
-/* ============================================================
-   APPROVE REQUEST
-============================================================ */
-
-async function approveRequest(
-    requestId
-) {
-
-    const request =
-        walletRequests.find(
-            item =>
-                Number(item.id) ===
-                Number(requestId)
         );
 
 
-    if (!request) {
-
-        showToast(
-            "Request सापडली नाही.",
-            "error"
+        toast(
+            "Points Added"
         );
 
-        return;
+        loadCustomers();
 
-    }
+    }catch(error){
 
-
-    if (
-        request.status !==
-        "pending"
-    ) {
-
-        showToast(
-            "ही Request आधीच process झाली आहे.",
-            "error"
-        );
-
-        return;
-
-    }
-
-
-    const confirmApprove =
-        confirm(
-            `Request #${requestId}\n\n₹${request.amount} Customer ID ${request.user_id} च्या wallet मध्ये add करायचे आहेत का?`
-        );
-
-
-    if (
-        !confirmApprove
-    ) {
-
-        return;
-
-    }
-
-
-    try {
-
-        const result =
-            await api(
-                `/api/admin/wallet-requests/${requestId}/approve`,
-                {
-                    method: "POST",
-
-                    body:
-                        JSON.stringify({})
-                }
-            );
-
-
-        if (
-            result.response.ok &&
-            result.data.success
-        ) {
-
-            showToast(
-                `₹${result.data.amount} wallet मध्ये successfully add झाले.`,
-                "success"
-            );
-
-
-            await loadWalletRequests();
-
-            await loadCustomers();
-
-            await updatePendingCount();
-
-        }
-
-        else {
-
-            showToast(
-                result.data.message ||
-                "Request approve झाली नाही.",
-                "error"
-            );
-
-
-            await loadWalletRequests();
-
-        }
-
-    }
-
-    catch (error) {
-
-        console.error(
-            "APPROVE ERROR:",
-            error
-        );
-
-
-        showToast(
-            "Approve करताना server error आला.",
+        toast(
+            error.message,
             "error"
         );
 
@@ -3371,230 +2184,377 @@ async function approveRequest(
 }
 
 
+/* =====================================================
+   SERVICE MANAGEMENT
+===================================================== */
 
-/* ============================================================
-   REJECT REQUEST
-============================================================ */
+async function loadServices(){
 
-async function rejectRequest(
-    requestId
-) {
-
-    const request =
-        walletRequests.find(
-            item =>
-                Number(item.id) ===
-                Number(requestId)
+    const table =
+        document.getElementById(
+            "servicesTable"
         );
 
 
-    if (!request) {
+    try{
 
-        showToast(
-            "Request सापडली नाही.",
-            "error"
-        );
-
-        return;
-
-    }
-
-
-    const confirmReject =
-        confirm(
-            `Request #${requestId} reject करायची आहे का?`
-        );
-
-
-    if (
-        !confirmReject
-    ) {
-
-        return;
-
-    }
-
-
-    try {
-
-        const result =
+        const data =
             await api(
-                `/api/admin/wallet-requests/${requestId}/reject`,
-                {
-                    method: "POST",
-
-                    body:
-                        JSON.stringify({})
-                }
+                "/api/admin/services"
             );
 
 
-        if (
-            result.response.ok &&
-            result.data.success
-        ) {
-
-            showToast(
-                "Wallet Request reject केली.",
-                "success"
-            );
+        services =
+            data.services || [];
 
 
-            await loadWalletRequests();
-
-            await updatePendingCount();
-
-        }
-
-        else {
-
-            showToast(
-                result.data.message ||
-                "Request reject झाली नाही.",
-                "error"
-            );
+        document.getElementById(
+            "totalServices"
+        ).innerText =
+            services.length;
 
 
-            await loadWalletRequests();
-
-        }
-
-    }
-
-    catch (error) {
-
-        console.error(
-            "REJECT ERROR:",
-            error
+        renderServices(
+            services
         );
 
 
-        showToast(
-            "Reject करताना server error आला.",
-            "error"
-        );
+    }catch(error){
+
+        table.innerHTML=`
+            <tr>
+                <td colspan="8">
+                    ${error.message}
+                </td>
+            </tr>
+        `;
 
     }
 
 }
 
 
+/* ============================
+   RENDER SERVICES
+============================ */
 
-/* ============================================================
-   VIEW CUSTOMER
-============================================================ */
+function renderServices(list){
 
-async function viewCustomer(
-    userId
-) {
-
-    try {
-
-        const result =
-            await api(
-                `/api/admin/users/${userId}`
-            );
+    const table =
+        document.getElementById(
+            "servicesTable"
+        );
 
 
-        if (
-            result.response.ok &&
-            result.data.success
-        ) {
+    if(!list.length){
 
-            const user =
-                result.data.user;
+        table.innerHTML=`
+            <tr>
+                <td colspan="8">
+                    कोणतीही Service नाही.
+                </td>
+            </tr>
+        `;
+
+        return;
+
+    }
 
 
-            customerDetails.innerHTML = `
+    table.innerHTML =
+        list.map(service=>`
 
-                <div class="detail-row">
+            <tr>
 
-                    <div class="detail-label">
-                        Customer ID
-                    </div>
+                <td>
+                    ${service.id}
+                </td>
 
-                    <div class="detail-value">
+                <td style="font-size:24px;">
+                    ${service.icon || "📄"}
+                </td>
+
+                <td>
+                    <b>
                         ${escapeHtml(
-                            user.id
+                            service.name
                         )}
-                    </div>
+                    </b>
+                </td>
 
-                </div>
+                <td>
+                    ${escapeHtml(
+                        service.description || "-"
+                    )}
+                </td>
 
-
-                <div class="detail-row">
-
-                    <div class="detail-label">
-                        Mobile
-                    </div>
-
-                    <div class="detail-value">
-                        ${escapeHtml(
-                            user.mobile
-                        )}
-                    </div>
-
-                </div>
-
-
-                <div class="detail-row">
-
-                    <div class="detail-label">
-                        Wallet Points
-                    </div>
-
-                    <div class="detail-value">
+                <td>
+                    <b>
                         ${Number(
-                            user.wallet || 0
+                            service.cost ??
+                            service.points ??
+                            0
                         )}
+                    </b>
+                </td>
+
+                <td>
+                    ${escapeHtml(
+                        service.page ||
+                        service.page_url ||
+                        "-"
+                    )}
+                </td>
+
+                <td>
+
+                    ${
+                        service.status==="active"
+                        ?
+                        `
+                        <span class="badge active-badge">
+                            ACTIVE
+                        </span>
+                        `
+                        :
+                        `
+                        <span class="badge inactive-badge">
+                            INACTIVE
+                        </span>
+                        `
+                    }
+
+                </td>
+
+                <td>
+
+                    <div class="actions">
+
+                        <button
+                            class="btn btn-warning"
+                            onclick="editService(${service.id})"
+                        >
+                            ✏️ Edit
+                        </button>
+
+                        <button
+                            class="btn btn-info"
+                            onclick="toggleService(
+                                ${service.id},
+                                '${service.status}'
+                            )"
+                        >
+                            ${
+                                service.status==="active"
+                                ? "Disable"
+                                : "Enable"
+                            }
+                        </button>
+
+                        <button
+                            class="btn btn-danger"
+                            onclick="deleteService(${service.id})"
+                        >
+                            Delete
+                        </button>
+
                     </div>
 
-                </div>
+                </td>
+
+            </tr>
+
+        `).join("");
+
+}
 
 
-                <div class="detail-row">
+/* ============================
+   FILTER SERVICES
+============================ */
 
-                    <div class="detail-label">
-                        Created
-                    </div>
+function filterServices(){
 
-                    <div class="detail-value">
-                        ${formatDate(
-                            user.created_at
-                        )}
-                    </div>
-
-                </div>
-
-            `;
+    const value =
+        document.getElementById(
+            "serviceSearch"
+        ).value
+        .toLowerCase();
 
 
-            customerModal.style.display =
-                "flex";
+    const list =
+        services.filter(service=>{
 
-        }
+            const name =
+                String(
+                    service.name || ""
+                ).toLowerCase();
 
-        else {
 
-            showToast(
-                result.data.message ||
-                "Customer details मिळाले नाहीत.",
-                "error"
+            const description =
+                String(
+                    service.description || ""
+                ).toLowerCase();
+
+
+            return (
+                name.includes(value) ||
+                description.includes(value)
+            );
+
+        });
+
+
+    renderServices(list);
+
+}
+
+
+/* =====================================================
+   SAVE SERVICE
+===================================================== */
+
+async function saveService(){
+
+    const editId =
+        document.getElementById(
+            "editServiceId"
+        ).value;
+
+
+    const name =
+        document.getElementById(
+            "serviceName"
+        ).value.trim();
+
+
+    const icon =
+        document.getElementById(
+            "serviceIcon"
+        ).value.trim() ||
+        "📄";
+
+
+    const cost =
+        Number(
+            document.getElementById(
+                "serviceCost"
+            ).value
+        ) || 0;
+
+
+    const description =
+        document.getElementById(
+            "serviceDescription"
+        ).value.trim();
+
+
+    const page =
+        document.getElementById(
+            "servicePage"
+        ).value.trim();
+
+
+    const display_order =
+        Number(
+            document.getElementById(
+                "serviceOrder"
+            ).value
+        ) || 0;
+
+
+    const status =
+        document.getElementById(
+            "serviceStatus"
+        ).value;
+
+
+    if(!name){
+
+        toast(
+            "Service Name टाका",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    /*
+       IMPORTANT
+
+       येथे service_key नाही.
+
+       Backend स्वतः key तयार करेल.
+    */
+
+
+    const payload = {
+
+        name:name,
+
+        icon:icon,
+
+        cost:cost,
+
+        description:description,
+
+        page:page,
+
+        display_order:display_order,
+
+        status:status
+
+    };
+
+
+    try{
+
+        if(editId){
+
+            await api(
+                `/api/admin/services/${editId}`,
+                {
+                    method:"PUT",
+                    body:JSON.stringify(payload)
+                }
+            );
+
+            toast(
+                "Service Updated"
+            );
+
+        }else{
+
+            await api(
+                "/api/admin/services",
+                {
+                    method:"POST",
+                    body:JSON.stringify(payload)
+                }
+            );
+
+            toast(
+                "New Service Added"
             );
 
         }
 
-    }
 
-    catch (error) {
+        /*
+           लगेच नवीन Service load
+        */
 
-        console.error(
-            error
-        );
+        cancelEdit();
+
+        await loadServices();
 
 
-        showToast(
-            "Customer details load करताना error आला.",
+    }catch(error){
+
+        toast(
+            error.message,
             "error"
         );
 
@@ -3603,328 +2563,371 @@ async function viewCustomer(
 }
 
 
-
-/* ============================================================
-   CLOSE CUSTOMER MODAL
-============================================================ */
-
-closeModal.addEventListener(
-    "click",
-    function() {
-
-        customerModal.style.display =
-            "none";
-
-    }
-);
-
-
-customerModal.addEventListener(
-    "click",
-    function(event) {
-
-        if (
-            event.target ===
-            customerModal
-        ) {
-
-            customerModal.style.display =
-                "none";
-
-        }
-
-    }
-);
-
-
-
-/* ============================================================
-   LOGOUT
-============================================================ */
-
-logoutButton.addEventListener(
-    "click",
-    async function() {
-
-        try {
-
-            const result =
-                await api(
-                    "/api/admin/logout",
-                    {
-                        method: "POST",
-
-                        body:
-                            JSON.stringify({})
-                    }
-                );
-
-
-            if (
-                result.data.success
-            ) {
-
-                showToast(
-                    "Admin Logout झाले.",
-                    "success"
-                );
-
-
-                setTimeout(
-                    () => {
-
-                        window.location.href =
-                            "/admin/";
-
-                    },
-                    500
-                );
-
-            }
-
-            else {
-
-                showToast(
-                    result.data.message ||
-                    "Logout झाले नाही.",
-                    "error"
-                );
-
-            }
-
-        }
-
-        catch (error) {
-
-            console.error(
-                error
-            );
-
-
-            window.location.href =
-                "/admin/";
-
-        }
-
-    }
-);
-
-
-
-/* ============================================================
-   SEARCH EVENTS
-============================================================ */
-
-customerSearch.addEventListener(
-    "input",
-    renderCustomers
-);
-
-
-requestSearch.addEventListener(
-    "input",
-    renderWalletRequests
-);
-
-
-
-/* ============================================================
-   REFRESH CUSTOMERS
-============================================================ */
-
-document
-    .getElementById(
-        "refreshCustomers"
-    )
-    .addEventListener(
-        "click",
-        async function() {
-
-            await loadCustomers();
-
-
-            showToast(
-                "Customers refresh झाले.",
-                "success"
-            );
-
-        }
-    );
-
-
-
-/* ============================================================
-   REFRESH REQUESTS
-============================================================ */
-
-document
-    .getElementById(
-        "refreshRequests"
-    )
-    .addEventListener(
-        "click",
-        async function() {
-
-            await loadWalletRequests();
-
-            await updatePendingCount();
-
-
-            showToast(
-                "Wallet Requests refresh झाल्या.",
-                "success"
-            );
-
-        }
-    );
-
-
-
-/* ============================================================
-   AUTO REFRESH
-============================================================ */
-
-setInterval(
-    async function() {
-
-        if (
-            adminPanel.style.display !==
-            "none"
-        ) {
-
-            try {
-
-                await loadWalletRequests();
-
-                await updatePendingCount();
-
-            }
-
-            catch (error) {
-
-                console.error(
-                    error
-                );
-
-            }
-
-        }
-
-    },
-    5000
-);
-
-
-
-/* ============================================================
-   ESCAPE HTML
-============================================================ */
-
-function escapeHtml(
-    value
-) {
-
-    if (
-        value === null ||
-        value === undefined
-    ) {
-
-        return "";
-
-    }
-
-
-    return String(value)
-
-        .replace(
-            /&/g,
-            "&amp;"
-        )
-
-        .replace(
-            /</g,
-            "&lt;"
-        )
-
-        .replace(
-            />/g,
-            "&gt;"
-        )
-
-        .replace(
-            /"/g,
-            "&quot;"
-        )
-
-        .replace(
-            /'/g,
-            "&#039;"
+/* ============================
+   EDIT SERVICE
+============================ */
+
+function editService(id){
+
+    const service =
+        services.find(
+            x=>Number(x.id)===Number(id)
         );
+
+
+    if(!service)
+        return;
+
+
+    document.getElementById(
+        "editServiceId"
+    ).value =
+        service.id;
+
+
+    document.getElementById(
+        "serviceName"
+    ).value =
+        service.name || "";
+
+
+    document.getElementById(
+        "serviceIcon"
+    ).value =
+        service.icon || "📄";
+
+
+    document.getElementById(
+        "serviceCost"
+    ).value =
+        service.cost ??
+        service.points ??
+        0;
+
+
+    document.getElementById(
+        "serviceDescription"
+    ).value =
+        service.description || "";
+
+
+    document.getElementById(
+        "servicePage"
+    ).value =
+        service.page ||
+        service.page_url ||
+        "";
+
+
+    document.getElementById(
+        "serviceOrder"
+    ).value =
+        service.display_order || 0;
+
+
+    document.getElementById(
+        "serviceStatus"
+    ).value =
+        service.status || "active";
+
+
+    document.getElementById(
+        "serviceTitle"
+    ).innerText =
+        "✏️ Edit Service";
+
+
+    document.getElementById(
+        "saveServiceBtn"
+    ).innerText =
+        "💾 Update Service";
+
+
+    document.getElementById(
+        "cancelEditBtn"
+    ).style.display =
+        "inline-block";
+
+
+    document.getElementById(
+        "serviceName"
+    ).focus();
 
 }
 
 
+/* ============================
+   CANCEL EDIT
+============================ */
 
-/* ============================================================
-   ESCAPE JAVASCRIPT STRING
-============================================================ */
+function cancelEdit(){
 
-function escapeJs(
-    value
-) {
-
-    if (
-        value === null ||
-        value === undefined
-    ) {
-
-        return "";
-
-    }
+    document.getElementById(
+        "editServiceId"
+    ).value="";
 
 
-    return String(value)
+    document.getElementById(
+        "serviceName"
+    ).value="";
 
-        .replace(
-            /\\/g,
-            "\\\\"
-        )
 
-        .replace(
-            /'/g,
-            "\\'"
-        )
+    document.getElementById(
+        "serviceIcon"
+    ).value="📄";
 
-        .replace(
-            /"/g,
-            '\\"'
-        )
 
-        .replace(
-            /\r?\n/g,
-            "\\n"
-        );
+    document.getElementById(
+        "serviceCost"
+    ).value="0";
+
+
+    document.getElementById(
+        "serviceDescription"
+    ).value="";
+
+
+    document.getElementById(
+        "servicePage"
+    ).value="";
+
+
+    document.getElementById(
+        "serviceOrder"
+    ).value="0";
+
+
+    document.getElementById(
+        "serviceStatus"
+    ).value="active";
+
+
+    document.getElementById(
+        "serviceTitle"
+    ).innerText =
+        "➕ Add New Service";
+
+
+    document.getElementById(
+        "saveServiceBtn"
+    ).innerText =
+        "➕ Add Service";
+
+
+    document.getElementById(
+        "cancelEditBtn"
+    ).style.display =
+        "none";
 
 }
 
 
+/* ============================
+   TOGGLE SERVICE
+============================ */
 
-/* ============================================================
+async function toggleService(id,status){
+
+    const newStatus =
+        status==="active"
+        ? "inactive"
+        : "active";
+
+
+    try{
+
+        await api(
+            `/api/admin/services/${id}/toggle`,
+            {
+                method:"POST",
+                body:JSON.stringify({
+                    status:newStatus,
+                    active:
+                        newStatus==="active"
+                })
+            }
+        );
+
+
+        toast(
+            newStatus==="active"
+            ? "Service Enabled"
+            : "Service Disabled"
+        );
+
+
+        loadServices();
+
+    }catch(error){
+
+        toast(
+            error.message,
+            "error"
+        );
+
+    }
+
+}
+
+
+/* ============================
+   DELETE SERVICE
+============================ */
+
+async function deleteService(id){
+
+    if(!confirm(
+        "ही Service कायमची Delete करायची?"
+    ))
+        return;
+
+
+    try{
+
+        await api(
+            `/api/admin/services/${id}`,
+            {
+                method:"DELETE"
+            }
+        );
+
+
+        toast(
+            "Service Deleted"
+        );
+
+
+        loadServices();
+
+    }catch(error){
+
+        toast(
+            error.message,
+            "error"
+        );
+
+    }
+
+}
+
+
+/* ============================
+   BADGE
+============================ */
+
+function badge(status){
+
+    status =
+        String(
+            status || "pending"
+        ).toLowerCase();
+
+
+    let cls =
+        "pending-badge";
+
+
+    if(
+        status==="active" ||
+        status==="approved"
+    )
+        cls="active-badge";
+
+
+    if(
+        status==="inactive" ||
+        status==="rejected"
+    )
+        cls="rejected-badge";
+
+
+    if(status==="processing")
+        cls="processing-badge";
+
+
+    if(status==="completed")
+        cls="completed-badge";
+
+
+    return `
+        <span class="badge ${cls}">
+            ${status.toUpperCase()}
+        </span>
+    `;
+
+}
+
+
+/* ============================
+   DATE
+============================ */
+
+function date(value){
+
+    if(!value)
+        return "-";
+
+
+    try{
+
+        return new Date(
+            value
+        ).toLocaleString("en-IN");
+
+    }catch(e){
+
+        return value;
+
+    }
+
+}
+
+
+/* ============================
+   ESCAPE
+============================ */
+
+function escapeHtml(value){
+
+    return String(value ?? "")
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#039;");
+
+}
+
+
+/* ============================
    START
-============================================================ */
+============================ */
 
-document.addEventListener(
-    "DOMContentLoaded",
-    function() {
+checkLogin();
 
-        checkAdminLogin();
+
+/* ============================
+   AUTO REFRESH
+============================ */
+
+setInterval(()=>{
+
+    if(
+        document.getElementById(
+            "adminPage"
+        ).style.display!=="none"
+    ){
+
+        loadServices();
+        loadRecharge();
+        loadRequests();
+        loadCustomers();
 
     }
-);
+
+},30000);
 
 </script>
 
-
 </body>
-
 </html>

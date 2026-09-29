@@ -1,1366 +1,1336 @@
-// ============================================================
-// APANI ONLINE SARKAR
-// ADMIN PANEL JAVASCRIPT
-// CUSTOMER + WALLET + PAYMENT REQUESTS
-// ============================================================
+/* ============================================================
+   APANI SARKAR
+   ADMIN PANEL JAVASCRIPT
+   ============================================================ */
 
 "use strict";
 
+/* ============================================================
+   GLOBAL VARIABLES
+   ============================================================ */
 
-// ============================================================
-// GLOBAL DATA
-// ============================================================
+let services = [];
+let editingServiceId = null;
 
 let customers = [];
-
+let pendingCustomers = [];
 let walletRequests = [];
+let paymentRequests = [];
 
 
-// ============================================================
-// DOM READY
-// ============================================================
+/* ============================================================
+   API HELPER
+   ============================================================ */
 
-document.addEventListener(
-    "DOMContentLoaded",
-    () => {
-
-        console.log(
-            "===================================="
-        );
-
-        console.log(
-            "APANI ONLINE SARKAR ADMIN JS START"
-        );
-
-        console.log(
-            "===================================="
-        );
-
-        initializeAdmin();
-
-    }
-);
-
-
-// ============================================================
-// INITIALIZE ADMIN
-// ============================================================
-
-async function initializeAdmin() {
+async function apiRequest(url, options = {}) {
 
     try {
 
-        const result =
-            await apiRequest(
-                "/api/admin/me",
-                {
-                    method: "GET"
-                }
+        const defaultOptions = {
+            credentials: "include",
+            headers: {
+                "Content-Type": "application/json"
+            }
+        };
+
+        const finalOptions = {
+            ...defaultOptions,
+            ...options,
+            headers: {
+                ...defaultOptions.headers,
+                ...(options.headers || {})
+            }
+        };
+
+        const response = await fetch(url, finalOptions);
+
+        let data = null;
+
+        try {
+            data = await response.json();
+        } catch (error) {
+            data = {};
+        }
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.message ||
+                data.error ||
+                `Request failed: ${response.status}`
             );
-
-
-        if (
-            !result ||
-            !result.success ||
-            !result.admin
-        ) {
-
-            showAdminLogin();
-
-            return;
-
         }
 
+        return data;
 
-        console.log(
-            "Admin Logged In:",
-            result.admin.username
-        );
+    } catch (error) {
 
-
-        const usernameElement =
-            document.getElementById(
-                "adminUsername"
-            );
-
-
-        if (usernameElement) {
-
-            usernameElement.textContent =
-                result.admin.username;
-
-        }
-
-
-        setupEvents();
-
-        await loadAllData();
-
-    }
-
-    catch (error) {
-
-        console.error(
-            "ADMIN INITIALIZE ERROR:",
-            error
-        );
-
-
-        if (
-            error.status === 401
-        ) {
-
-            showAdminLogin();
-
-            return;
-
-        }
-
+        console.error("API ERROR:", error);
 
         showMessage(
-            error.message ||
-            "Admin Panel load करताना error आला.",
+            error.message || "Something went wrong",
             "error"
         );
-
-    }
-
-}
-
-
-// ============================================================
-// API REQUEST HELPER
-// ============================================================
-
-async function apiRequest(
-    url,
-    options = {}
-) {
-
-    const response =
-        await fetch(
-            url,
-            {
-                credentials: "same-origin",
-                ...options,
-
-                headers: {
-
-                    "Content-Type":
-                        "application/json",
-
-                    ...(options.headers || {})
-
-                }
-
-            }
-        );
-
-
-    let data = null;
-
-
-    try {
-
-        data =
-            await response.json();
-
-    }
-
-    catch (error) {
-
-        data = null;
-
-    }
-
-
-    if (!response.ok) {
-
-        const error =
-            new Error(
-                data &&
-                data.message
-                    ? data.message
-                    : `HTTP Error ${response.status}`
-            );
-
-
-        error.status =
-            response.status;
-
-
-        error.data =
-            data;
-
 
         throw error;
-
     }
-
-
-    return data;
-
 }
 
 
-// ============================================================
-// ADMIN LOGIN SCREEN
-// ============================================================
+/* ============================================================
+   MESSAGE
+   ============================================================ */
 
-function showAdminLogin() {
+function showMessage(message, type = "success") {
 
-    document.body.innerHTML = `
+    const oldMessage = document.getElementById("adminMessage");
 
-        <div
-            style="
-                min-height:100vh;
-                display:flex;
-                align-items:center;
-                justify-content:center;
-                background:#f3f6fb;
-                padding:20px;
-                font-family:Arial, sans-serif;
-            "
-        >
-
-            <div
-                style="
-                    width:100%;
-                    max-width:420px;
-                    background:white;
-                    border-radius:16px;
-                    padding:30px;
-                    box-shadow:0 8px 30px rgba(0,0,0,0.10);
-                "
-            >
-
-                <div
-                    style="
-                        text-align:center;
-                        margin-bottom:25px;
-                    "
-                >
-
-                    <div
-                        style="
-                            width:60px;
-                            height:60px;
-                            margin:0 auto 12px;
-                            border-radius:14px;
-                            background:#082f68;
-                            color:white;
-                            display:flex;
-                            align-items:center;
-                            justify-content:center;
-                            font-size:25px;
-                            font-weight:bold;
-                        "
-                    >
-                        AO
-                    </div>
-
-                    <h2
-                        style="
-                            margin:0;
-                            color:#082f68;
-                        "
-                    >
-                        APANI ONLINE SARKAR
-                    </h2>
-
-                    <p
-                        style="
-                            color:#667085;
-                            margin:7px 0 0;
-                        "
-                    >
-                        Admin Login
-                    </p>
-
-                </div>
-
-
-                <div
-                    id="adminLoginMessage"
-                    style="
-                        display:none;
-                        padding:11px;
-                        margin-bottom:15px;
-                        border-radius:8px;
-                        font-weight:bold;
-                    "
-                ></div>
-
-
-                <form id="adminLoginForm">
-
-                    <div
-                        style="
-                            margin-bottom:15px;
-                        "
-                    >
-
-                        <label
-                            style="
-                                display:block;
-                                margin-bottom:7px;
-                                font-weight:bold;
-                                color:#344054;
-                            "
-                        >
-                            Admin Username
-                        </label>
-
-                        <input
-                            type="text"
-                            id="adminLoginUsername"
-                            placeholder="Username"
-                            autocomplete="username"
-                            required
-                            style="
-                                width:100%;
-                                padding:12px;
-                                border:1px solid #d0d5dd;
-                                border-radius:8px;
-                                outline:none;
-                                font-size:15px;
-                                box-sizing:border-box;
-                            "
-                        >
-
-                    </div>
-
-
-                    <div
-                        style="
-                            margin-bottom:20px;
-                        "
-                    >
-
-                        <label
-                            style="
-                                display:block;
-                                margin-bottom:7px;
-                                font-weight:bold;
-                                color:#344054;
-                            "
-                        >
-                            Admin Password
-                        </label>
-
-                        <input
-                            type="password"
-                            id="adminLoginPassword"
-                            placeholder="Password"
-                            autocomplete="current-password"
-                            required
-                            style="
-                                width:100%;
-                                padding:12px;
-                                border:1px solid #d0d5dd;
-                                border-radius:8px;
-                                outline:none;
-                                font-size:15px;
-                                box-sizing:border-box;
-                            "
-                        >
-
-                    </div>
-
-
-                    <button
-                        type="submit"
-                        id="adminLoginButton"
-                        style="
-                            width:100%;
-                            border:0;
-                            background:#082f68;
-                            color:white;
-                            padding:13px;
-                            border-radius:8px;
-                            cursor:pointer;
-                            font-size:15px;
-                            font-weight:bold;
-                        "
-                    >
-                        Admin Login
-                    </button>
-
-
-                </form>
-
-
-                <div
-                    style="
-                        margin-top:18px;
-                        text-align:center;
-                        font-size:13px;
-                        color:#667085;
-                    "
-                >
-
-                    Default Login:
-                    <b>admin</b> /
-                    <b>admin123</b>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    `;
-
-
-    const loginForm =
-        document.getElementById(
-            "adminLoginForm"
-        );
-
-
-    if (loginForm) {
-
-        loginForm.addEventListener(
-            "submit",
-            handleAdminLogin
-        );
-
+    if (oldMessage) {
+        oldMessage.remove();
     }
 
+    const div = document.createElement("div");
+
+    div.id = "adminMessage";
+
+    div.textContent = message;
+
+    div.style.position = "fixed";
+    div.style.top = "20px";
+    div.style.right = "20px";
+    div.style.zIndex = "99999";
+    div.style.padding = "14px 20px";
+    div.style.borderRadius = "10px";
+    div.style.fontWeight = "600";
+    div.style.boxShadow = "0 5px 20px rgba(0,0,0,0.2)";
+    div.style.color = "#fff";
+
+    if (type === "error") {
+        div.style.background = "#dc2626";
+    } else if (type === "warning") {
+        div.style.background = "#f59e0b";
+    } else {
+        div.style.background = "#16a34a";
+    }
+
+    document.body.appendChild(div);
+
+    setTimeout(() => {
+
+        if (div) {
+            div.remove();
+        }
+
+    }, 3000);
 }
 
 
-// ============================================================
-// ADMIN LOGIN
-// ============================================================
+/* ============================================================
+   ESCAPE HTML
+   ============================================================ */
 
-async function handleAdminLogin(
-    event
-) {
+function escapeHtml(value) {
 
-    event.preventDefault();
-
-
-    const username =
-        document
-            .getElementById(
-                "adminLoginUsername"
-            )
-            .value
-            .trim();
-
-
-    const password =
-        document
-            .getElementById(
-                "adminLoginPassword"
-            )
-            .value;
-
-
-    const button =
-        document.getElementById(
-            "adminLoginButton"
-        );
-
-
-    if (!username || !password) {
-
-        showLoginMessage(
-            "Username आणि Password भरा.",
-            "error"
-        );
-
-        return;
-
+    if (value === null || value === undefined) {
+        return "";
     }
 
+    return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
 
-    button.disabled = true;
 
-    button.textContent =
-        "Login होत आहे...";
+/* ============================================================
+   DATE FORMAT
+   ============================================================ */
 
+function formatDate(dateValue) {
+
+    if (!dateValue) {
+        return "-";
+    }
+
+    const date = new Date(dateValue);
+
+    if (Number.isNaN(date.getTime())) {
+        return String(dateValue);
+    }
+
+    return date.toLocaleString("en-IN", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+}
+
+
+/* ============================================================
+   ADMIN LOGIN CHECK
+   ============================================================ */
+
+async function checkAdminLogin() {
 
     try {
 
-        const result =
-            await apiRequest(
-                "/api/admin/login",
-                {
-                    method: "POST",
+        const result = await apiRequest("/api/admin/me");
 
-                    body:
-                        JSON.stringify({
-                            username,
-                            password
-                        })
+        if (!result || !result.admin) {
 
-                }
-            );
+            window.location.href = "/admin/login.html";
 
-
-        if (
-            result &&
-            result.success
-        ) {
-
-            showLoginMessage(
-                "Admin Login successful.",
-                "success"
-            );
-
-
-            setTimeout(
-                () => {
-
-                    window.location.href =
-                        "/admin/";
-
-                },
-                500
-            );
-
-
-            return;
-
+            return false;
         }
 
+        return true;
 
-        throw new Error(
-            result &&
-            result.message
-                ? result.message
-                : "Login failed."
-        );
+    } catch (error) {
 
+        console.error("Admin login check failed:", error);
+
+        return false;
     }
-
-    catch (error) {
-
-        console.error(
-            "ADMIN LOGIN ERROR:",
-            error
-        );
-
-
-        showLoginMessage(
-            error.message ||
-            "Admin Login करताना error आला.",
-            "error"
-        );
-
-
-        button.disabled = false;
-
-        button.textContent =
-            "Admin Login";
-
-    }
-
 }
 
 
-// ============================================================
-// LOGIN MESSAGE
-// ============================================================
+/* ============================================================
+   LOGOUT
+   ============================================================ */
 
-function showLoginMessage(
-    text,
-    type = "error"
-) {
+async function logoutAdmin() {
 
-    const element =
-        document.getElementById(
-            "adminLoginMessage"
-        );
+    try {
 
+        await fetch("/api/admin/logout", {
+            method: "POST",
+            credentials: "include"
+        });
 
-    if (!element) {
+    } catch (error) {
 
-        return;
+        console.error("Logout error:", error);
 
     }
 
-
-    element.style.display =
-        "block";
-
-
-    element.textContent =
-        text;
-
-
-    if (type === "success") {
-
-        element.style.background =
-            "#ecfdf3";
-
-        element.style.color =
-            "#027a48";
-
-    }
-
-    else {
-
-        element.style.background =
-            "#fef3f2";
-
-        element.style.color =
-            "#b42318";
-
-    }
-
+    window.location.href = "/admin/login.html";
 }
 
 
-// ============================================================
-// SETUP EVENTS
-// ============================================================
-
-function setupEvents() {
-
-    const logoutBtn =
-        document.getElementById(
-            "logoutBtn"
-        );
-
-
-    if (logoutBtn) {
-
-        logoutBtn.addEventListener(
-            "click",
-            handleLogout
-        );
-
-    }
-
-
-    const addPointsForm =
-        document.getElementById(
-            "addPointsForm"
-        );
-
-
-    if (addPointsForm) {
-
-        addPointsForm.addEventListener(
-            "submit",
-            handleAddPoints
-        );
-
-    }
-
-
-    const refreshCustomers =
-        document.getElementById(
-            "refreshCustomers"
-        );
-
-
-    if (refreshCustomers) {
-
-        refreshCustomers.addEventListener(
-            "click",
-            loadCustomers
-        );
-
-    }
-
-
-    const refreshRequests =
-        document.getElementById(
-            "refreshRequests"
-        );
-
-
-    if (refreshRequests) {
-
-        refreshRequests.addEventListener(
-            "click",
-            loadWalletRequests
-        );
-
-    }
-
-
-    const refreshAll =
-        document.getElementById(
-            "refreshAll"
-        );
-
-
-    if (refreshAll) {
-
-        refreshAll.addEventListener(
-            "click",
-            loadAllData
-        );
-
-    }
-
-
-    const customerSearch =
-        document.getElementById(
-            "customerSearch"
-        );
-
-
-    if (customerSearch) {
-
-        customerSearch.addEventListener(
-            "input",
-            renderCustomers
-        );
-
-    }
-
-
-    const requestSearch =
-        document.getElementById(
-            "requestSearch"
-        );
-
-
-    if (requestSearch) {
-
-        requestSearch.addEventListener(
-            "input",
-            renderWalletRequests
-        );
-
-    }
-
-}
-
-
-// ============================================================
-// LOAD ALL DATA
-// ============================================================
-
-async function loadAllData() {
-
-    showMessage(
-        "Data load होत आहे...",
-        "info"
-    );
-
-
-    await Promise.allSettled([
-
-        loadCustomers(),
-
-        loadWalletRequests(),
-
-        loadPendingCount()
-
-    ]);
-
-
-    hideMessage();
-
-}
-
-
-// ============================================================
-// LOAD CUSTOMERS
-// ============================================================
+/* ============================================================
+   CUSTOMER MANAGEMENT
+   ============================================================ */
 
 async function loadCustomers() {
 
-    const tbody =
-        document.getElementById(
-            "customersTableBody"
-        );
-
-
-    if (tbody) {
-
-        tbody.innerHTML = `
-
-            <tr>
-
-                <td
-                    colspan="5"
-                    style="text-align:center;"
-                >
-                    Customers Loading...
-                </td>
-
-            </tr>
-
-        `;
-
-    }
-
-
     try {
 
-        const result =
-            await apiRequest(
-                "/api/admin/users",
-                {
-                    method: "GET"
-                }
-            );
-
-
-        if (
-            !result ||
-            !result.success
-        ) {
-
-            throw new Error(
-                result &&
-                result.message
-                    ? result.message
-                    : "Customers load failed."
-            );
-
-        }
-
+        const result = await apiRequest("/api/admin/customers");
 
         customers =
-            Array.isArray(
-                result.users
-            )
-                ? result.users
-                : [];
-
-
-        updateCustomerCount();
+            Array.isArray(result)
+                ? result
+                : (result.customers || []);
 
         renderCustomers();
 
+    } catch (error) {
 
-        console.log(
-            "Customers Loaded:",
-            customers.length
-        );
-
+        console.error("Load customers error:", error);
     }
-
-    catch (error) {
-
-        console.error(
-            "LOAD CUSTOMERS ERROR:",
-            error
-        );
-
-
-        if (
-            error.status === 401
-        ) {
-
-            showAdminLogin();
-
-            return;
-
-        }
-
-
-        if (tbody) {
-
-            tbody.innerHTML = `
-
-                <tr>
-
-                    <td
-                        colspan="5"
-                        style="
-                            text-align:center;
-                            color:#b42318;
-                        "
-                    >
-
-                        Customers load झाले नाहीत.
-
-                        <br>
-
-                        ${escapeHtml(
-                            error.message || ""
-                        )}
-
-                    </td>
-
-                </tr>
-
-            `;
-
-        }
-
-    }
-
 }
 
-
-// ============================================================
-// UPDATE CUSTOMER COUNT
-// ============================================================
-
-function updateCustomerCount() {
-
-    const element =
-        document.getElementById(
-            "customerCount"
-        );
-
-
-    if (element) {
-
-        element.textContent =
-            customers.length;
-
-    }
-
-}
-
-
-// ============================================================
-// RENDER CUSTOMERS
-// ============================================================
 
 function renderCustomers() {
 
     const tbody =
-        document.getElementById(
-            "customersTableBody"
-        );
-
+        document.getElementById("customersTableBody");
 
     if (!tbody) {
-
         return;
-
     }
 
-
-    const searchElement =
-        document.getElementById(
-            "customerSearch"
-        );
-
-
-    const search =
-        searchElement
-            ? searchElement.value
-                .trim()
-                .toLowerCase()
-            : "";
-
-
-    const filtered =
-        customers.filter(
-            (user) => {
-
-                const id =
-                    String(
-                        user.id || ""
-                    ).toLowerCase();
-
-
-                const mobile =
-                    String(
-                        user.mobile || ""
-                    ).toLowerCase();
-
-
-                return (
-                    !search ||
-                    id.includes(search) ||
-                    mobile.includes(search)
-                );
-
-            }
-        );
-
-
-    if (filtered.length === 0) {
+    if (!customers.length) {
 
         tbody.innerHTML = `
-
             <tr>
-
-                <td
-                    colspan="5"
-                    style="
-                        text-align:center;
-                        padding:25px;
-                    "
-                >
-                    Customer सापडला नाही.
+                <td colspan="10" style="text-align:center;">
+                    No customers found
                 </td>
-
             </tr>
-
         `;
 
         return;
-
     }
 
+    tbody.innerHTML = customers.map(customer => {
 
-    tbody.innerHTML =
-        filtered
-            .map(
-                (user) => {
+        return `
+            <tr>
 
-                    return `
+                <td>
+                    ${escapeHtml(customer.id)}
+                </td>
 
-                        <tr>
+                <td>
+                    ${escapeHtml(
+                        customer.name ||
+                        customer.full_name ||
+                        "-"
+                    )}
+                </td>
 
-                            <td>
-                                ${escapeHtml(
-                                    user.id
-                                )}
-                            </td>
+                <td>
+                    ${escapeHtml(
+                        customer.mobile ||
+                        customer.phone ||
+                        "-"
+                    )}
+                </td>
 
-                            <td>
-                                ${escapeHtml(
-                                    user.mobile
-                                )}
-                            </td>
+                <td>
+                    ${escapeHtml(
+                        customer.email ||
+                        "-"
+                    )}
+                </td>
 
-                            <td>
-                                <b>
-                                    ${escapeHtml(
-                                        user.wallet || 0
-                                    )}
-                                </b>
-                            </td>
+                <td>
+                    ₹${escapeHtml(
+                        customer.wallet_balance ??
+                        customer.balance ??
+                        0
+                    )}
+                </td>
 
-                            <td>
-                                ${formatDate(
-                                    user.created_at
-                                )}
-                            </td>
+                <td>
+                    ${escapeHtml(
+                        customer.status ||
+                        "-"
+                    )}
+                </td>
 
-                            <td>
+                <td>
+                    ${formatDate(
+                        customer.created_at
+                    )}
+                </td>
 
-                                <button
-                                    type="button"
-                                    class="view-user-btn"
-                                    onclick="viewCustomer(${Number(user.id)})"
-                                >
-                                    View
-                                </button>
+            </tr>
+        `;
 
-                            </td>
-
-                        </tr>
-
-                    `;
-
-                }
-            )
-            .join("");
-
+    }).join("");
 }
 
 
-// ============================================================
-// VIEW CUSTOMER
-// ============================================================
+/* ============================================================
+   PENDING CUSTOMER APPROVAL
+   ============================================================ */
 
-async function viewCustomer(
-    userId
-) {
+async function loadPendingCustomers() {
 
     try {
 
         const result =
             await apiRequest(
-                `/api/admin/users/${userId}`,
-                {
-                    method: "GET"
-                }
+                "/api/admin/pending-customers"
             );
 
+        pendingCustomers =
+            Array.isArray(result)
+                ? result
+                : (result.customers || []);
 
-        if (
-            !result ||
-            !result.success ||
-            !result.user
-        ) {
+        renderPendingCustomers();
 
-            throw new Error(
-                result &&
-                result.message
-                    ? result.message
-                    : "Customer details मिळाले नाहीत."
-            );
-
-        }
-
-
-        const user =
-            result.user;
-
-
-        alert(
-            "Customer Details\n\n" +
-
-            "Customer ID: " +
-            user.id +
-
-            "\n" +
-
-            "Mobile: " +
-            user.mobile +
-
-            "\n" +
-
-            "Wallet Points: " +
-            user.wallet +
-
-            "\n" +
-
-            "Created: " +
-            formatDate(
-                user.created_at
-            )
-        );
-
-    }
-
-    catch (error) {
+    } catch (error) {
 
         console.error(
-            "VIEW CUSTOMER ERROR:",
+            "Pending customers error:",
             error
         );
-
-
-        showMessage(
-            error.message ||
-            "Customer details मिळाले नाहीत.",
-            "error"
-        );
-
     }
-
 }
 
 
-// ============================================================
-// LOAD WALLET REQUESTS
-// ============================================================
-
-async function loadWalletRequests() {
+function renderPendingCustomers() {
 
     const tbody =
         document.getElementById(
-            "walletRequestsTableBody"
+            "pendingCustomersTableBody"
         );
 
+    if (!tbody) {
+        return;
+    }
 
-    if (tbody) {
+    if (!pendingCustomers.length) {
 
         tbody.innerHTML = `
-
             <tr>
-
-                <td
-                    colspan="9"
-                    style="text-align:center;"
-                >
-                    Wallet Requests Loading...
+                <td colspan="10" style="text-align:center;">
+                    No pending customers
                 </td>
-
             </tr>
-
         `;
 
+        return;
     }
 
+    tbody.innerHTML =
+        pendingCustomers.map(customer => {
 
-    try {
-
-        const result =
-            await apiRequest(
-                "/api/admin/wallet-requests",
-                {
-                    method: "GET"
-                }
-            );
-
-
-        if (
-            !result ||
-            !result.success
-        ) {
-
-            throw new Error(
-                result &&
-                result.message
-                    ? result.message
-                    : "Wallet Requests load failed."
-            );
-
-        }
-
-
-        walletRequests =
-            Array.isArray(
-                result.requests
-            )
-                ? result.requests
-                : [];
-
-
-        renderWalletRequests();
-
-        updatePendingCountFromRequests();
-
-
-        console.log(
-            "Wallet Requests Loaded:",
-            walletRequests.length
-        );
-
-    }
-
-    catch (error) {
-
-        console.error(
-            "LOAD WALLET REQUESTS ERROR:",
-            error
-        );
-
-
-        if (
-            error.status === 401
-        ) {
-
-            showAdminLogin();
-
-            return;
-
-        }
-
-
-        if (tbody) {
-
-            tbody.innerHTML = `
-
+            return `
                 <tr>
 
-                    <td
-                        colspan="9"
-                        style="
-                            text-align:center;
-                            color:#b42318;
-                        "
-                    >
+                    <td>
+                        ${escapeHtml(customer.id)}
+                    </td>
 
-                        Wallet Requests load झाल्या नाहीत.
-
-                        <br>
-
+                    <td>
                         ${escapeHtml(
-                            error.message || ""
+                            customer.name ||
+                            customer.full_name ||
+                            "-"
                         )}
+                    </td>
+
+                    <td>
+                        ${escapeHtml(
+                            customer.mobile ||
+                            customer.phone ||
+                            "-"
+                        )}
+                    </td>
+
+                    <td>
+                        ${escapeHtml(
+                            customer.email ||
+                            "-"
+                        )}
+                    </td>
+
+                    <td>
+                        ${formatDate(
+                            customer.created_at
+                        )}
+                    </td>
+
+                    <td>
+
+                        <button
+                            class="btn btn-success"
+                            onclick="approveCustomer(${Number(customer.id)})"
+                        >
+                            Approve
+                        </button>
+
+                        <button
+                            class="btn btn-danger"
+                            onclick="rejectCustomer(${Number(customer.id)})"
+                        >
+                            Reject
+                        </button>
 
                     </td>
 
                 </tr>
-
             `;
 
-        }
-
-    }
-
+        }).join("");
 }
 
 
-// ============================================================
-// LOAD PENDING COUNT
-// ============================================================
+/* ============================================================
+   APPROVE CUSTOMER
+   ============================================================ */
 
-async function loadPendingCount() {
+async function approveCustomer(customerId) {
+
+    if (!confirm("Approve this customer?")) {
+        return;
+    }
+
+    try {
+
+        await apiRequest(
+            `/api/admin/customers/${Number(customerId)}/approve`,
+            {
+                method: "POST"
+            }
+        );
+
+        showMessage(
+            "Customer approved successfully."
+        );
+
+        await loadPendingCustomers();
+        await loadCustomers();
+
+    } catch (error) {
+
+        console.error(
+            "Approve customer error:",
+            error
+        );
+    }
+}
+
+
+/* ============================================================
+   REJECT CUSTOMER
+   ============================================================ */
+
+async function rejectCustomer(customerId) {
+
+    if (!confirm("Reject this customer?")) {
+        return;
+    }
+
+    try {
+
+        await apiRequest(
+            `/api/admin/customers/${Number(customerId)}/reject`,
+            {
+                method: "POST"
+            }
+        );
+
+        showMessage(
+            "Customer rejected.",
+            "warning"
+        );
+
+        await loadPendingCustomers();
+        await loadCustomers();
+
+    } catch (error) {
+
+        console.error(
+            "Reject customer error:",
+            error
+        );
+    }
+}
+
+
+/* ============================================================
+   SERVICE MANAGEMENT
+   ============================================================ */
+
+async function loadServices() {
 
     try {
 
         const result =
             await apiRequest(
-                "/api/admin/wallet-requests/pending-count",
+                "/api/admin/services"
+            );
+
+        services =
+            Array.isArray(result)
+                ? result
+                : (result.services || []);
+
+        renderServices();
+
+    } catch (error) {
+
+        console.error(
+            "Load services error:",
+            error
+        );
+    }
+}
+
+
+/* ============================================================
+   RENDER SERVICES
+   ============================================================ */
+
+function renderServices() {
+
+    const tbody =
+        document.getElementById(
+            "servicesTableBody"
+        );
+
+    if (!tbody) {
+        return;
+    }
+
+    const searchInput =
+        document.getElementById(
+            "serviceSearch"
+        );
+
+    const search =
+        searchInput
+            ? searchInput.value.trim().toLowerCase()
+            : "";
+
+    let filteredServices = services;
+
+    if (search) {
+
+        filteredServices =
+            services.filter(service => {
+
+                return (
+
+                    String(
+                        service.id || ""
+                    ).toLowerCase().includes(search)
+
+                    ||
+
+                    String(
+                        service.service_key || ""
+                    ).toLowerCase().includes(search)
+
+                    ||
+
+                    String(
+                        service.name || ""
+                    ).toLowerCase().includes(search)
+
+                    ||
+
+                    String(
+                        service.description || ""
+                    ).toLowerCase().includes(search)
+
+                    ||
+
+                    String(
+                        service.status || ""
+                    ).toLowerCase().includes(search)
+
+                );
+
+            });
+    }
+
+    if (!filteredServices.length) {
+
+        tbody.innerHTML = `
+            <tr>
+                <td
+                    colspan="10"
+                    style="text-align:center;"
+                >
+                    No services found
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+    tbody.innerHTML =
+        filteredServices.map(service => {
+
+            const isActive =
+                service.status === "active";
+
+            return `
+                <tr>
+
+                    <td>
+                        ${escapeHtml(service.id)}
+                    </td>
+
+                    <td>
+                        <span style="
+                            font-size:24px;
+                        ">
+                            ${escapeHtml(
+                                service.icon || "📄"
+                            )}
+                        </span>
+                    </td>
+
+                    <td>
+                        <strong>
+                            ${escapeHtml(
+                                service.name || "-"
+                            )}
+                        </strong>
+                    </td>
+
+                    <td>
+                        <code>
+                            ${escapeHtml(
+                                service.service_key || "-"
+                            )}
+                        </code>
+                    </td>
+
+                    <td>
+                        ₹${escapeHtml(
+                            service.cost ?? 0
+                        )}
+                    </td>
+
+                    <td>
+                        ${escapeHtml(
+                            service.page || "-"
+                        )}
+                    </td>
+
+                    <td>
+                        ${escapeHtml(
+                            service.display_order ?? 0
+                        )}
+                    </td>
+
+                    <td>
+
+                        <span
+                            class="status-badge"
+                            style="
+                                display:inline-block;
+                                padding:5px 10px;
+                                border-radius:20px;
+                                font-size:12px;
+                                font-weight:700;
+                                background:${
+                                    isActive
+                                    ? "#dcfce7"
+                                    : "#fee2e2"
+                                };
+                                color:${
+                                    isActive
+                                    ? "#166534"
+                                    : "#991b1b"
+                                };
+                            "
+                        >
+                            ${
+                                isActive
+                                ? "🟢 Active"
+                                : "🔴 Inactive"
+                            }
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <button
+                            type="button"
+                            class="btn btn-primary"
+                            onclick="editService(${Number(service.id)})"
+                        >
+                            ✏️ Edit
+                        </button>
+
+                        <button
+                            type="button"
+                            class="btn ${
+                                isActive
+                                ? "btn-warning"
+                                : "btn-success"
+                            }"
+                            onclick="toggleService(${Number(service.id)})"
+                        >
+                            ${
+                                isActive
+                                ? "🔴 Disable"
+                                : "🟢 Activate"
+                            }
+                        </button>
+
+                        <button
+                            type="button"
+                            class="btn btn-danger"
+                            onclick="deleteService(${Number(service.id)})"
+                        >
+                            🗑️ Delete
+                        </button>
+
+                    </td>
+
+                </tr>
+            `;
+
+        }).join("");
+}
+
+
+/* ============================================================
+   SERVICE FORM SUBMIT
+   ============================================================ */
+
+async function saveService(event) {
+
+    if (event) {
+        event.preventDefault();
+    }
+
+    const nameElement =
+        document.getElementById("serviceName");
+
+    const keyElement =
+        document.getElementById("serviceKey");
+
+    const iconElement =
+        document.getElementById("serviceIcon");
+
+    const costElement =
+        document.getElementById("serviceCost");
+
+    const descriptionElement =
+        document.getElementById(
+            "serviceDescription"
+        );
+
+    const pageElement =
+        document.getElementById("servicePage");
+
+    const orderElement =
+        document.getElementById("serviceOrder");
+
+    const statusElement =
+        document.getElementById("serviceStatus");
+
+
+    const name =
+        nameElement
+            ? nameElement.value.trim()
+            : "";
+
+    const serviceKey =
+        keyElement
+            ? keyElement.value.trim()
+            : "";
+
+    const icon =
+        iconElement
+            ? iconElement.value.trim()
+            : "";
+
+    const description =
+        descriptionElement
+            ? descriptionElement.value.trim()
+            : "";
+
+    const page =
+        pageElement
+            ? pageElement.value.trim()
+            : "";
+
+    const cost =
+        costElement
+            ? Number(costElement.value)
+            : 0;
+
+    const displayOrder =
+        orderElement
+            ? Number(orderElement.value || 0)
+            : 0;
+
+    const status =
+        statusElement
+            ? statusElement.value
+            : "active";
+
+
+    if (!name) {
+
+        showMessage(
+            "Service name is required.",
+            "error"
+        );
+
+        return;
+    }
+
+    if (!serviceKey) {
+
+        showMessage(
+            "Service key is required.",
+            "error"
+        );
+
+        return;
+    }
+
+    if (!Number.isInteger(cost) || cost < 0) {
+
+        showMessage(
+            "Cost must be a valid non-negative number.",
+            "error"
+        );
+
+        return;
+    }
+
+    if (
+        !Number.isInteger(displayOrder) ||
+        displayOrder < 0
+    ) {
+
+        showMessage(
+            "Display order must be a valid number.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    const payload = {
+
+        service_key: serviceKey,
+
+        name: name,
+
+        description: description,
+
+        icon: icon || "📄",
+
+        cost: cost,
+
+        page: page,
+
+        display_order: displayOrder,
+
+        status:
+            status === "inactive"
+                ? "inactive"
+                : "active"
+    };
+
+
+    try {
+
+        if (editingServiceId) {
+
+            await apiRequest(
+                `/api/admin/services/${Number(editingServiceId)}`,
                 {
-                    method: "GET"
+                    method: "PUT",
+                    body: JSON.stringify(payload)
                 }
             );
 
-
-        const element =
-            document.getElementById(
-                "pendingCount"
+            showMessage(
+                "Service updated successfully."
             );
 
+        } else {
 
-        if (element) {
+            await apiRequest(
+                "/api/admin/services",
+                {
+                    method: "POST",
+                    body: JSON.stringify(payload)
+                }
+            );
 
-            element.textContent =
-                result &&
-                result.success
-                    ? Number(
-                        result.count || 0
-                    )
-                    : 0;
-
+            showMessage(
+                "Service added successfully."
+            );
         }
 
-    }
 
-    catch (error) {
+        resetServiceForm();
+
+        await loadServices();
+
+    } catch (error) {
 
         console.error(
-            "PENDING COUNT ERROR:",
+            "Save service error:",
             error
         );
-
     }
-
 }
 
 
-// ============================================================
-// UPDATE PENDING COUNT
-// ============================================================
+/* ============================================================
+   EDIT SERVICE
+   ============================================================ */
 
-function updatePendingCountFromRequests() {
+function editService(serviceId) {
 
-    const element =
+    const service =
+        services.find(
+            item =>
+                Number(item.id) ===
+                Number(serviceId)
+        );
+
+    if (!service) {
+
+        showMessage(
+            "Service not found.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    editingServiceId =
+        Number(service.id);
+
+
+    const titleElement =
         document.getElementById(
-            "pendingCount"
+            "serviceFormTitle"
+        );
+
+    if (titleElement) {
+
+        titleElement.textContent =
+            "✏️ Edit Service";
+    }
+
+
+    const serviceName =
+        document.getElementById(
+            "serviceName"
+        );
+
+    const serviceKey =
+        document.getElementById(
+            "serviceKey"
+        );
+
+    const serviceIcon =
+        document.getElementById(
+            "serviceIcon"
+        );
+
+    const serviceCost =
+        document.getElementById(
+            "serviceCost"
+        );
+
+    const serviceDescription =
+        document.getElementById(
+            "serviceDescription"
+        );
+
+    const servicePage =
+        document.getElementById(
+            "servicePage"
+        );
+
+    const serviceOrder =
+        document.getElementById(
+            "serviceOrder"
+        );
+
+    const serviceStatus =
+        document.getElementById(
+            "serviceStatus"
         );
 
 
-    if (!element) {
+    if (serviceName) {
+        serviceName.value =
+            service.name || "";
+    }
 
-        return;
+    if (serviceKey) {
+        serviceKey.value =
+            service.service_key || "";
+    }
 
+    if (serviceIcon) {
+        serviceIcon.value =
+            service.icon || "";
+    }
+
+    if (serviceCost) {
+        serviceCost.value =
+            service.cost ?? 0;
+    }
+
+    if (serviceDescription) {
+        serviceDescription.value =
+            service.description || "";
+    }
+
+    if (servicePage) {
+        servicePage.value =
+            service.page || "";
+    }
+
+    if (serviceOrder) {
+        serviceOrder.value =
+            service.display_order ?? 0;
+    }
+
+    if (serviceStatus) {
+
+        serviceStatus.value =
+            service.status === "inactive"
+                ? "inactive"
+                : "active";
     }
 
 
-    const count =
-        walletRequests.filter(
-            request =>
-                String(
-                    request.status
-                ).toLowerCase() ===
-                "pending"
-        ).length;
+    const form =
+        document.getElementById(
+            "serviceForm"
+        );
 
+    if (form) {
 
-    element.textContent =
-        count;
-
+        form.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
 }
 
 
-// ============================================================
-// RENDER WALLET REQUESTS
-// ============================================================
+/* ============================================================
+   RESET SERVICE FORM
+   ============================================================ */
+
+function resetServiceForm() {
+
+    editingServiceId = null;
+
+
+    const form =
+        document.getElementById(
+            "serviceForm"
+        );
+
+    if (form) {
+        form.reset();
+    }
+
+
+    const titleElement =
+        document.getElementById(
+            "serviceFormTitle"
+        );
+
+    if (titleElement) {
+
+        titleElement.textContent =
+            "➕ Add New Service";
+    }
+
+
+    const serviceCost =
+        document.getElementById(
+            "serviceCost"
+        );
+
+    if (serviceCost) {
+        serviceCost.value = 0;
+    }
+
+
+    const serviceOrder =
+        document.getElementById(
+            "serviceOrder"
+        );
+
+    if (serviceOrder) {
+        serviceOrder.value = 0;
+    }
+
+
+    const serviceStatus =
+        document.getElementById(
+            "serviceStatus"
+        );
+
+    if (serviceStatus) {
+        serviceStatus.value = "active";
+    }
+}
+
+
+/* ============================================================
+   TOGGLE SERVICE
+   ============================================================ */
+
+async function toggleService(serviceId) {
+
+    const service =
+        services.find(
+            item =>
+                Number(item.id) ===
+                Number(serviceId)
+        );
+
+    if (!service) {
+
+        showMessage(
+            "Service not found.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    const isActive =
+        service.status === "active";
+
+    const newStatus =
+        isActive
+            ? "inactive"
+            : "active";
+
+
+    const actionText =
+        isActive
+            ? "disable"
+            : "activate";
+
+
+    if (
+        !confirm(
+            `Are you sure you want to ${actionText} "${service.name}"?`
+        )
+    ) {
+        return;
+    }
+
+
+    try {
+
+        await apiRequest(
+            `/api/admin/services/${Number(serviceId)}/toggle`,
+            {
+                method: "POST",
+                body: JSON.stringify({
+                    status: newStatus
+                })
+            }
+        );
+
+
+        showMessage(
+            `Service ${actionText}d successfully.`
+        );
+
+
+        await loadServices();
+
+    } catch (error) {
+
+        console.error(
+            "Toggle service error:",
+            error
+        );
+    }
+}
+
+
+/* ============================================================
+   DELETE SERVICE
+   ============================================================ */
+
+async function deleteService(serviceId) {
+
+    const service =
+        services.find(
+            item =>
+                Number(item.id) ===
+                Number(serviceId)
+        );
+
+    if (!service) {
+
+        showMessage(
+            "Service not found.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    if (
+        !confirm(
+            `Delete "${service.name}" permanently?`
+        )
+    ) {
+        return;
+    }
+
+
+    try {
+
+        await apiRequest(
+            `/api/admin/services/${Number(serviceId)}`,
+            {
+                method: "DELETE"
+            }
+        );
+
+
+        showMessage(
+            "Service deleted successfully."
+        );
+
+
+        if (
+            editingServiceId &&
+            Number(editingServiceId) ===
+            Number(serviceId)
+        ) {
+            resetServiceForm();
+        }
+
+
+        await loadServices();
+
+    } catch (error) {
+
+        console.error(
+            "Delete service error:",
+            error
+        );
+    }
+}
+
+
+/* ============================================================
+   WALLET / PAYMENT REQUESTS
+   ============================================================ */
+
+async function loadWalletRequests() {
+
+    try {
+
+        const result =
+            await apiRequest(
+                "/api/admin/wallet-requests"
+            );
+
+        walletRequests =
+            Array.isArray(result)
+                ? result
+                : (result.requests || []);
+
+        renderWalletRequests();
+
+    } catch (error) {
+
+        console.error(
+            "Wallet requests error:",
+            error
+        );
+    }
+}
+
 
 function renderWalletRequests() {
 
@@ -1369,1054 +1339,234 @@ function renderWalletRequests() {
             "walletRequestsTableBody"
         );
 
-
     if (!tbody) {
-
         return;
-
     }
 
 
-    const searchElement =
-        document.getElementById(
-            "requestSearch"
-        );
-
-
-    const search =
-        searchElement
-            ? searchElement.value
-                .trim()
-                .toLowerCase()
-            : "";
-
-
-    const filtered =
-        walletRequests.filter(
-            (request) => {
-
-                const id =
-                    String(
-                        request.id || ""
-                    ).toLowerCase();
-
-
-                const userId =
-                    String(
-                        request.user_id || ""
-                    ).toLowerCase();
-
-
-                const mobile =
-                    String(
-                        request.mobile || ""
-                    ).toLowerCase();
-
-
-                const amount =
-                    String(
-                        request.amount || ""
-                    ).toLowerCase();
-
-
-                const utr =
-                    String(
-                        request.utr || ""
-                    ).toLowerCase();
-
-
-                const status =
-                    String(
-                        request.status || ""
-                    ).toLowerCase();
-
-
-                return (
-                    !search ||
-                    id.includes(search) ||
-                    userId.includes(search) ||
-                    mobile.includes(search) ||
-                    amount.includes(search) ||
-                    utr.includes(search) ||
-                    status.includes(search)
-                );
-
-            }
-        );
-
-
-    if (filtered.length === 0) {
+    if (!walletRequests.length) {
 
         tbody.innerHTML = `
-
             <tr>
-
-                <td
-                    colspan="9"
-                    style="
-                        text-align:center;
-                        padding:25px;
-                    "
-                >
-                    Wallet Request सापडली नाही.
+                <td colspan="10" style="text-align:center;">
+                    No wallet requests found
                 </td>
-
             </tr>
-
         `;
 
         return;
-
     }
 
 
     tbody.innerHTML =
-        filtered
-            .map(
-                (request) => {
+        walletRequests.map(request => {
 
-                    const status =
-                        String(
-                            request.status || ""
-                        ).toLowerCase();
+            return `
+                <tr>
 
+                    <td>
+                        ${escapeHtml(request.id)}
+                    </td>
 
-                    let statusClass =
-                        "status-pending";
+                    <td>
+                        ${escapeHtml(
+                            request.customer_name ||
+                            request.name ||
+                            "-"
+                        )}
+                    </td>
 
+                    <td>
+                        ${escapeHtml(
+                            request.mobile ||
+                            request.phone ||
+                            "-"
+                        )}
+                    </td>
 
-                    if (
-                        status === "approved"
-                    ) {
+                    <td>
+                        ₹${escapeHtml(
+                            request.amount || 0
+                        )}
+                    </td>
 
-                        statusClass =
-                            "status-approved";
+                    <td>
+                        ${escapeHtml(
+                            request.status || "-"
+                        )}
+                    </td>
 
-                    }
+                    <td>
+                        ${formatDate(
+                            request.created_at
+                        )}
+                    </td>
 
-                    else if (
-                        status === "rejected"
-                    ) {
+                </tr>
+            `;
 
-                        statusClass =
-                            "status-rejected";
-
-                    }
-
-
-                    let actionHtml =
-                        "";
-
-
-                    if (
-                        status === "pending"
-                    ) {
-
-                        actionHtml = `
-
-                            <button
-                                type="button"
-                                class="approve-request-btn"
-                                onclick="approveRequest(${Number(request.id)})"
-                            >
-                                Approve
-                            </button>
-
-                            <button
-                                type="button"
-                                class="reject-request-btn"
-                                onclick="rejectRequest(${Number(request.id)})"
-                            >
-                                Reject
-                            </button>
-
-                        `;
-
-                    }
-
-                    else {
-
-                        actionHtml = `
-
-                            <span
-                                style="
-                                    color:#667085;
-                                    font-weight:bold;
-                                "
-                            >
-                                Completed
-                            </span>
-
-                        `;
-
-                    }
-
-
-                    return `
-
-                        <tr>
-
-                            <td>
-                                ${escapeHtml(
-                                    request.id
-                                )}
-                            </td>
-
-                            <td>
-                                ${escapeHtml(
-                                    request.user_id
-                                )}
-                            </td>
-
-                            <td>
-                                ${escapeHtml(
-                                    request.mobile
-                                )}
-                            </td>
-
-                            <td>
-                                <b>
-                                    ₹${escapeHtml(
-                                        request.amount
-                                    )}
-                                </b>
-                            </td>
-
-                            <td>
-                                ${escapeHtml(
-                                    request.utr
-                                )}
-                            </td>
-
-                            <td>
-
-                                <b
-                                    class="${statusClass}"
-                                >
-                                    ${escapeHtml(
-                                        status.toUpperCase()
-                                    )}
-                                </b>
-
-                            </td>
-
-                            <td>
-                                ${formatDate(
-                                    request.created_at
-                                )}
-                            </td>
-
-                            <td>
-                                ${formatDate(
-                                    request.verified_at
-                                )}
-                            </td>
-
-                            <td>
-                                ${actionHtml}
-                            </td>
-
-                        </tr>
-
-                    `;
-
-                }
-            )
-            .join("");
-
+        }).join("");
 }
 
 
-// ============================================================
-// APPROVE REQUEST
-// ============================================================
+/* ============================================================
+   INITIALIZATION
+   ============================================================ */
 
-async function approveRequest(
-    requestId
-) {
+document.addEventListener(
+    "DOMContentLoaded",
+    async function () {
 
-    const request =
-        walletRequests.find(
-            item =>
-                Number(item.id) ===
-                Number(requestId)
+        console.log(
+            "APANI SARKAR ADMIN PANEL LOADED"
         );
 
 
-    if (!request) {
+        /* ----------------------------------------------------
+           SERVICE EVENTS
+        ---------------------------------------------------- */
 
-        showMessage(
-            "Request सापडली नाही.",
-            "error"
-        );
-
-        return;
-
-    }
-
-
-    const confirmed =
-        confirm(
-            "Wallet Request Approve करायची आहे का?\n\n" +
-
-            "Request ID: " +
-            request.id +
-
-            "\n" +
-
-            "Customer ID: " +
-            request.user_id +
-
-            "\n" +
-
-            "Mobile: " +
-            request.mobile +
-
-            "\n" +
-
-            "Amount: ₹" +
-            request.amount +
-
-            "\n" +
-
-            "UTR: " +
-            request.utr
-        );
-
-
-    if (!confirmed) {
-
-        return;
-
-    }
-
-
-    try {
-
-        showMessage(
-            "Request approve होत आहे...",
-            "info"
-        );
-
-
-        const result =
-            await apiRequest(
-                `/api/admin/wallet-requests/${requestId}/approve`,
-                {
-                    method: "POST",
-
-                    body:
-                        JSON.stringify({})
-                }
+        const serviceForm =
+            document.getElementById(
+                "serviceForm"
             );
 
+        if (serviceForm) {
 
-        if (
-            !result ||
-            !result.success
-        ) {
-
-            throw new Error(
-                result &&
-                result.message
-                    ? result.message
-                    : "Approve failed."
+            serviceForm.addEventListener(
+                "submit",
+                saveService
             );
-
         }
 
 
-        showMessage(
-            "Wallet मध्ये ₹" +
-            result.amount +
-            " successfully add झाले. Wallet: " +
-            result.wallet,
-            "success"
-        );
-
-
-        await loadAllData();
-
-    }
-
-    catch (error) {
-
-        console.error(
-            "APPROVE REQUEST ERROR:",
-            error
-        );
-
-
-        showMessage(
-            error.message ||
-            "Request approve करताना error आला.",
-            "error"
-        );
-
-    }
-
-}
-
-
-// ============================================================
-// REJECT REQUEST
-// ============================================================
-
-async function rejectRequest(
-    requestId
-) {
-
-    const request =
-        walletRequests.find(
-            item =>
-                Number(item.id) ===
-                Number(requestId)
-        );
-
-
-    if (!request) {
-
-        showMessage(
-            "Request सापडली नाही.",
-            "error"
-        );
-
-        return;
-
-    }
-
-
-    const confirmed =
-        confirm(
-            "ही Wallet Request Reject करायची आहे का?\n\n" +
-
-            "Request ID: " +
-            request.id +
-
-            "\n" +
-
-            "Customer ID: " +
-            request.user_id +
-
-            "\n" +
-
-            "Amount: ₹" +
-            request.amount +
-
-            "\n" +
-
-            "UTR: " +
-            request.utr
-        );
-
-
-    if (!confirmed) {
-
-        return;
-
-    }
-
-
-    try {
-
-        showMessage(
-            "Request reject होत आहे...",
-            "info"
-        );
-
-
-        const result =
-            await apiRequest(
-                `/api/admin/wallet-requests/${requestId}/reject`,
-                {
-                    method: "POST",
-
-                    body:
-                        JSON.stringify({})
-                }
+        const cancelServiceButton =
+            document.getElementById(
+                "cancelServiceButton"
             );
 
+        if (cancelServiceButton) {
 
-        if (
-            !result ||
-            !result.success
-        ) {
-
-            throw new Error(
-                result &&
-                result.message
-                    ? result.message
-                    : "Reject failed."
+            cancelServiceButton.addEventListener(
+                "click",
+                resetServiceForm
             );
-
         }
 
 
-        showMessage(
-            "Wallet Request reject केली.",
-            "success"
-        );
-
-
-        await loadAllData();
-
-    }
-
-    catch (error) {
-
-        console.error(
-            "REJECT REQUEST ERROR:",
-            error
-        );
-
-
-        showMessage(
-            error.message ||
-            "Request reject करताना error आला.",
-            "error"
-        );
-
-    }
-
-}
-
-
-// ============================================================
-// ADD MANUAL POINTS
-// ============================================================
-
-async function handleAddPoints(
-    event
-) {
-
-    event.preventDefault();
-
-
-    const userIdElement =
-        document.getElementById(
-            "userId"
-        );
-
-
-    const pointsElement =
-        document.getElementById(
-            "points"
-        );
-
-
-    const userId =
-        Number(
-            userIdElement
-                ? userIdElement.value
-                : 0
-        );
-
-
-    const points =
-        Number(
-            pointsElement
-                ? pointsElement.value
-                : 0
-        );
-
-
-    if (
-        !Number.isInteger(userId) ||
-        userId <= 0
-    ) {
-
-        showMessage(
-            "योग्य Customer ID द्या.",
-            "error"
-        );
-
-        return;
-
-    }
-
-
-    if (
-        !Number.isInteger(points) ||
-        points <= 0
-    ) {
-
-        showMessage(
-            "योग्य Points द्या.",
-            "error"
-        );
-
-        return;
-
-    }
-
-
-    const user =
-        customers.find(
-            customer =>
-                Number(customer.id) ===
-                userId
-        );
-
-
-    let confirmText =
-        "Customer ID: " +
-        userId +
-
-        "\n" +
-
-        "Points: " +
-        points;
-
-
-    if (user) {
-
-        confirmText +=
-            "\nMobile: " +
-            user.mobile +
-
-            "\nCurrent Wallet: " +
-            user.wallet;
-
-    }
-
-
-    confirmText +=
-        "\n\nPoints Add करायचे आहेत का?";
-
-
-    if (!confirm(confirmText)) {
-
-        return;
-
-    }
-
-
-    try {
-
-        showMessage(
-            "Points add होत आहेत...",
-            "info"
-        );
-
-
-        const result =
-            await apiRequest(
-                "/api/admin/add-points",
-                {
-                    method: "POST",
-
-                    body:
-                        JSON.stringify({
-                            userId,
-                            points
-                        })
-                }
+        const refreshServicesButton =
+            document.getElementById(
+                "refreshServices"
             );
 
+        if (refreshServicesButton) {
 
-        if (
-            !result ||
-            !result.success
-        ) {
+            refreshServicesButton.addEventListener(
+                "click",
+                loadServices
+            );
+        }
 
-            throw new Error(
-                result &&
-                result.message
-                    ? result.message
-                    : "Points add failed."
+
+        const serviceSearch =
+            document.getElementById(
+                "serviceSearch"
             );
 
-        }
+        if (serviceSearch) {
 
-
-        showMessage(
-            result.message +
-            " | Customer: " +
-            result.mobile +
-            " | Wallet: " +
-            result.wallet,
-            "success"
-        );
-
-
-        if (userIdElement) {
-
-            userIdElement.value = "";
-
-        }
-
-
-        if (pointsElement) {
-
-            pointsElement.value = "";
-
-        }
-
-
-        await loadCustomers();
-
-    }
-
-    catch (error) {
-
-        console.error(
-            "ADD POINTS ERROR:",
-            error
-        );
-
-
-        showMessage(
-            error.message ||
-            "Points add करताना error आला.",
-            "error"
-        );
-
-    }
-
-}
-
-
-// ============================================================
-// LOGOUT
-// ============================================================
-
-async function handleLogout() {
-
-    const confirmed =
-        confirm(
-            "Admin Logout करायचे आहे का?"
-        );
-
-
-    if (!confirmed) {
-
-        return;
-
-    }
-
-
-    const button =
-        document.getElementById(
-            "logoutBtn"
-        );
-
-
-    if (button) {
-
-        button.disabled = true;
-
-        button.textContent =
-            "Logging out...";
-
-    }
-
-
-    try {
-
-        const result =
-            await apiRequest(
-                "/api/admin/logout",
-                {
-                    method: "POST",
-
-                    body:
-                        JSON.stringify({})
-                }
+            serviceSearch.addEventListener(
+                "input",
+                renderServices
             );
-
-
-        if (
-            result &&
-            result.success
-        ) {
-
-            window.location.href =
-                "/admin/";
-
-            return;
-
         }
 
 
-        throw new Error(
-            result &&
-            result.message
-                ? result.message
-                : "Logout failed."
-        );
+        /* ----------------------------------------------------
+           LOAD DATA
+        ---------------------------------------------------- */
+
+        await Promise.allSettled([
+
+            loadCustomers(),
+
+            loadPendingCustomers(),
+
+            loadServices(),
+
+            loadWalletRequests()
+
+        ]);
 
     }
-
-    catch (error) {
-
-        console.error(
-            "ADMIN LOGOUT ERROR:",
-            error
-        );
-
-
-        if (button) {
-
-            button.disabled = false;
-
-            button.textContent =
-                "Logout";
-
-        }
-
-
-        showMessage(
-            error.message ||
-            "Logout करताना error आला.",
-            "error"
-        );
-
-    }
-
-}
-
-
-// ============================================================
-// MESSAGE
-// ============================================================
-
-function showMessage(
-    text,
-    type = "info"
-) {
-
-    const element =
-        document.getElementById(
-            "message"
-        );
-
-
-    if (!element) {
-
-        return;
-
-    }
-
-
-    element.style.display =
-        "block";
-
-
-    element.textContent =
-        text;
-
-
-    if (type === "success") {
-
-        element.style.background =
-            "#ecfdf3";
-
-        element.style.color =
-            "#027a48";
-
-        element.style.border =
-            "1px solid #abefc6";
-
-    }
-
-    else if (type === "error") {
-
-        element.style.background =
-            "#fef3f2";
-
-        element.style.color =
-            "#b42318";
-
-        element.style.border =
-            "1px solid #fecdca";
-
-    }
-
-    else {
-
-        element.style.background =
-            "#eff8ff";
-
-        element.style.color =
-            "#175cd3";
-
-        element.style.border =
-            "1px solid #b2ddff";
-
-    }
-
-
-    clearTimeout(
-        window.adminMessageTimer
-    );
-
-
-    window.adminMessageTimer =
-        setTimeout(
-            () => {
-
-                hideMessage();
-
-            },
-            5000
-        );
-
-}
-
-
-// ============================================================
-// HIDE MESSAGE
-// ============================================================
-
-function hideMessage() {
-
-    const element =
-        document.getElementById(
-            "message"
-        );
-
-
-    if (element) {
-
-        element.style.display =
-            "none";
-
-    }
-
-}
-
-
-// ============================================================
-// ESCAPE HTML
-// ============================================================
-
-function escapeHtml(
-    value
-) {
-
-    if (
-        value === null ||
-        value === undefined
-    ) {
-
-        return "";
-
-    }
-
-
-    return String(value)
-
-        .replace(
-            /&/g,
-            "&amp;"
-        )
-
-        .replace(
-            /</g,
-            "&lt;"
-        )
-
-        .replace(
-            />/g,
-            "&gt;"
-        )
-
-        .replace(
-            /"/g,
-            "&quot;"
-        )
-
-        .replace(
-            /'/g,
-            "&#039;"
-        );
-
-}
-
-
-// ============================================================
-// DATE FORMAT
-// ============================================================
-
-function formatDate(
-    value
-) {
-
-    if (!value) {
-
-        return "-";
-
-    }
-
-
-    try {
-
-        const date =
-            new Date(
-                String(value)
-                    .replace(
-                        " ",
-                        "T"
-                    ) +
-                "Z"
-            );
-
-
-        if (
-            Number.isNaN(
-                date.getTime()
-            )
-        ) {
-
-            return escapeHtml(
-                value
-            );
-
-        }
-
-
-        return date.toLocaleString(
-            "en-IN",
-            {
-                day: "2-digit",
-                month: "2-digit",
-                year: "numeric",
-                hour: "2-digit",
-                minute: "2-digit"
-            }
-        );
-
-    }
-
-    catch (error) {
-
-        return escapeHtml(
-            value
-        );
-
-    }
-
-}
-
-
-// ============================================================
-// GLOBAL FUNCTIONS
-// ============================================================
-
-window.viewCustomer =
-    viewCustomer;
-
-window.approveRequest =
-    approveRequest;
-
-window.rejectRequest =
-    rejectRequest;
-
-
-// ============================================================
-// END
-// ============================================================
-
-console.log(
-    "APANI ONLINE SARKAR ADMIN JS READY"
 );
+
+
+/* ============================================================
+   GLOBAL FUNCTIONS
+   ============================================================ */
+
+window.saveService =
+    saveService;
+
+window.editService =
+    editService;
+
+window.resetServiceForm =
+    resetServiceForm;
+
+window.toggleService =
+    toggleService;
+
+window.deleteService =
+    deleteService;
+
+window.approveCustomer =
+    approveCustomer;
+
+window.rejectCustomer =
+    rejectCustomer;
+
+window.logoutAdmin =
+    logoutAdmin;
+
+window.loadServices =
+    loadServices;
+
+window.loadCustomers =
+    loadCustomers;
+
+window.loadPendingCustomers =
+    loadPendingCustomers;
+
+window.loadWalletRequests =
+    loadWalletRequests;
+
+
+/* ============================================================
+   AUTO REFRESH
+   ============================================================ */
+
+setInterval(
+    async function () {
+
+        try {
+
+            await loadServices();
+
+        } catch (error) {
+
+            console.error(
+                "Auto refresh services error:",
+                error
+            );
+        }
+
+    },
+    30000
+);
+
+
+/* ============================================================
+   END OF ADMIN JS
+   ============================================================ */

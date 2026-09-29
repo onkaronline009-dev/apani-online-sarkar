@@ -1,457 +1,1229 @@
 <!DOCTYPE html>
 <html lang="mr">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Farmer ID PDF Download</title>
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
 
-    <link rel="stylesheet" href="style.css">
+    <title>Farmer ID KYC | Online Sarkar</title>
 
-    <!-- QR Code Library -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
 
-    <!-- PDF Library -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+
+            margin: 0;
+
+            padding: 0;
+
+            background: #f5f8fc;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            color: #222;
+
+        }
+
+
+        /* ================================
+           HEADER
+        ================================= */
+
+        .header {
+
+            background: #0b3d82;
+
+            color: white;
+
+            padding: 18px 20px;
+
+            text-align: center;
+
+        }
+
+
+        .header h1 {
+
+            margin: 0;
+
+            font-size: 24px;
+
+        }
+
+
+        .header p {
+
+            margin:
+                5px
+                0
+                0;
+
+            font-size: 14px;
+
+            opacity: .9;
+
+        }
+
+
+        /* ================================
+           MAIN
+        ================================= */
+
+        .container {
+
+            width: 92%;
+
+            max-width: 850px;
+
+            margin: 25px auto;
+
+        }
+
+
+        .back-btn {
+
+            border: none;
+
+            background: white;
+
+            color: #0b3d82;
+
+            border: 1px solid #d6dce5;
+
+            padding:
+                9px
+                18px;
+
+            border-radius: 7px;
+
+            cursor: pointer;
+
+            font-weight: 600;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .back-btn:hover {
+
+            background: #eef5ff;
+
+        }
+
+
+        /* ================================
+           CARD
+        ================================= */
+
+        .kyc-card {
+
+            background: white;
+
+            border-radius: 14px;
+
+            padding: 28px;
+
+            box-shadow:
+                0 4px 18px
+                rgba(0,0,0,.10);
+
+        }
+
+
+        .title {
+
+            text-align: center;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .title .icon {
+
+            font-size: 48px;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .title h2 {
+
+            margin: 0;
+
+            color: #173f86;
+
+            font-size: 25px;
+
+        }
+
+
+        .title p {
+
+            color: #777;
+
+            font-size: 14px;
+
+        }
+
+
+        /* ================================
+           FORM
+        ================================= */
+
+        .form-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr
+                1fr;
+
+            gap: 18px;
+
+        }
+
+
+        .form-group {
+
+            display: flex;
+
+            flex-direction: column;
+
+        }
+
+
+        .form-group.full {
+
+            grid-column:
+                1 / -1;
+
+        }
+
+
+        label {
+
+            margin-bottom: 7px;
+
+            color: #17418a;
+
+            font-weight: 600;
+
+            font-size: 14px;
+
+        }
+
+
+        input,
+        select {
+
+            width: 100%;
+
+            padding: 12px;
+
+            border:
+                1px solid
+                #ccd4df;
+
+            border-radius: 7px;
+
+            font-size: 15px;
+
+            outline: none;
+
+        }
+
+
+        input:focus,
+        select:focus {
+
+            border-color:
+                #0b3d82;
+
+            box-shadow:
+                0 0 0 2px
+                rgba(
+                    11,
+                    61,
+                    130,
+                    .08
+                );
+
+        }
+
+
+        /* ================================
+           DOCUMENT UPLOAD
+        ================================= */
+
+        .upload-box {
+
+            border:
+                2px dashed
+                #b8c9df;
+
+            background:
+                #f8fbff;
+
+            border-radius: 10px;
+
+            padding: 20px;
+
+            text-align: center;
+
+        }
+
+
+        .upload-box .upload-icon {
+
+            font-size: 35px;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .upload-box p {
+
+            margin:
+                5px
+                0
+                12px;
+
+            color: #777;
+
+            font-size: 13px;
+
+        }
+
+
+        .upload-box input {
+
+            border: none;
+
+            padding: 5px;
+
+        }
+
+
+        /* ================================
+           BUTTON
+        ================================= */
+
+        .submit-area {
+
+            text-align: center;
+
+            margin-top: 28px;
+
+        }
+
+
+        .submit-btn {
+
+            border: none;
+
+            background: #0b3d82;
+
+            color: white;
+
+            padding:
+                12px
+                35px;
+
+            border-radius: 7px;
+
+            font-size: 16px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+        }
+
+
+        .submit-btn:hover {
+
+            background: #082e63;
+
+        }
+
+
+        .submit-btn.loading {
+
+            opacity: .7;
+
+            cursor: wait;
+
+        }
+
+
+        /* ================================
+           MESSAGE
+        ================================= */
+
+        #message {
+
+            display: none;
+
+            margin-bottom: 20px;
+
+            padding: 13px;
+
+            border-radius: 8px;
+
+            text-align: center;
+
+            font-weight: 600;
+
+        }
+
+
+        #message.success {
+
+            display: block;
+
+            background: #e8fff1;
+
+            color: #137333;
+
+            border:
+                1px solid
+                #83dca4;
+
+        }
+
+
+        #message.error {
+
+            display: block;
+
+            background: #fff0f0;
+
+            color: #b42318;
+
+            border:
+                1px solid
+                #f0a0a0;
+
+        }
+
+
+        /* ================================
+           NOTE
+        ================================= */
+
+        .note {
+
+            margin-top: 20px;
+
+            background: #fff8e6;
+
+            border:
+                1px solid
+                #f1d58a;
+
+            padding: 13px;
+
+            border-radius: 8px;
+
+            color: #805d00;
+
+            font-size: 13px;
+
+            line-height: 1.5;
+
+        }
+
+
+        /* ================================
+           MOBILE
+        ================================= */
+
+        @media (max-width: 700px) {
+
+            .container {
+
+                width: 95%;
+
+            }
+
+
+            .kyc-card {
+
+                padding: 20px 15px;
+
+            }
+
+
+            .form-grid {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .form-group.full {
+
+                grid-column:
+                    auto;
+
+            }
+
+
+            .header h1 {
+
+                font-size: 21px;
+
+            }
+
+
+            .title h2 {
+
+                font-size: 21px;
+
+            }
+
+        }
+
+    </style>
+
 </head>
+
 
 <body>
 
-<div class="page">
 
-    <div class="top-header">
-        <h1>Farmer ID Card</h1>
-        <p>Farmer Information / Registration Card</p>
-    </div>
+    <!-- =================================
+         HEADER
+    ================================== -->
 
-    <form id="farmerForm">
+    <header class="header">
 
-        <!-- PERSONAL INFORMATION -->
-        <div class="section-title">
-            Personal Information
-        </div>
+        <h1>
 
-        <div class="photo-box">
+            🚜 Farmer ID सेवा
 
-            <div class="photo-preview">
-                <img id="photoPreview" src="" alt="Photo">
-                <span id="photoText">Photo</span>
-            </div>
+        </h1>
 
-            <div class="photo-input">
-                <label>Photo Upload</label>
+        <p>
 
-                <input
-                    type="file"
-                    id="photo"
-                    accept="image/png,image/jpeg,image/jpg"
-                    required
-                >
+            Online Sarkar
 
-                <small>JPG / PNG फोटो वापरा</small>
-            </div>
+        </p>
 
-        </div>
+    </header>
 
 
-        <div class="grid-2">
 
-            <div class="form-group">
-                <label>Name</label>
-                <input
-                    type="text"
-                    id="name"
-                    placeholder="Full Name"
-                    required
-                >
-            </div>
-
-            <div class="form-group">
-                <label>Gender</label>
-                <select id="gender" required>
-                    <option value="">Select Gender</option>
-                    <option value="Male">Male</option>
-                    <option value="Female">Female</option>
-                    <option value="Other">Other</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label>Date of Birth</label>
-                <input
-                    type="date"
-                    id="dob"
-                    required
-                >
-            </div>
-
-            <div class="form-group">
-                <label>Caste</label>
-                <input
-                    type="text"
-                    id="caste"
-                    placeholder="Caste"
-                >
-            </div>
-
-            <div class="form-group">
-                <label>Area</label>
-                <select id="area">
-                    <option value="Rural">Rural</option>
-                    <option value="Urban">Urban</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label>Aadhaar Number</label>
-                <input
-                    type="text"
-                    id="aadhaar"
-                    maxlength="12"
-                    placeholder="12 Digit Aadhaar"
-                >
-            </div>
-
-            <div class="form-group">
-                <label>Farmer ID</label>
-                <input
-                    type="text"
-                    id="farmerId"
-                    placeholder="Farmer ID"
-                    required
-                >
-            </div>
-
-        </div>
+    <main class="container">
 
 
-        <!-- LAND INFORMATION -->
-
-        <div class="section-title">
-            Land / Location Information
-        </div>
-
-        <div class="form-group">
-            <label>Address</label>
-
-            <textarea
-                id="address"
-                rows="3"
-                placeholder="Complete Address"
-                required
-            ></textarea>
-        </div>
-
-
-        <div class="form-group">
-            <label>Location</label>
-
-            <input
-                type="text"
-                id="location"
-                placeholder="Village / Taluka / District"
-                required
-            >
-        </div>
-
-
-        <div id="landContainer">
-
-            <div class="land-card">
-
-                <div class="land-title">
-                    Land 1
-                </div>
-
-                <div class="grid-3">
-
-                    <div class="form-group">
-                        <label>Khata</label>
-                        <input
-                            type="text"
-                            class="khata"
-                            placeholder="Khata"
-                        >
-                    </div>
-
-                    <div class="form-group">
-                        <label>Khasra</label>
-                        <input
-                            type="text"
-                            class="khasra"
-                            placeholder="Khasra"
-                        >
-                    </div>
-
-                    <div class="form-group">
-                        <label>Area</label>
-                        <input
-                            type="text"
-                            class="landArea"
-                            placeholder="Area"
-                        >
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
+        <!-- BACK -->
 
         <button
             type="button"
-            id="addLandBtn"
-            class="add-land-btn"
+            class="back-btn"
+            onclick="goBack()"
         >
-            + Add Land
+
+            ← Farmer ID सेवांकडे परत जा
+
         </button>
 
 
-        <div class="form-group">
-            <label>Card Date</label>
 
-            <input
-                type="date"
-                id="cardDate"
-            >
-        </div>
-
-
-        <!-- DOWNLOAD -->
-
-        <div class="download-area">
-
-            <button
-                type="submit"
-                id="downloadBtn"
-                class="download-btn"
-            >
-                📄 Farmer ID PDF Download
-            </button>
-
-            <p>
-                PDF Download केल्यावर
-                <b>20 Wallet Points</b>
-                कट होतील.
-            </p>
-
-        </div>
+        <!-- MESSAGE -->
 
         <div id="message"></div>
 
-    </form>
-
-</div>
 
 
-<!-- ======================================================
-     HIDDEN PDF AREA
-     स्क्रीनवर दिसणार नाही
-====================================================== -->
+        <!-- KYC CARD -->
 
-<div id="pdfArea">
-
-    <!-- FRONT CARD -->
-    <div id="frontCard" class="pdf-card">
-
-        <div class="card-header">
-
-            <div class="agrilogo">
-
-                <span class="agri-white">Agri</span>
-
-                <span class="leaf-logo">
-                    ❯
-                </span>
-
-                <span class="stack-green">S</span>
-                <span class="stack-orange">tack</span>
-
-            </div>
-
-            <div class="government">
-                Government of India
-            </div>
-
-            <div class="emblem">
-                <div class="emblem-circle">✦</div>
-                <div class="emblem-text">
-                    Government
-                </div>
-            </div>
-
-        </div>
-
-        <div class="gold-line"></div>
+        <section class="kyc-card">
 
 
-        <div class="front-content">
+            <div class="title">
 
-            <div class="photo-area">
-                <img id="pdfPhoto" src="" alt="">
-            </div>
+                <div class="icon">
 
+                    🔐
 
-            <div class="details">
-
-                <div class="detail-row">
-                    <b>Name</b>
-                    <span id="pdfName"></span>
                 </div>
 
-                <div class="detail-row">
-                    <b>Gender</b>
-                    <span id="pdfGender"></span>
-                </div>
 
-                <div class="detail-row">
-                    <b>DOB</b>
-                    <span id="pdfDob"></span>
-                </div>
+                <h2>
 
-                <div class="detail-row">
-                    <b>Caste</b>
-                    <span id="pdfCaste"></span>
-                </div>
+                    Farmer ID KYC
 
-                <div class="detail-row">
-                    <b>Area</b>
-                    <span id="pdfArea"></span>
-                </div>
+                </h2>
 
-                <div class="detail-row">
-                    <b>Aadhaar</b>
-                    <span id="pdfAadhaar"></span>
-                </div>
+
+                <p>
+
+                    Farmer ID साठी KYC माहिती भरा
+
+                </p>
 
             </div>
 
 
-            <div class="qr-area">
 
-                <div id="qrCode"></div>
+            <!-- FORM -->
 
-            </div>
-
-        </div>
-
-
-        <div class="farmer-id-text">
-            Farmer ID : <span id="pdfFarmerId"></span>
-        </div>
-
-        <div class="bottom-line"></div>
-
-        <div class="registry-text">
-            Maharashtra Farmer Registry
-        </div>
-
-        <div class="demo-text">
-            DEMO / INFORMATION CARD - NOT A GOVERNMENT ID
-        </div>
-
-    </div>
+            <form
+                id="kycForm"
+            >
 
 
-    <!-- BACK CARD -->
+                <div class="form-grid">
 
-    <div id="backCard" class="pdf-card">
 
-        <div class="card-header">
+                    <!-- MOBILE -->
 
-            <div class="agrilogo">
+                    <div class="form-group">
 
-                <span class="agri-dark">Agri</span>
+                        <label>
 
-                <span class="leaf-logo">
-                    ❯
-                </span>
+                            मोबाईल नंबर *
 
-                <span class="stack-green">S</span>
-                <span class="stack-orange">tack</span>
+                        </label>
 
-            </div>
 
-            <div class="government">
-                Government of India
-            </div>
+                        <input
+                            type="tel"
+                            id="mobile"
+                            name="mobile"
+                            maxlength="10"
+                            placeholder="10 अंकी मोबाईल नंबर"
+                            required
+                        >
 
-            <div class="emblem">
-                <div class="emblem-circle">✦</div>
-                <div class="emblem-text">
-                    Government
+                    </div>
+
+
+
+                    <!-- FARMER ID -->
+
+                    <div class="form-group">
+
+                        <label>
+
+                            Farmer ID *
+
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="farmerId"
+                            name="farmerId"
+                            placeholder="Farmer ID"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <!-- NAME -->
+
+                    <div class="form-group">
+
+                        <label>
+
+                            शेतकऱ्याचे पूर्ण नाव *
+
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="पूर्ण नाव"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <!-- AADHAAR -->
+
+                    <div class="form-group">
+
+                        <label>
+
+                            आधार क्रमांक *
+
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="aadhaar"
+                            name="aadhaar"
+                            maxlength="12"
+                            placeholder="12 अंकी आधार क्रमांक"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <!-- DISTRICT -->
+
+                    <div class="form-group">
+
+                        <label>
+
+                            जिल्हा *
+
+                        </label>
+
+
+                        <select
+                            id="district"
+                            name="district"
+                            required
+                        >
+
+                            <option value="">
+
+                                जिल्हा निवडा
+
+                            </option>
+
+                            <option>
+                                पुणे
+                            </option>
+
+                            <option>
+                                सातारा
+                            </option>
+
+                            <option>
+                                सांगली
+                            </option>
+
+                            <option>
+                                कोल्हापूर
+                            </option>
+
+                            <option>
+                                सोलापूर
+                            </option>
+
+                            <option>
+                                नाशिक
+                            </option>
+
+                            <option>
+                                अहमदनगर
+                            </option>
+
+                            <option>
+                                औरंगाबाद
+                            </option>
+
+                            <option>
+                                नागपूर
+                            </option>
+
+                            <option>
+                                इतर
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- TALUKA -->
+
+                    <div class="form-group">
+
+                        <label>
+
+                            तालुका *
+
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="taluka"
+                            name="taluka"
+                            placeholder="तालुका"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <!-- VILLAGE -->
+
+                    <div class="form-group">
+
+                        <label>
+
+                            गाव *
+
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="village"
+                            name="village"
+                            placeholder="गाव"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <!-- PIN -->
+
+                    <div class="form-group">
+
+                        <label>
+
+                            पिनकोड
+
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="pincode"
+                            name="pincode"
+                            maxlength="6"
+                            placeholder="पिनकोड"
+                        >
+
+                    </div>
+
+
+
+                    <!-- AADHAAR DOCUMENT -->
+
+                    <div class="form-group full">
+
+                        <label>
+
+                            आधार कार्ड *
+
+                        </label>
+
+
+                        <div class="upload-box">
+
+                            <div class="upload-icon">
+
+                                📄
+
+                            </div>
+
+
+                            <p>
+
+                                आधार कार्डची PDF / JPG / PNG फाइल अपलोड करा
+
+                            </p>
+
+
+                            <input
+                                type="file"
+                                id="aadhaarFile"
+                                name="aadhaarFile"
+                                accept=".pdf,.jpg,.jpeg,.png"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- LAND DOCUMENT -->
+
+                    <div class="form-group full">
+
+                        <label>
+
+                            जमीन कागदपत्र
+
+                        </label>
+
+
+                        <div class="upload-box">
+
+                            <div class="upload-icon">
+
+                                🌾
+
+                            </div>
+
+
+                            <p>
+
+                                जमीन कागदपत्र असल्यास अपलोड करा
+
+                            </p>
+
+
+                            <input
+                                type="file"
+                                id="landFile"
+                                name="landFile"
+                                accept=".pdf,.jpg,.jpeg,.png"
+                            >
+
+                        </div>
+
+                    </div>
+
+
                 </div>
-            </div>
-
-        </div>
-
-        <div class="gold-line"></div>
 
 
-        <div class="back-content">
 
-            <div class="address-title">
-                Address
-            </div>
+                <!-- NOTE -->
 
-            <div
-                id="pdfAddress"
-                class="address-text"
-            ></div>
+                <div class="note">
 
+                    ⚠️ कृपया सर्व माहिती काळजीपूर्वक भरा.
+                    चुकीची माहिती दिल्यास KYC प्रक्रिया
+                    पूर्ण होण्यास अडचण येऊ शकते.
 
-            <div class="location-line">
-
-                <b>Location :</b>
-
-                <span id="pdfLocation"></span>
-
-            </div>
-
-
-            <table class="land-table">
-
-                <thead>
-
-                    <tr>
-                        <th>Khata</th>
-                        <th>Khasra</th>
-                        <th>Area</th>
-                    </tr>
-
-                </thead>
-
-                <tbody id="pdfLandBody"></tbody>
-
-            </table>
-
-
-            <div class="back-footer">
-
-                <div>
-                    ☎ <b>1800-180-1551</b>
                 </div>
 
-                <div>
-                    ◎ <b>www.agristack.gov.in</b>
+
+
+                <!-- SUBMIT -->
+
+                <div class="submit-area">
+
+                    <button
+                        type="submit"
+                        id="submitBtn"
+                        class="submit-btn"
+                    >
+
+                        KYC Submit करा →
+
+                    </button>
+
                 </div>
 
-            </div>
 
-        </div>
-
-
-        <div class="demo-text back-demo">
-            DEMO / INFORMATION CARD - NOT A GOVERNMENT ID
-        </div>
-
-    </div>
-
-</div>
+            </form>
 
 
-<script src="script.js"></script>
+        </section>
+
+
+    </main>
+
+
+
+    <script>
+
+
+        /* ==========================================
+           MESSAGE
+        =========================================== */
+
+        function showMessage(
+            text,
+            type
+        ) {
+
+            const message =
+                document.getElementById(
+                    "message"
+                );
+
+
+            message.textContent =
+                text;
+
+
+            message.className =
+                type;
+
+
+            message.style.display =
+                "block";
+
+
+            window.scrollTo({
+
+                top: 0,
+
+                behavior: "smooth"
+
+            });
+
+
+            setTimeout(
+                () => {
+
+                    message.style.display =
+                        "none";
+
+                },
+                5000
+            );
+
+        }
+
+
+
+        /* ==========================================
+           BACK
+        =========================================== */
+
+        function goBack() {
+
+            window.location.href =
+                "/services/maha-id/";
+
+        }
+
+
+
+        /* ==========================================
+           FORM SUBMIT
+        =========================================== */
+
+        document
+            .getElementById("kycForm")
+            .addEventListener(
+                "submit",
+                async function(event) {
+
+                    event.preventDefault();
+
+
+                    const button =
+                        document.getElementById(
+                            "submitBtn"
+                        );
+
+
+                    if (
+                        button.dataset.processing ===
+                        "true"
+                    ) {
+
+                        return;
+
+                    }
+
+
+                    button.dataset.processing =
+                        "true";
+
+
+                    button.classList.add(
+                        "loading"
+                    );
+
+
+                    button.textContent =
+                        "⏳ KYC Submit होत आहे...";
+
+
+                    try {
+
+
+                        const form =
+                            document.getElementById(
+                                "kycForm"
+                            );
+
+
+                        const formData =
+                            new FormData(form);
+
+
+
+                        /*
+                         * Backend API
+                         */
+
+                        const response =
+                            await fetch(
+                                "/api/farmer-id/kyc",
+                                {
+
+                                    method: "POST",
+
+                                    credentials:
+                                        "same-origin",
+
+                                    body:
+                                        formData
+
+                                }
+                            );
+
+
+                        let data;
+
+
+                        try {
+
+                            data =
+                                await response.json();
+
+                        }
+
+                        catch (error) {
+
+                            data = {
+
+                                success: false,
+
+                                message:
+                                    "Server response योग्य नाही."
+
+                            };
+
+                        }
+
+
+
+                        if (
+                            !response.ok ||
+                            !data.success
+                        ) {
+
+                            if (
+                                data.loginRequired
+                            ) {
+
+                                showMessage(
+
+                                    "❌ KYC करण्यासाठी आधी Login करा.",
+
+                                    "error"
+
+                                );
+
+
+                                setTimeout(
+                                    () => {
+
+                                        window.location.href =
+                                            "/login/";
+
+                                    },
+                                    1200
+                                );
+
+
+                                return;
+
+                            }
+
+
+                            showMessage(
+
+                                data.message ||
+                                "❌ KYC Submit करता आले नाही.",
+
+                                "error"
+
+                            );
+
+
+                            return;
+
+                        }
+
+
+
+                        showMessage(
+
+                            data.message ||
+                            "✅ Farmer ID KYC यशस्वीपणे Submit झाले.",
+
+                            "success"
+
+                        );
+
+
+                        form.reset();
+
+
+                    }
+
+
+                    catch (error) {
+
+                        console.error(
+                            "FARMER KYC ERROR:",
+                            error
+                        );
+
+
+                        showMessage(
+
+                            "❌ Server शी संपर्क होऊ शकला नाही.",
+
+                            "error"
+
+                        );
+
+                    }
+
+
+                    finally {
+
+                        button.dataset.processing =
+                            "false";
+
+
+                        button.classList.remove(
+                            "loading"
+                        );
+
+
+                        button.textContent =
+                            "KYC Submit करा →";
+
+                    }
+
+                }
+            );
+
+    </script>
+
 
 </body>
+
 </html>

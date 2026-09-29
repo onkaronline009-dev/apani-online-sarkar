@@ -270,17 +270,23 @@ body{
 
     font-family:Arial,Helvetica,sans-serif;
 
-    font-size:13px;
+    font-size:18px;
 
     line-height:1.35;
 
     padding-top:2px;
 }
 
+
+/* =========================================================
+   DETAILS ROW
+   LABEL साठी जास्त जागा
+========================================================= */
+
 .details div{
     display:grid;
 
-    grid-template-columns:70px minmax(0,1fr);
+    grid-template-columns:95px minmax(0,1fr);
 
     align-items:start;
 
@@ -288,6 +294,12 @@ body{
 
     margin-bottom:5px;
 }
+
+
+/* =========================================================
+   BOLD LABEL
+   Name / Gender / DOB / Caste / Area / Aadhaar
+========================================================= */
 
 .details b{
     font-family:Arial,Helvetica,sans-serif;
@@ -303,6 +315,12 @@ body{
     text-align:right;
 }
 
+
+/* =========================================================
+   NORMAL VALUE
+   sasabbasnba / Male / DOB / Caste / Rural / Aadhaar
+========================================================= */
+
 .details span{
     display:block;
 
@@ -310,7 +328,7 @@ body{
 
     font-family:Arial,Helvetica,sans-serif;
 
-    font-size:13px;
+    font-size:18px;
 
     font-weight:normal;
 
@@ -610,9 +628,12 @@ body{
     }
 
     /* CARD ची size बदलणार नाही */
+
     #cardSheet{
         width:1095px !important;
+
         min-width:1095px !important;
+
         max-width:1095px !important;
 
         transform:none !important;
@@ -637,15 +658,27 @@ body{
         gap:10px;
     }
 
+    /* DETAILS SIZE */
+
     .details{
-        font-size:13px;
+        font-size:18px;
     }
+
+    /* LABEL + VALUE SPACE */
 
     .details div{
-        grid-template-columns:70px 1fr;
+        grid-template-columns:95px 1fr;
     }
 
+    /* BOLD LABEL */
+
     .details b{
+        font-size:18px;
+    }
+
+    /* NORMAL VALUE */
+
+    .details span{
         font-size:18px;
     }
 }

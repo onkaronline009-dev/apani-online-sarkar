@@ -1,115 +1,104 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farmer ID Card</title>
+<link rel="stylesheet" href="style.css">
 
-    <title>Farmer ID Card</title>
+<style>
+/* LAND LOCATION */
+.land-location-row {
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:10px;
+    margin-bottom:8px;
+}
+.land-location-row input,
+.land-row input {
+    width:100%;
+    padding:8px 10px;
+    border:1px solid #aaa;
+    border-radius:4px;
+    font-size:14px;
+}
+.land-row {
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:10px;
+    margin-bottom:8px;
+}
+.land-item {
+    margin-bottom:10px;
+    padding:10px;
+    border:1px solid #ddd;
+    border-radius:5px;
+    background:#fafafa;
+}
+.land-heading {
+    font-weight:bold;
+    margin-bottom:6px;
+}
+.remove-land {
+    background:#d9534f;
+    color:white;
+    border:0;
+    padding:5px 10px;
+    border-radius:4px;
+    cursor:pointer;
+    margin-top:5px;
+}
+.add-land-btn {
+    background:#198754;
+    color:white;
+    border:0;
+    padding:7px 14px;
+    border-radius:4px;
+    cursor:pointer;
+    margin-bottom:10px;
+}
+.pdf-btn {
+    background:#0d6efd;
+    color:white;
+    border:0;
+    padding:10px 18px;
+    border-radius:4px;
+    cursor:pointer;
+    margin-left:5px;
+    font-size:15px;
+}
+.pdf-btn:disabled {
+    opacity:0.6;
+    cursor:not-allowed;
+}
 
-    <link rel="stylesheet" href="style.css">
-
-    <style>
-        /* LAND LOCATION */
-        .land-location-row{
-            display:grid;
-            grid-template-columns:1fr 1fr 1fr;
-            gap:10px;
-            margin-bottom:8px;
-        }
-
-        .land-location-row input{
-            width:100%;
-            padding:8px 10px;
-            border:1px solid #aaa;
-            border-radius:4px;
-            font-size:14px;
-        }
-
-        .land-row{
-            display:grid;
-            grid-template-columns:1fr 1fr 1fr;
-            gap:10px;
-            margin-bottom:8px;
-        }
-
-        .land-row input{
-            width:100%;
-            padding:8px 10px;
-            border:1px solid #aaa;
-            border-radius:4px;
-            font-size:14px;
-        }
-
-        .land-item{
-            margin-bottom:10px;
-            padding:10px;
-            border:1px solid #ddd;
-            border-radius:5px;
-            background:#fafafa;
-        }
-
-        .land-heading{
-            font-weight:bold;
-            margin-bottom:6px;
-        }
-
-        .remove-land{
-            background:#d9534f;
-            color:white;
-            border:0;
-            padding:5px 10px;
-            border-radius:4px;
-            cursor:pointer;
-            margin-top:5px;
-        }
-
-        .add-land-btn{
-            background:#198754;
-            color:white;
-            border:0;
-            padding:7px 14px;
-            border-radius:4px;
-            cursor:pointer;
-            margin-bottom:10px;
-        }
-
-        .pdf-btn{
-            background:#0d6efd;
-            color:white;
-            border:0;
-            padding:8px 15px;
-            border-radius:4px;
-            cursor:pointer;
-            margin-left:5px;
-        }
-
-        .pdf-btn:disabled{
-            opacity:0.6;
-            cursor:not-allowed;
-        }
-
-        /* PDF मध्ये buttons दिसू नयेत */
-        .pdf-hide{
-            display:none !important;
-        }
-    </style>
+/* CARD SCREEN वर दिसणार नाही.
+   PDF साठी html2canvas ला उपलब्ध राहील. */
+#cardSheet {
+    position:fixed !important;
+    left:-10000px !important;
+    top:0 !important;
+    display:block !important;
+    visibility:visible !important;
+    pointer-events:none !important;
+    z-index:-9999 !important;
+}
+</style>
 </head>
 
 <body>
-
 <div class="page">
 
-    <!-- ================= FORM ================= -->
-
+    <!-- FARMER DETAILS FORM -->
     <div class="form-box">
-
         <h2>Farmer Details</h2>
 
         <div class="form-grid">
-
             <div>
                 <label>Customer Name</label>
-                <input type="text" id="name" placeholder="Enter Name">
+                <input type="text" id="name"
+                       placeholder="Enter Name">
             </div>
 
             <div>
@@ -123,261 +112,174 @@
 
             <div>
                 <label>Date of Birth</label>
-                <input type="text" id="dob" placeholder="DD/MM/YYYY">
+                <input type="text" id="dob"
+                       placeholder="DD/MM/YYYY">
             </div>
 
             <div>
                 <label>Caste</label>
-                <input type="text" id="caste" placeholder="Enter Caste">
+                <input type="text" id="caste"
+                       placeholder="Enter Caste">
             </div>
 
             <div>
                 <label>Area</label>
-                <input type="text" id="area" placeholder="Rural / Urban">
+                <input type="text" id="area"
+                       placeholder="Rural / Urban">
             </div>
 
             <div>
                 <label>Aadhaar</label>
-                <input type="text" id="aadhaar" placeholder="Enter Aadhaar">
+                <input type="text" id="aadhaar"
+                       placeholder="Enter Aadhaar"
+                       maxlength="12">
             </div>
 
             <div>
                 <label>Farmer ID</label>
-                <input type="text" id="farmerId" placeholder="Enter Farmer ID">
+                <input type="text" id="farmerId"
+                       placeholder="Enter Farmer ID">
             </div>
 
             <div>
                 <label>Photo</label>
-                <input type="file" id="photo" accept="image/*">
+                <input type="file" id="photo"
+                       accept="image/*">
             </div>
-
         </div>
 
-
-        <!-- ================= ADDRESS ================= -->
-
+        <!-- ADDRESS -->
         <h3>Address Details</h3>
-
         <textarea id="address"
                   placeholder="Enter Address"></textarea>
 
-
-        <!-- ================= LAND DETAILS ================= -->
-
+        <!-- LAND DETAILS -->
         <h3>Land Details</h3>
 
         <div id="landContainer">
-
-            <!-- LAND 1 -->
-
             <div class="land-item">
-
-                <div class="land-heading">
-                    Land 1
-                </div>
+                <div class="land-heading">Land 1</div>
 
                 <div class="land-location-row">
-
-                    <input type="text"
-                           class="district"
+                    <input type="text" class="district"
                            placeholder="District">
-
-                    <input type="text"
-                           class="taluka"
+                    <input type="text" class="taluka"
                            placeholder="Taluka">
-
-                    <input type="text"
-                           class="village"
+                    <input type="text" class="village"
                            placeholder="Village">
-
                 </div>
 
                 <div class="land-row">
-
-                    <input type="text"
-                           class="survey"
+                    <input type="text" class="survey"
                            placeholder="Survey">
-
-                    <input type="text"
-                           class="khata"
+                    <input type="text" class="khata"
                            placeholder="Khata">
-
-                    <input type="text"
-                           class="land-area"
+                    <input type="text" class="land-area"
                            placeholder="Area">
-
                 </div>
-
             </div>
-
         </div>
 
-
         <!-- ADD LAND -->
-
         <button type="button"
                 class="add-land-btn"
                 onclick="addLand()">
             + Add Land
         </button>
 
-
         <br>
 
-
-        <!-- GENERATE CARD -->
-
-        <button type="button"
-                onclick="updateFarmerCard()">
-            Generate Farmer Card
-        </button>
-
-
-        <!-- PDF -->
-
+        <!-- DIRECT DOWNLOAD BUTTON -->
         <button type="button"
                 id="generatePdfBtn"
                 class="pdf-btn"
                 onclick="generatePDF()">
-            Generate PDF
+            Download Farmer ID Card
         </button>
-
     </div>
 
-
-    <!-- ================= CARDS ================= -->
-
+    <!-- HIDDEN CARD TEMPLATE -->
     <div id="cardSheet">
 
-
-        <!-- ================= FRONT CARD ================= -->
-
+        <!-- FRONT CARD -->
         <div class="farmer-card front-card">
-
             <div class="front-header">
-
-                <div>
-                    <span></span>
-                </div>
-
+                <div><span></span></div>
                 <div class="government"></div>
-
                 <div class="emblem"></div>
-
             </div>
 
-
             <div class="front-content">
-
                 <!-- PHOTO -->
-
                 <div class="photo-box">
-
                     <img id="cardPhoto"
                          src=""
                          alt="Photo">
-
                 </div>
 
-
                 <!-- DETAILS -->
-
                 <div class="details">
-
                     <div>
                         <b>Name</b>
                         <span id="cardName"></span>
                     </div>
-
                     <div>
                         <b>Gender</b>
                         <span id="cardGender"></span>
                     </div>
-
                     <div>
                         <b>DOB</b>
                         <span id="cardDob"></span>
                     </div>
-
                     <div>
                         <b>Caste</b>
                         <span id="cardCaste"></span>
                     </div>
-
                     <div>
                         <b>Area</b>
                         <span id="cardArea"></span>
                     </div>
-
                     <div>
                         <b>Aadhaar</b>
                         <span id="cardAadhaar"></span>
                     </div>
-
                 </div>
 
-
-                <!-- QR -->
-
+                <!-- QR CODE -->
                 <div class="qr-box">
-
                     <div id="qrcode"></div>
-
                 </div>
-
             </div>
-
 
             <!-- FARMER ID -->
-
             <div class="farmer-number">
-
                 Farmer ID :
                 <span id="cardFarmerId"></span>
-
             </div>
-
 
             <div class="registry"></div>
-
         </div>
 
-
-
-        <!-- ================= BACK CARD ================= -->
-
+        <!-- BACK CARD -->
         <div class="farmer-card back-card">
-
             <div class="back-header">
-
                 <div class="emblem"></div>
-
             </div>
 
-
             <div class="back-content">
-
                 <div class="address-title">
                     Address
                 </div>
 
-
                 <div class="address-text"
-                     id="cardAddress">
-                </div>
-
+                     id="cardAddress"></div>
 
                 <div class="land-title">
                     Land Details :
                 </div>
 
-
-                <!-- LAND TABLE -->
-
                 <table>
-
                     <thead>
-
                         <tr>
                             <th>District</th>
                             <th>Taluka</th>
@@ -386,112 +288,61 @@
                             <th>Khata</th>
                             <th>Area</th>
                         </tr>
-
                     </thead>
-
-                    <tbody id="landTableBody">
-
-                    </tbody>
-
+                    <tbody id="landTableBody"></tbody>
                 </table>
-
             </div>
-
-
-            <!-- BACK FOOTER -->
 
             <div class="back-footer">
-
                 <span></span>
-
                 <span></span>
-
             </div>
-
         </div>
-
     </div>
-
 </div>
 
-
-<!-- ================= QR CODE ================= -->
-
+<!-- LIBRARIES -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-
-
-<!-- ================= HTML2CANVAS ================= -->
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-
-
-<!-- ================= JSPDF ================= -->
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
-
-<!-- ================= SCRIPT ================= -->
-
+<!-- EXISTING SCRIPT -->
 <script src="script.js"></script>
 
-
 <script>
-
 let landCount = 1;
 
-
-/* =====================================================
-   ADD NEW LAND
-===================================================== */
-
-function addLand(){
-
+/* ADD NEW LAND */
+function addLand() {
     landCount++;
 
     const container =
         document.getElementById("landContainer");
 
-    const land =
-        document.createElement("div");
-
+    const land = document.createElement("div");
     land.className = "land-item";
 
     land.innerHTML = `
-
         <div class="land-heading">
             Land ${landCount}
         </div>
 
         <div class="land-location-row">
-
-            <input type="text"
-                   class="district"
+            <input type="text" class="district"
                    placeholder="District">
-
-            <input type="text"
-                   class="taluka"
+            <input type="text" class="taluka"
                    placeholder="Taluka">
-
-            <input type="text"
-                   class="village"
+            <input type="text" class="village"
                    placeholder="Village">
-
         </div>
 
         <div class="land-row">
-
-            <input type="text"
-                   class="survey"
+            <input type="text" class="survey"
                    placeholder="Survey">
-
-            <input type="text"
-                   class="khata"
+            <input type="text" class="khata"
                    placeholder="Khata">
-
-            <input type="text"
-                   class="land-area"
+            <input type="text" class="land-area"
                    placeholder="Area">
-
         </div>
 
         <button type="button"
@@ -499,43 +350,28 @@ function addLand(){
                 onclick="removeLand(this)">
             Remove
         </button>
-
     `;
 
     container.appendChild(land);
 }
 
-
-/* =====================================================
-   REMOVE LAND
-===================================================== */
-
-function removeLand(button){
-
+/* REMOVE LAND */
+function removeLand(button) {
     button.parentElement.remove();
 
     const lands =
         document.querySelectorAll(".land-item");
 
-    landCount =
-        lands.length;
+    landCount = lands.length;
 
     lands.forEach((land, index) => {
-
         land.querySelector(".land-heading").innerText =
             "Land " + (index + 1);
-
     });
-
 }
 
-
-/* =====================================================
-   UPDATE CARD
-===================================================== */
-
-function updateFarmerCard(){
-
+/* UPDATE CARD DATA */
+async function updateFarmerCard() {
     document.getElementById("cardName").innerText =
         document.getElementById("name").value;
 
@@ -550,17 +386,18 @@ function updateFarmerCard(){
 
     document.getElementById("cardArea").innerText =
         document.getElementById("area").value;
-const aadhaarNumber = document
-    .getElementById("aadhaar")
-    .value
-    .replace(/\D/g, "");
 
-const last4 = aadhaarNumber.slice(-4);
+    /* MASK AADHAAR */
+    const aadhaarNumber =
+        document.getElementById("aadhaar")
+        .value.replace(/\D/g, "");
 
-document.getElementById("cardAadhaar").innerText =
-    aadhaarNumber.length >= 4
-        ? "XXXX XXXX " + last4
-        : "";
+    const last4 = aadhaarNumber.slice(-4);
+
+    document.getElementById("cardAadhaar").innerText =
+        aadhaarNumber.length >= 4
+            ? "XXXX XXXX " + last4
+            : "";
 
     document.getElementById("cardFarmerId").innerText =
         document.getElementById("farmerId").value;
@@ -568,411 +405,233 @@ document.getElementById("cardAadhaar").innerText =
     document.getElementById("cardAddress").innerText =
         document.getElementById("address").value;
 
-
-    /* ================= PHOTO ================= */
-
+    /* PHOTO: WAIT UNTIL LOADED */
     const photoInput =
         document.getElementById("photo");
 
-    if(
-        photoInput.files &&
-        photoInput.files[0]
-    ){
-
-        const reader =
-            new FileReader();
-
-        reader.onload =
-            function(e){
-
-                document.getElementById("cardPhoto").src =
-                    e.target.result;
-
-            };
-
-        reader.readAsDataURL(
-            photoInput.files[0]
+    if (photoInput.files && photoInput.files[0]) {
+        const photoData = await new Promise(
+            (resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = e => resolve(e.target.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(photoInput.files[0]);
+            }
         );
 
+        document.getElementById("cardPhoto").src =
+            photoData;
     }
 
-
-    /* ================= LAND TABLE ================= */
-
+    /* LAND TABLE */
     const tableBody =
         document.getElementById("landTableBody");
 
     tableBody.innerHTML = "";
 
-
     const lands =
         document.querySelectorAll(".land-item");
 
+    lands.forEach(land => {
+        const values = [
+            land.querySelector(".district").value,
+            land.querySelector(".taluka").value,
+            land.querySelector(".village").value,
+            land.querySelector(".survey").value,
+            land.querySelector(".khata").value,
+            land.querySelector(".land-area").value
+        ];
 
-    lands.forEach(function(land){
+        const row = document.createElement("tr");
 
-        const district =
-            land.querySelector(".district").value;
-
-        const taluka =
-            land.querySelector(".taluka").value;
-
-        const village =
-            land.querySelector(".village").value;
-
-        const survey =
-            land.querySelector(".survey").value;
-
-        const khata =
-            land.querySelector(".khata").value;
-
-        const area =
-            land.querySelector(".land-area").value;
-
-
-        /* एक Land = एक row */
-
-        const row =
-            document.createElement("tr");
-
-
-        row.innerHTML = `
-
-            <td>${district}</td>
-            <td>${taluka}</td>
-            <td>${village}</td>
-            <td>${survey}</td>
-            <td>${khata}</td>
-            <td>${area}</td>
-
-        `;
-
+        values.forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
 
         tableBody.appendChild(row);
-
     });
 
-
-    /* ================= QR ================= */
-
-    const qr =
-        document.getElementById("qrcode");
-
+    /* QR CODE */
+    const qr = document.getElementById("qrcode");
     qr.innerHTML = "";
 
-
     const qrText =
-
         "Farmer ID: " +
         document.getElementById("farmerId").value +
-
         "\nName: " +
         document.getElementById("name").value +
-
         "\nAadhaar: " +
         document.getElementById("aadhaar").value;
 
-
     new QRCode(qr, {
-
         text: qrText,
-
-        width:85,
-
-        height:85
-
+        width: 85,
+        height: 85
     });
-
 }
 
-
-/* =====================================================
-   FARMER ID PDF PAYMENT + GENERATE PDF
-===================================================== */
-
-async function generatePDF(){
-
+/* DOWNLOAD FARMER ID PDF */
+async function generatePDF() {
     const pdfButton =
         document.getElementById("generatePdfBtn");
 
-
-    /* =================================================
-       DOUBLE CLICK PREVENT
-    ================================================= */
-
-    if(
-        pdfButton &&
-        pdfButton.disabled
-    ){
-
+    /* PREVENT DOUBLE CLICK */
+    if (pdfButton.disabled) {
         return;
-
     }
 
+    pdfButton.disabled = true;
+    pdfButton.innerText = "Checking Wallet...";
 
-    /* =================================================
-       BUTTON DISABLE
-    ================================================= */
+    try {
+        /* VALIDATE REQUIRED FIELDS */
+        const name =
+            document.getElementById("name").value.trim();
 
-    if(pdfButton){
+        const farmerId =
+            document.getElementById("farmerId").value.trim();
 
-        pdfButton.disabled = true;
+        if (!name || !farmerId) {
+            alert("कृपया Name आणि Farmer ID भरा.");
+            return;
+        }
 
-        pdfButton.innerText =
-            "Checking Wallet...";
+        /* PREPARE CARD INTERNALLY */
+        await updateFarmerCard();
 
-    }
-
-
-    try{
-
-        /* =================================================
-           FIRST UPDATE FARMER CARD
-        ================================================= */
-
-        updateFarmerCard();
-
-
-        /* =================================================
-           CALL SERVER PAYMENT API
-           
-           20 POINTS WILL BE DEDUCTED
-           ONLY AFTER SERVER VALIDATES WALLET.
-        ================================================= */
-
-        const paymentResponse =
-            await fetch(
-                "/api/farmer-id/download",
-                {
-                    method:"POST",
-
-                    headers:{
-                        "Content-Type":
-                            "application/json"
-                    },
-
-                    credentials:"same-origin"
-                }
-            );
-
+        /* PAYMENT API
+           SERVER VALIDATES WALLET
+           20 POINTS DEDUCTED ON SUCCESS
+        */
+        const paymentResponse = await fetch(
+            "/api/farmer-id/download",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                credentials: "same-origin"
+            }
+        );
 
         let paymentData = null;
 
-
-        try{
-
-            paymentData =
-                await paymentResponse.json();
-
-        }
-        catch(error){
-
+        try {
+            paymentData = await paymentResponse.json();
+        } catch (error) {
             paymentData = null;
-
         }
 
-
-        /* =================================================
-           PAYMENT FAILED
-        ================================================= */
-
-        if(
+        /* PAYMENT FAILED */
+        if (
             !paymentResponse.ok ||
             !paymentData ||
             !paymentData.success
-        ){
-
-            if(
-                paymentData &&
-                paymentData.loginRequired
-            ){
-
-                alert(
-                    "कृपया आधी Login करा."
-                );
-
-                window.location.href =
-                    "/login/";
-
+        ) {
+            if (paymentData && paymentData.loginRequired) {
+                alert("कृपया आधी Login करा.");
+                window.location.href = "/login/";
                 return;
-
             }
 
-
-            if(
+            if (
                 paymentData &&
-                typeof paymentData.wallet !==
-                "undefined"
-            ){
-
+                typeof paymentData.wallet !== "undefined"
+            ) {
                 alert(
-                    paymentData.message +
+                    (paymentData.message || "Payment failed.") +
                     "\n\nCurrent Wallet: " +
                     paymentData.wallet +
                     " Points"
                 );
-
-            }
-            else{
-
+            } else {
                 alert(
-                    paymentData &&
-                    paymentData.message
+                    paymentData && paymentData.message
                         ? paymentData.message
-                        : "Payment करता आले नाही. कृपया पुन्हा प्रयत्न करा."
+                        : "Payment करता आले नाही. पुन्हा प्रयत्न करा."
                 );
-
             }
 
             return;
-
         }
 
-
-        /* =================================================
-           PAYMENT SUCCESS
-        ================================================= */
-
+        /* PAYMENT SUCCESS */
         console.log(
             "Farmer ID Payment Success:",
             paymentData
         );
 
+        pdfButton.innerText = "Generating PDF...";
 
-        /*
-           येथे server ने 20 points deduct केलेले आहेत.
-        */
-
-        if(pdfButton){
-
-            pdfButton.innerText =
-                "Generating PDF...";
-
+        /* PDF LIBRARY */
+        if (
+            !window.html2canvas ||
+            !window.jspdf ||
+            !window.QRCode
+        ) {
+            throw new Error("PDF libraries not loaded");
         }
-
-
-        /* =================================================
-           PDF GENERATION
-        ================================================= */
 
         const cards =
-            document.querySelectorAll(
-                ".farmer-card"
-            );
+            document.querySelectorAll(".farmer-card");
 
+        const { jsPDF } = window.jspdf;
 
-        const { jsPDF } =
-            window.jspdf;
-
-
-        /*
-           540 x 320 card
-           PDF मध्ये 20 point margin
-        */
-
+        /* CARD SIZE */
         const margin = 20;
-
         const cardWidth = 540;
-
         const cardHeight = 320;
 
-
         const pdfWidth =
-            cardWidth +
-            (margin * 2);
+            cardWidth + (margin * 2);
 
         const pdfHeight =
-            cardHeight +
-            (margin * 2);
+            cardHeight + (margin * 2);
 
+        const pdf = new jsPDF({
+            orientation: "landscape",
+            unit: "pt",
+            format: [pdfWidth, pdfHeight]
+        });
 
-        const pdf =
-            new jsPDF({
-
-                orientation:"landscape",
-
-                unit:"pt",
-
-                format:[
-                    pdfWidth,
-                    pdfHeight
-                ]
-
-            });
-
-
-        for(
-            let i = 0;
-            i < cards.length;
-            i++
-        ){
-
-            if(i > 0){
-
+        /* GENERATE FRONT AND BACK */
+        for (let i = 0; i < cards.length; i++) {
+            if (i > 0) {
                 pdf.addPage(
-                    [
-                        pdfWidth,
-                        pdfHeight
-                    ],
+                    [pdfWidth, pdfHeight],
                     "landscape"
                 );
-
             }
 
-
-            const canvas =
-                await html2canvas(
-                    cards[i],
-                    {
-
-                        scale:3,
-
-                        useCORS:true,
-
-                        backgroundColor:"#ffffff"
-
-                    }
-                );
-
-
-            const imgData =
-                canvas.toDataURL(
-                    "image/png"
-                );
-
-
-            pdf.addImage(
-
-                imgData,
-
-                "PNG",
-
-                margin,
-
-                margin,
-
-                cardWidth,
-
-                cardHeight
-
+            const canvas = await html2canvas(
+                cards[i],
+                {
+                    scale: 3,
+                    useCORS: true,
+                    backgroundColor: "#ffffff",
+                    logging: false
+                }
             );
 
+            const imgData =
+                canvas.toDataURL("image/png");
+
+            pdf.addImage(
+                imgData,
+                "PNG",
+                margin,
+                margin,
+                cardWidth,
+                cardHeight
+            );
         }
 
+        /* DIRECT DOWNLOAD */
+        pdf.save("Farmer-ID-Card.pdf");
 
-        /* =================================================
-           SAVE PDF
-        ================================================= */
-
-        pdf.save(
-            "Farmer-ID-Card.pdf"
-        );
-
-
-        /* =================================================
-           SUCCESS MESSAGE
-        ================================================= */
-
+        /* SUCCESS */
         alert(
             "Farmer ID PDF तयार झाले.\n\n" +
             "20 Points Wallet मधून कट झाले.\n" +
@@ -980,43 +639,21 @@ async function generatePDF(){
             paymentData.wallet +
             " Points"
         );
-
-
     }
-    catch(error){
-
-        console.error(
-            "FARMER ID PDF ERROR:",
-            error
-        );
-
+    catch (error) {
+        console.error("FARMER ID PDF ERROR:", error);
 
         alert(
             "PDF तयार करताना error आला.\n" +
             "Points payment झाले असल्यास Transaction History तपासा."
         );
-
     }
-    finally{
-
-        /* =================================================
-           BUTTON ENABLE
-        ================================================= */
-
-        if(pdfButton){
-
-            pdfButton.disabled = false;
-
-            pdfButton.innerText =
-                "Generate PDF";
-
-        }
-
+    finally {
+        pdfButton.disabled = false;
+        pdfButton.innerText =
+            "Download Farmer ID Card";
     }
-
 }
-
 </script>
-
 </body>
 </html>

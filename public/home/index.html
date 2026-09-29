@@ -33,6 +33,7 @@ body{
     padding:0;
     background:#f4f7fb;
     color:#111827;
+
     font-family:
         "Noto Sans Devanagari",
         "Mangal",
@@ -56,18 +57,23 @@ button{
 
 .top-bar{
     width:100%;
+
     background:#082f68;
     color:#fff;
+
     padding:8px 20px;
+
     font-size:14px;
 }
 
 .top-bar-inner{
     max-width:1200px;
     margin:auto;
+
     display:flex;
     justify-content:space-between;
     align-items:center;
+
     gap:15px;
 }
 
@@ -90,20 +96,27 @@ button{
     position:sticky;
     top:0;
     z-index:9999;
+
     width:100%;
+
     background:#fff;
-    box-shadow:0 2px 12px rgba(0,0,0,.10);
+
+    box-shadow:
+        0 2px 12px rgba(0,0,0,.10);
 }
 
 .header-inner{
     max-width:1200px;
     margin:auto;
+
     min-height:75px;
+
     padding:10px 20px;
 
     display:flex;
     align-items:center;
     justify-content:space-between;
+
     gap:20px;
 }
 
@@ -115,13 +128,16 @@ button{
 .brand{
     display:flex;
     align-items:center;
+
     gap:12px;
+
     min-width:0;
 }
 
 .brand-icon{
     width:48px;
     height:48px;
+
     border-radius:12px;
 
     display:flex;
@@ -130,7 +146,9 @@ button{
 
     background:#082f68;
     color:#fff;
+
     font-size:24px;
+
     flex-shrink:0;
 }
 
@@ -140,15 +158,20 @@ button{
 
 .brand-title{
     margin:0;
+
     color:#082f68;
+
     font-size:22px;
     font-weight:800;
+
     line-height:1.2;
 }
 
 .brand-subtitle{
     margin:3px 0 0;
+
     color:#6b7280;
+
     font-size:12px;
 }
 
@@ -160,13 +183,16 @@ button{
 .main-nav{
     display:flex;
     align-items:center;
+
     gap:20px;
 }
 
 .main-nav a{
     color:#1f2937;
+
     font-size:15px;
     font-weight:600;
+
     transition:.2s;
 }
 
@@ -177,22 +203,25 @@ button{
 
 /* =========================================================
    GUEST BUTTONS
-   LOGIN / REGISTER
 ========================================================= */
 
 .guest-buttons{
     display:flex;
     align-items:center;
+
     gap:8px;
 }
 
 .login-btn,
 .register-btn{
+
     display:inline-flex;
+
     align-items:center;
     justify-content:center;
 
     min-height:42px;
+
     padding:8px 17px;
 
     border-radius:8px;
@@ -224,7 +253,6 @@ button{
 
 /* =========================================================
    CUSTOMER HEADER
-   LOGIN झाल्यावर हे दिसेल
 ========================================================= */
 
 .customer-header{
@@ -236,17 +264,27 @@ button{
     gap:10px;
 }
 
+
+/* =========================================================
+   CUSTOMER WALLET
+========================================================= */
+
 .customer-wallet{
     display:flex;
+
     align-items:center;
     justify-content:center;
 
+    flex-wrap:wrap;
+
     min-height:42px;
-    padding:8px 15px;
+
+    padding:8px 10px;
 
     border-radius:8px;
 
     background:#fff7ed;
+
     border:1px solid #fed7aa;
 
     color:#9a3412;
@@ -257,15 +295,61 @@ button{
     cursor:pointer;
 }
 
+
+/* =========================================================
+   ADD WALLET BUTTON
+========================================================= */
+
+.wallet-add-btn{
+
+    margin-left:8px;
+
+    border:1px solid #d97706;
+
+    background:#f59e0b;
+
+    color:#111827;
+
+    min-height:34px;
+
+    padding:6px 12px;
+
+    border-radius:7px;
+
+    font-family:inherit;
+
+    font-size:12px;
+    font-weight:800;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.wallet-add-btn:hover{
+
+    background:#d97706;
+
+    color:#fff;
+}
+
+
+/* =========================================================
+   LOGOUT
+========================================================= */
+
 .customer-logout{
+
     border:none;
 
     min-height:42px;
+
     padding:8px 17px;
 
     border-radius:8px;
 
     background:#dc2626;
+
     color:#fff;
 
     font-size:14px;
@@ -299,6 +383,7 @@ body.customer-logged-in .customer-header{
 ========================================================= */
 
 .hero{
+
     position:relative;
 
     min-height:500px;
@@ -307,36 +392,47 @@ body.customer-logged-in .customer-header{
     align-items:center;
 
     background-image:
+
         linear-gradient(
             rgba(8,47,104,.78),
             rgba(8,47,104,.72)
         ),
+
         url("/home/wallpaper.jpg");
 
     background-size:cover;
+
     background-position:center;
 
     color:#fff;
 }
 
 .hero-inner{
+
     width:100%;
+
     max-width:1200px;
 
     margin:auto;
+
     padding:70px 20px;
 
     display:grid;
-    grid-template-columns:1.2fr .8fr;
+
+    grid-template-columns:
+        1.2fr .8fr;
 
     gap:40px;
+
     align-items:center;
 }
 
 .hero-content h1{
+
     margin:0 0 15px;
 
     font-size:46px;
+
     line-height:1.2;
 
     font-weight:900;
@@ -347,27 +443,35 @@ body.customer-logged-in .customer-header{
 }
 
 .hero-content p{
+
     max-width:700px;
 
     margin:0 0 25px;
 
     font-size:18px;
+
     line-height:1.8;
 }
 
 .hero-buttons{
+
     display:flex;
+
     gap:12px;
+
     flex-wrap:wrap;
 }
 
 .hero-primary,
 .hero-secondary{
+
     display:inline-flex;
+
     align-items:center;
     justify-content:center;
 
     min-height:48px;
+
     padding:10px 22px;
 
     border-radius:8px;
@@ -391,32 +495,42 @@ body.customer-logged-in .customer-header{
 ========================================================= */
 
 .hero-card{
+
     background:rgba(255,255,255,.96);
+
     color:#111827;
 
     border-radius:18px;
 
     padding:25px;
 
-    box-shadow:0 20px 45px rgba(0,0,0,.20);
+    box-shadow:
+        0 20px 45px rgba(0,0,0,.20);
 }
 
 .hero-card h3{
+
     margin:0 0 15px;
+
     color:#082f68;
+
     font-size:23px;
 }
 
 .hero-card ul{
+
     margin:0;
     padding:0;
+
     list-style:none;
 }
 
 .hero-card li{
+
     padding:10px 0;
 
-    border-bottom:1px solid #e5e7eb;
+    border-bottom:
+        1px solid #e5e7eb;
 
     font-size:15px;
 }
@@ -431,26 +545,35 @@ body.customer-logged-in .customer-header{
 ========================================================= */
 
 .trust-strip{
+
     background:#fff;
 
-    border-bottom:1px solid #e5e7eb;
+    border-bottom:
+        1px solid #e5e7eb;
 }
 
 .trust-inner{
+
     max-width:1200px;
+
     margin:auto;
 
     padding:18px 20px;
 
     display:grid;
-    grid-template-columns:repeat(4,1fr);
+
+    grid-template-columns:
+        repeat(4,1fr);
 
     gap:15px;
 }
 
 .trust-item{
+
     display:flex;
+
     align-items:center;
+
     gap:10px;
 
     color:#374151;
@@ -460,16 +583,19 @@ body.customer-logged-in .customer-header{
 }
 
 .trust-icon{
+
     width:38px;
     height:38px;
 
     border-radius:10px;
 
     display:flex;
+
     align-items:center;
     justify-content:center;
 
     background:#eff6ff;
+
     color:#082f68;
 
     flex-shrink:0;
@@ -481,32 +607,44 @@ body.customer-logged-in .customer-header{
 ========================================================= */
 
 .section{
+
     width:100%;
+
     padding:65px 20px;
 }
 
 .section-inner{
+
     max-width:1200px;
+
     margin:auto;
 }
 
 .section-title{
+
     text-align:center;
+
     margin:0 0 10px;
 
     color:#082f68;
+
     font-size:32px;
+
     font-weight:900;
 }
 
 .section-subtitle{
+
     max-width:750px;
+
     margin:0 auto 35px;
 
     text-align:center;
 
     color:#6b7280;
+
     font-size:16px;
+
     line-height:1.7;
 }
 
@@ -516,6 +654,7 @@ body.customer-logged-in .customer-header{
 ========================================================= */
 
 .services-grid{
+
     display:grid;
 
     grid-template-columns:
@@ -524,12 +663,20 @@ body.customer-logged-in .customer-header{
     gap:20px;
 }
 
+
+/* =========================================================
+   DYNAMIC SERVICE CARD
+========================================================= */
+
 .service-card{
+
     background:#fff;
 
     padding:25px 20px;
 
-    border:1px solid #e5e7eb;
+    border:
+        1px solid #e5e7eb;
+
     border-radius:14px;
 
     text-align:center;
@@ -538,16 +685,26 @@ body.customer-logged-in .customer-header{
         0 5px 20px rgba(0,0,0,.05);
 
     transition:.25s;
+
+    cursor:pointer;
+
+    display:block;
+
+    min-height:175px;
 }
 
 .service-card:hover{
+
     transform:translateY(-5px);
 
     box-shadow:
         0 12px 28px rgba(0,0,0,.10);
+
+    border-color:#bfdbfe;
 }
 
 .service-icon{
+
     width:65px;
     height:65px;
 
@@ -556,6 +713,7 @@ body.customer-logged-in .customer-header{
     border-radius:16px;
 
     display:flex;
+
     align-items:center;
     justify-content:center;
 
@@ -565,19 +723,97 @@ body.customer-logged-in .customer-header{
 }
 
 .service-card h3{
+
     margin:0 0 8px;
 
     color:#082f68;
+
     font-size:18px;
 }
 
 .service-card p{
+
     margin:0;
 
     color:#6b7280;
 
     font-size:13px;
+
     line-height:1.6;
+}
+
+
+/* =========================================================
+   SERVICE COST
+========================================================= */
+
+.service-cost{
+
+    margin-top:10px;
+
+    display:inline-block;
+
+    padding:4px 9px;
+
+    border-radius:20px;
+
+    background:#fff7ed;
+
+    border:1px solid #fed7aa;
+
+    color:#9a3412;
+
+    font-size:12px;
+
+    font-weight:800;
+}
+
+
+/* =========================================================
+   SERVICE LOADING
+========================================================= */
+
+.services-loading{
+
+    grid-column:1 / -1;
+
+    text-align:center;
+
+    padding:50px 20px;
+
+    background:#fff;
+
+    border:1px solid #e5e7eb;
+
+    border-radius:14px;
+
+    color:#6b7280;
+
+    font-size:15px;
+}
+
+
+/* =========================================================
+   SERVICE EMPTY
+========================================================= */
+
+.services-empty{
+
+    grid-column:1 / -1;
+
+    text-align:center;
+
+    padding:50px 20px;
+
+    background:#fff;
+
+    border:1px dashed #cbd5e1;
+
+    border-radius:14px;
+
+    color:#64748b;
+
+    font-size:15px;
 }
 
 
@@ -590,6 +826,7 @@ body.customer-logged-in .customer-header{
 }
 
 .steps-grid{
+
     display:grid;
 
     grid-template-columns:
@@ -599,6 +836,7 @@ body.customer-logged-in .customer-header{
 }
 
 .step{
+
     background:#fff;
 
     padding:25px 20px;
@@ -607,41 +845,50 @@ body.customer-logged-in .customer-header{
 
     text-align:center;
 
-    border:1px solid #e5e7eb;
+    border:
+        1px solid #e5e7eb;
 }
 
 .step-number{
+
     width:45px;
     height:45px;
 
     margin:0 auto 15px;
 
     display:flex;
+
     align-items:center;
     justify-content:center;
 
     border-radius:50%;
 
     background:#082f68;
+
     color:#fff;
 
     font-size:18px;
+
     font-weight:900;
 }
 
 .step h3{
+
     margin:0 0 8px;
 
     color:#082f68;
+
     font-size:18px;
 }
 
 .step p{
+
     margin:0;
 
     color:#6b7280;
 
     font-size:14px;
+
     line-height:1.6;
 }
 
@@ -651,24 +898,30 @@ body.customer-logged-in .customer-header{
 ========================================================= */
 
 .cta{
+
     background:#082f68;
+
     color:#fff;
 }
 
 .cta-inner{
+
     max-width:900px;
+
     margin:auto;
 
     text-align:center;
 }
 
 .cta h2{
+
     margin:0 0 12px;
 
     font-size:32px;
 }
 
 .cta p{
+
     margin:0 auto 25px;
 
     max-width:700px;
@@ -679,6 +932,7 @@ body.customer-logged-in .customer-header{
 }
 
 .cta-button{
+
     display:inline-flex;
 
     align-items:center;
@@ -689,6 +943,7 @@ body.customer-logged-in .customer-header{
     padding:10px 25px;
 
     background:#f59e0b;
+
     color:#111827;
 
     border-radius:8px;
@@ -702,14 +957,18 @@ body.customer-logged-in .customer-header{
 ========================================================= */
 
 .footer{
+
     background:#061d40;
+
     color:#fff;
 
     padding:45px 20px 20px;
 }
 
 .footer-grid{
+
     max-width:1200px;
+
     margin:auto;
 
     display:grid;
@@ -721,6 +980,7 @@ body.customer-logged-in .customer-header{
 }
 
 .footer h3{
+
     margin:0 0 15px;
 
     font-size:18px;
@@ -728,9 +988,11 @@ body.customer-logged-in .customer-header{
 
 .footer p,
 .footer a{
+
     color:#cbd5e1;
 
     font-size:14px;
+
     line-height:1.8;
 }
 
@@ -743,12 +1005,15 @@ body.customer-logged-in .customer-header{
 }
 
 .footer-bottom{
+
     max-width:1200px;
 
     margin:30px auto 0;
+
     padding-top:18px;
 
-    border-top:1px solid rgba(255,255,255,.15);
+    border-top:
+        1px solid rgba(255,255,255,.15);
 
     text-align:center;
 
@@ -759,32 +1024,93 @@ body.customer-logged-in .customer-header{
 
 
 /* =========================================================
-   HIDDEN CUSTOMER DASHBOARD
-   =========================================================
-   Login झाल्यावर dashboard दाखवायचा नाही.
+   WALLET MODAL
 ========================================================= */
 
-.dashboard-section{
-    display:none !important;
+.wallet-modal{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:20000;
+
+    display:none;
+
+    align-items:center;
+    justify-content:center;
+
+    padding:20px;
+
+    background:
+        rgba(0,0,0,.70);
+}
+
+.wallet-modal.show{
+    display:flex;
+}
+
+.wallet-modal-box{
+
+    width:100%;
+
+    max-width:500px;
+
+    max-height:92vh;
+
+    overflow:auto;
+
+    background:#fff;
+
+    border-radius:18px;
+
+    box-shadow:
+        0 25px 70px rgba(0,0,0,.30);
+
+    padding:24px;
+
+    position:relative;
 }
 
 
 /* =========================================================
-   MOBILE MENU
+   WALLET HEADER
 ========================================================= */
 
-.mobile-menu-btn{
-    display:none;
+.wallet-modal-head{
 
-    border:none;
+    display:flex;
 
-    width:42px;
-    height:42px;
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:15px;
+
+    margin-bottom:18px;
+}
+
+.wallet-modal-head h2{
+
+    margin:0;
+
+    color:#082f68;
+
+    font-size:24px;
+}
+
+.wallet-close{
+
+    width:36px;
+    height:36px;
+
+    border:0;
 
     border-radius:8px;
 
-    background:#082f68;
-    color:#fff;
+    background:#fee2e2;
+
+    color:#b91c1c;
 
     font-size:20px;
 
@@ -793,7 +1119,303 @@ body.customer-logged-in .customer-header{
 
 
 /* =========================================================
-   RESPONSIVE - TABLET
+   NON REFUNDABLE WARNING
+========================================================= */
+
+.wallet-warning{
+
+    background:#fff7ed;
+
+    border:
+        1px solid #fdba74;
+
+    color:#9a3412;
+
+    border-radius:10px;
+
+    padding:13px;
+
+    margin-bottom:18px;
+
+    font-size:13px;
+
+    line-height:1.65;
+}
+
+.wallet-warning strong:first-child{
+
+    font-size:14px;
+}
+
+
+/* =========================================================
+   QR PAYMENT BOX
+========================================================= */
+
+.wallet-pay-box{
+
+    background:#f8fafc;
+
+    border:
+        1px solid #e5e7eb;
+
+    border-radius:12px;
+
+    padding:16px;
+
+    margin-bottom:18px;
+
+    text-align:center;
+}
+
+.wallet-pay-box h3{
+
+    margin:0 0 12px;
+
+    color:#082f68;
+
+    font-size:18px;
+}
+
+.wallet-qr-link{
+
+    display:block;
+
+    width:100%;
+
+    cursor:pointer;
+}
+
+.wallet-qr{
+
+    width:240px;
+
+    max-width:100%;
+
+    height:auto;
+
+    display:block;
+
+    margin:0 auto;
+
+    border-radius:12px;
+
+    border:
+        2px solid #d1d5db;
+
+    background:#fff;
+
+    padding:5px;
+
+    transition:.2s;
+}
+
+.wallet-qr:hover{
+
+    transform:scale(1.02);
+
+    border-color:#082f68;
+}
+
+.qr-open-text{
+
+    margin-top:10px;
+
+    color:#082f68;
+
+    font-size:13px;
+
+    font-weight:700;
+}
+
+.wallet-pay-info{
+
+    margin-top:12px;
+
+    background:#fff;
+
+    border:
+        1px solid #e5e7eb;
+
+    border-radius:8px;
+
+    padding:10px;
+
+    color:#374151;
+
+    font-size:13px;
+
+    line-height:1.6;
+}
+
+
+/* =========================================================
+   WALLET FORM
+========================================================= */
+
+.wallet-form-group{
+
+    margin-bottom:14px;
+}
+
+.wallet-form-group label{
+
+    display:block;
+
+    margin-bottom:6px;
+
+    color:#1f2937;
+
+    font-size:14px;
+
+    font-weight:700;
+}
+
+.wallet-form-group input{
+
+    width:100%;
+
+    min-height:44px;
+
+    padding:9px 12px;
+
+    border:
+        1px solid #d1d5db;
+
+    border-radius:8px;
+
+    outline:none;
+
+    font-family:inherit;
+
+    font-size:14px;
+}
+
+.wallet-form-group input:focus{
+
+    border-color:#082f68;
+
+    box-shadow:
+        0 0 0 3px rgba(8,47,104,.10);
+}
+
+
+/* =========================================================
+   SEND REQUEST BUTTON
+========================================================= */
+
+.wallet-submit-btn{
+
+    width:100%;
+
+    min-height:48px;
+
+    border:0;
+
+    border-radius:8px;
+
+    background:#082f68;
+
+    color:#fff;
+
+    font-family:inherit;
+
+    font-size:15px;
+
+    font-weight:800;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.wallet-submit-btn:hover{
+    background:#061f46;
+}
+
+.wallet-submit-btn:disabled{
+
+    opacity:.65;
+
+    cursor:not-allowed;
+}
+
+
+/* =========================================================
+   WALLET STATUS
+========================================================= */
+
+.wallet-status{
+
+    display:none;
+
+    margin-top:12px;
+
+    padding:10px 12px;
+
+    border-radius:8px;
+
+    font-size:13px;
+
+    line-height:1.5;
+}
+
+.wallet-status.success{
+
+    display:block;
+
+    background:#dcfce7;
+
+    color:#166534;
+
+    border:
+        1px solid #bbf7d0;
+}
+
+.wallet-status.error{
+
+    display:block;
+
+    background:#fee2e2;
+
+    color:#991b1b;
+
+    border:
+        1px solid #fecaca;
+}
+
+
+/* =========================================================
+   MESSAGE
+========================================================= */
+
+#message{
+
+    position:fixed;
+
+    right:20px;
+    bottom:20px;
+
+    z-index:10000;
+
+    display:none;
+
+    max-width:320px;
+
+    padding:12px 16px;
+
+    border-radius:8px;
+
+    background:#111827;
+
+    color:#fff;
+
+    font-size:14px;
+}
+
+
+/* =========================================================
+   RESPONSIVE TABLET
 ========================================================= */
 
 @media(max-width:1000px){
@@ -838,30 +1460,48 @@ body.customer-logged-in .customer-header{
 
 
 /* =========================================================
-   RESPONSIVE - MOBILE
+   RESPONSIVE MOBILE
 ========================================================= */
 
 @media(max-width:700px){
 
     .top-bar{
+
         padding:7px 12px;
+
         font-size:12px;
     }
 
     .top-bar-inner{
+
         flex-direction:column;
+
         gap:3px;
+
         text-align:center;
     }
 
+    .top-right{
+
+        flex-wrap:wrap;
+
+        justify-content:center;
+
+        gap:5px 10px;
+    }
+
     .header-inner{
+
         min-height:65px;
+
         padding:8px 12px;
     }
 
     .brand-icon{
+
         width:42px;
         height:42px;
+
         font-size:20px;
     }
 
@@ -885,17 +1525,23 @@ body.customer-logged-in .customer-header{
     .register-btn,
     .customer-logout,
     .customer-wallet{
+
         min-height:38px;
+
         padding:7px 10px;
+
         font-size:12px;
     }
 
     .hero{
+
         min-height:auto;
     }
 
     .hero-inner{
+
         padding:50px 15px;
+
         gap:25px;
     }
 
@@ -917,7 +1563,9 @@ body.customer-logged-in .customer-header{
     }
 
     .trust-inner{
+
         grid-template-columns:1fr;
+
         padding:15px;
     }
 
@@ -939,6 +1587,7 @@ body.customer-logged-in .customer-header{
 
     .footer-grid{
         grid-template-columns:1fr;
+
         gap:20px;
     }
 
@@ -960,53 +1609,54 @@ body.customer-logged-in .customer-header{
     }
 
     .customer-wallet{
-        display:none;
+        display:flex;
+    }
+
+    .wallet-add-btn{
+
+        display:block;
+
+        width:100%;
+
+        margin:5px 0 0;
+
+        font-size:11px;
+    }
+
+    .customer-header{
+
+        flex-wrap:wrap;
     }
 
     .login-btn,
     .register-btn,
     .customer-logout{
+
         padding:6px 9px;
+
         font-size:11px;
     }
 
-}
+    .wallet-modal{
 
+        padding:10px;
+    }
 
-/* =========================================================
-   LOADING
-========================================================= */
+    .wallet-modal-box{
 
-.auth-loading{
-    opacity:.65;
-    pointer-events:none;
-}
+        padding:18px;
+    }
 
+    .wallet-modal-head h2{
 
-/* =========================================================
-   MESSAGE
-========================================================= */
+        font-size:20px;
+    }
 
-#message{
-    position:fixed;
+    .wallet-qr{
 
-    right:20px;
-    bottom:20px;
+        width:210px;
+    }
 
-    z-index:10000;
-
-    display:none;
-
-    max-width:320px;
-
-    padding:12px 16px;
-
-    border-radius:8px;
-
-    background:#111827;
-    color:#fff;
-
-    font-size:14px;
 }
 
 </style>
@@ -1037,7 +1687,6 @@ body.customer-logged-in .customer-header{
     </div>
 
 </div>
-
 
 
 <!-- =======================================================
@@ -1095,11 +1744,12 @@ body.customer-logged-in .customer-header{
         </nav>
 
 
-        <!-- =================================================
-             GUEST BUTTONS
-        ================================================== -->
+        <!-- GUEST BUTTONS -->
 
-        <div class="guest-buttons" id="guestButtons">
+        <div
+            class="guest-buttons"
+            id="guestButtons"
+        >
 
             <a href="/login/" class="login-btn">
                 👤 लॉगिन
@@ -1112,21 +1762,34 @@ body.customer-logged-in .customer-header{
         </div>
 
 
-        <!-- =================================================
-             CUSTOMER HEADER
-             LOGIN झाल्यावर हे दिसेल
-        ================================================== -->
+        <!-- CUSTOMER HEADER -->
 
-        <div class="customer-header" id="customerHeader">
+        <div
+            class="customer-header"
+            id="customerHeader"
+        >
 
-            <div class="customer-wallet"
-                 onclick="scrollToWallet()">
+            <div
+                class="customer-wallet"
+                onclick="scrollToWallet()"
+            >
 
                 💰
+
                 <span id="headerWallet">
                     0
                 </span>
+
                 Points
+
+
+                <button
+                    type="button"
+                    class="wallet-add-btn"
+                    onclick="openWalletModal(event)"
+                >
+                    + Wallet Add
+                </button>
 
             </div>
 
@@ -1134,7 +1797,8 @@ body.customer-logged-in .customer-header{
             <button
                 type="button"
                 class="customer-logout"
-                onclick="logout()">
+                onclick="logout()"
+            >
 
                 Logout
 
@@ -1146,7 +1810,6 @@ body.customer-logged-in .customer-header{
     </div>
 
 </header>
-
 
 
 <!-- =======================================================
@@ -1161,14 +1824,22 @@ body.customer-logged-in .customer-header{
         <div class="hero-content">
 
             <h1>
+
                 सर्व सरकारी सेवा
-                <span>एका ठिकाणी</span>
+
+                <span>
+                    एका ठिकाणी
+                </span>
+
             </h1>
 
+
             <p>
+
                 आपली ONLINE SARKAR द्वारे विविध सरकारी
                 आणि डिजिटल सेवा सोप्या, जलद आणि सुरक्षित
                 पद्धतीने मिळवा.
+
             </p>
 
 
@@ -1176,7 +1847,8 @@ body.customer-logged-in .customer-header{
 
                 <a
                     href="#services"
-                    class="hero-primary">
+                    class="hero-primary"
+                >
 
                     सेवा पहा
 
@@ -1185,7 +1857,8 @@ body.customer-logged-in .customer-header{
 
                 <a
                     href="/register/"
-                    class="hero-secondary">
+                    class="hero-secondary"
+                >
 
                     नवीन नोंदणी
 
@@ -1196,37 +1869,16 @@ body.customer-logged-in .customer-header{
         </div>
 
 
-
         <div class="hero-card">
 
             <h3>
                 ⭐ आमच्या प्रमुख सेवा
             </h3>
 
-            <ul>
+            <ul id="heroServiceList">
 
                 <li>
-                    🪪 आधार संबंधित सेवा
-                </li>
-
-                <li>
-                    💳 PAN Card सेवा
-                </li>
-
-                <li>
-                    🌾 Farmer ID Card
-                </li>
-
-                <li>
-                    🗳️ Voter Card सेवा
-                </li>
-
-                <li>
-                    ❤️ ABHA Card सेवा
-                </li>
-
-                <li>
-                    📄 उत्पन्न प्रमाणपत्र
+                    सेवा Loading...
                 </li>
 
             </ul>
@@ -1239,7 +1891,6 @@ body.customer-logged-in .customer-header{
 </section>
 
 
-
 <!-- =======================================================
      TRUST STRIP
 ======================================================== -->
@@ -1247,7 +1898,6 @@ body.customer-logged-in .customer-header{
 <section class="trust-strip">
 
     <div class="trust-inner">
-
 
         <div class="trust-item">
 
@@ -1292,11 +1942,9 @@ body.customer-logged-in .customer-header{
 
         </div>
 
-
     </div>
 
 </section>
-
 
 
 <!-- =======================================================
@@ -1305,7 +1953,8 @@ body.customer-logged-in .customer-header{
 
 <section
     class="section"
-    id="services">
+    id="services"
+>
 
     <div class="section-inner">
 
@@ -1316,284 +1965,34 @@ body.customer-logged-in .customer-header{
 
 
         <p class="section-subtitle">
-            नागरिकांसाठी उपलब्ध असलेल्या विविध ऑनलाइन
-            आणि सरकारी सेवा येथे सहजपणे वापरता येतील.
+
+            Admin Panel मधून उपलब्ध केलेल्या सेवा
+            येथे आपोआप दिसतील.
+
         </p>
 
 
+        <!-- ===============================================
+             DYNAMIC SERVICES
+        ================================================ -->
 
-        <div class="services-grid">
+        <div
+            class="services-grid"
+            id="servicesGrid"
+        >
 
+            <div class="services-loading">
 
-            <!-- AADHAAR -->
+                ⏳ सेवा Loading होत आहेत...
 
-            <a
-                href="/services/aadhaar/"
-                class="service-card">
-
-                <div class="service-icon">
-                    🪪
-                </div>
-
-                <h3>
-                    Aadhaar
-                </h3>
-
-                <p>
-                    आधार संबंधित ऑनलाइन सेवा
-                </p>
-
-            </a>
-
-
-
-            <!-- PAN -->
-
-            <a
-                href="/services/pan/"
-                class="service-card">
-
-                <div class="service-icon">
-                    💳
-                </div>
-
-                <h3>
-                    PAN Card
-                </h3>
-
-                <p>
-                    PAN Card संबंधित सेवा
-                </p>
-
-            </a>
-
-
-
-            <!-- FARMER -->
-
-            <a
-                href="/services/farmer-id/"
-                class="service-card">
-
-                <div class="service-icon">
-                    🌾
-                </div>
-
-                <h3>
-                    Farmer ID
-                </h3>
-
-                <p>
-                    शेतकरी ओळखपत्र सेवा
-                </p>
-
-            </a>
-
-
-
-            <!-- ABC -->
-
-            <a
-                href="/services/abc-id/"
-                class="service-card">
-
-                <div class="service-icon">
-                    🎓
-                </div>
-
-                <h3>
-                    ABC ID
-                </h3>
-
-                <p>
-                    Academic Bank of Credits ID
-                </p>
-
-            </a>
-
-
-
-            <!-- VOTER -->
-
-            <a
-                href="/services/voter/"
-                class="service-card">
-
-                <div class="service-icon">
-                    🗳️
-                </div>
-
-                <h3>
-                    Voter ID
-                </h3>
-
-                <p>
-                    मतदार ओळखपत्र सेवा
-                </p>
-
-            </a>
-
-
-
-            <!-- NCMC -->
-
-            <a
-                href="/services/ncmc/"
-                class="service-card">
-
-                <div class="service-icon">
-                    💳
-                </div>
-
-                <h3>
-                    NCMC
-                </h3>
-
-                <p>
-                    NCMC कार्ड संबंधित सेवा
-                </p>
-
-            </a>
-
-
-
-            <!-- ABHA -->
-
-            <a
-                href="/services/abha/"
-                class="service-card">
-
-                <div class="service-icon">
-                    ❤️
-                </div>
-
-                <h3>
-                    ABHA Card
-                </h3>
-
-                <p>
-                    आरोग्य ओळखपत्र सेवा
-                </p>
-
-            </a>
-
-
-
-            <!-- MAHA ID -->
-
-            <a
-                href="/services/maha-id/"
-                class="service-card">
-
-                <div class="service-icon">
-                    🪪
-                </div>
-
-                <h3>
-                    Maha ID
-                </h3>
-
-                <p>
-                    महाराष्ट्र संबंधित डिजिटल सेवा
-                </p>
-
-            </a>
-
-
-
-            <!-- INCOME -->
-
-            <a
-                href="/services/incom/"
-                class="service-card">
-
-                <div class="service-icon">
-                    📄
-                </div>
-
-                <h3>
-                    Income Certificate
-                </h3>
-
-                <p>
-                    उत्पन्न प्रमाणपत्र सेवा
-                </p>
-
-            </a>
-
-
-
-            <!-- COMPUTER -->
-
-            <a
-                href="/services/computer%20courses/"
-                class="service-card">
-
-                <div class="service-icon">
-                    💻
-                </div>
-
-                <h3>
-                    Computer Courses
-                </h3>
-
-                <p>
-                    संगणक प्रशिक्षण व कोर्सेस
-                </p>
-
-            </a>
-
-
-
-            <!-- E-SHRAM -->
-
-            <a
-                href="/register/"
-                class="service-card">
-
-                <div class="service-icon">
-                    👷
-                </div>
-
-                <h3>
-                    e-Shram
-                </h3>
-
-                <p>
-                    e-Shram संबंधित सेवा
-                </p>
-
-            </a>
-
-
-
-            <!-- MORE -->
-
-            <a
-                href="#contact"
-                class="service-card">
-
-                <div class="service-icon">
-                    ➕
-                </div>
-
-                <h3>
-                    अधिक सेवा
-                </h3>
-
-                <p>
-                    आणखी सेवांसाठी संपर्क करा
-                </p>
-
-            </a>
-
+            </div>
 
         </div>
+
 
     </div>
 
 </section>
-
 
 
 <!-- =======================================================
@@ -1602,7 +2001,8 @@ body.customer-logged-in .customer-header{
 
 <section
     class="section how-section"
-    id="how">
+    id="how"
+>
 
     <div class="section-inner">
 
@@ -1613,9 +2013,10 @@ body.customer-logged-in .customer-header{
 
 
         <p class="section-subtitle">
-            फक्त काही सोप्या स्टेप्समध्ये आपली ऑनलाइन सेवा पूर्ण करा.
-        </p>
 
+            फक्त काही सोप्या स्टेप्समध्ये आपली ऑनलाइन सेवा पूर्ण करा.
+
+        </p>
 
 
         <div class="steps-grid">
@@ -1632,12 +2033,13 @@ body.customer-logged-in .customer-header{
                 </h3>
 
                 <p>
+
                     आपल्या खात्यामध्ये लॉगिन करा
                     किंवा नवीन खाते तयार करा.
+
                 </p>
 
             </div>
-
 
 
             <div class="step">
@@ -1651,11 +2053,12 @@ body.customer-logged-in .customer-header{
                 </h3>
 
                 <p>
+
                     आवश्यक असलेली सरकारी सेवा निवडा.
+
                 </p>
 
             </div>
-
 
 
             <div class="step">
@@ -1669,11 +2072,12 @@ body.customer-logged-in .customer-header{
                 </h3>
 
                 <p>
+
                     आवश्यक माहिती आणि कागदपत्रे भरा.
+
                 </p>
 
             </div>
-
 
 
             <div class="step">
@@ -1687,8 +2091,10 @@ body.customer-logged-in .customer-header{
                 </h3>
 
                 <p>
+
                     प्रक्रिया पूर्ण झाल्यानंतर
                     आपल्या सेवेशी संबंधित माहिती मिळवा.
+
                 </p>
 
             </div>
@@ -1699,7 +2105,6 @@ body.customer-logged-in .customer-header{
     </div>
 
 </section>
-
 
 
 <!-- =======================================================
@@ -1715,13 +2120,16 @@ body.customer-logged-in .customer-header{
         </h2>
 
         <p>
+
             सरकारी आणि डिजिटल सेवा एका ठिकाणी
             सोप्या पद्धतीने मिळवा.
+
         </p>
 
         <a
             href="/register/"
-            class="cta-button">
+            class="cta-button"
+        >
 
             नोंदणी करा
 
@@ -1732,19 +2140,17 @@ body.customer-logged-in .customer-header{
 </section>
 
 
-
 <!-- =======================================================
      FOOTER
 ======================================================== -->
 
 <footer
     class="footer"
-    id="contact">
+    id="contact"
+>
 
     <div class="footer-grid">
 
-
-        <!-- ABOUT -->
 
         <div>
 
@@ -1753,16 +2159,15 @@ body.customer-logged-in .customer-header{
             </h3>
 
             <p>
+
                 सर्व सरकारी आणि डिजिटल सेवा
                 एका ठिकाणी उपलब्ध करून देण्याचा
                 आमचा प्रयत्न.
+
             </p>
 
         </div>
 
-
-
-        <!-- QUICK LINKS -->
 
         <div>
 
@@ -1793,40 +2198,22 @@ body.customer-logged-in .customer-header{
         </div>
 
 
-
-        <!-- SERVICES -->
-
         <div>
 
             <h3>
                 सेवा
             </h3>
 
-            <a href="/services/aadhaar/">
-                Aadhaar
-            </a>
+            <div id="footerServices">
 
-            <a href="/services/pan/">
-                PAN Card
-            </a>
+                <span style="color:#cbd5e1;">
+                    सेवा Loading...
+                </span>
 
-            <a href="/services/farmer-id/">
-                Farmer ID
-            </a>
-
-            <a href="/services/voter/">
-                Voter ID
-            </a>
-
-            <a href="/services/abha/">
-                ABHA
-            </a>
+            </div>
 
         </div>
 
-
-
-        <!-- CONTACT -->
 
         <div>
 
@@ -1852,7 +2239,6 @@ body.customer-logged-in .customer-header{
     </div>
 
 
-
     <div class="footer-bottom">
 
         © 2026 आपली ONLINE SARKAR.
@@ -1863,6 +2249,224 @@ body.customer-logged-in .customer-header{
 </footer>
 
 
+<!-- =======================================================
+     ADD WALLET MODAL
+======================================================== -->
+
+<div
+    class="wallet-modal"
+    id="walletModal"
+    aria-hidden="true"
+>
+
+    <div class="wallet-modal-box">
+
+
+        <div class="wallet-modal-head">
+
+            <h2>
+                💰 Wallet मध्ये पैसे Add करा
+            </h2>
+
+            <button
+                type="button"
+                class="wallet-close"
+                onclick="closeWalletModal()"
+                aria-label="Close"
+            >
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <div class="wallet-warning">
+
+            <strong>
+                ⚠️ NON-REFUNDABLE PAYMENT
+            </strong>
+
+            <br><br>
+
+            Payment करण्यापूर्वी
+            <strong>Amount आणि QR Code</strong>
+            काळजीपूर्वक तपासा.
+
+            <br>
+
+            Payment झाल्यानंतर रक्कम
+            <strong>Non-Refundable</strong>
+            आहे.
+
+            <br>
+
+            Payment केल्यानंतर योग्य
+            <strong>UTR Number</strong>
+            टाकूनच Request Send करा.
+
+        </div>
+
+
+        <div class="wallet-pay-box">
+
+            <h3>
+                📲 QR Code Scan करून Payment करा
+            </h3>
+
+
+            <a
+                href="/assets/qr/upi-qr.png"
+                target="_blank"
+                class="wallet-qr-link"
+                title="QR Code मोठा पाहण्यासाठी Click करा"
+            >
+
+                <img
+                    src="/assets/qr/upi-qr.png"
+                    alt="UPI Payment QR Code"
+                    class="wallet-qr"
+
+                    onerror="
+                        this.style.display='none';
+                        document.getElementById('qrError').style.display='block';
+                    "
+                >
+
+            </a>
+
+
+            <div
+                id="qrError"
+                style="
+                    display:none;
+                    color:#b91c1c;
+                    padding:15px;
+                    font-weight:700;
+                "
+            >
+
+                ❌ QR Code सापडला नाही.
+
+                <br>
+
+                कृपया Admin कडून QR तपासा.
+
+            </div>
+
+
+            <div class="qr-open-text">
+
+                🔍 QR Code मोठा पाहण्यासाठी QR वर Click करा
+
+            </div>
+
+
+            <div class="wallet-pay-info">
+
+                <strong>
+                    Payment Process:
+                </strong>
+
+                <br>
+
+                1️⃣ Amount ठरवा
+
+                <br>
+
+                2️⃣ QR Code Scan करा
+
+                <br>
+
+                3️⃣ Payment पूर्ण करा
+
+                <br>
+
+                4️⃣ UTR Number घ्या
+
+                <br>
+
+                5️⃣ खाली Amount + UTR भरून
+                <strong>Send Payment Request</strong>
+                करा.
+
+            </div>
+
+        </div>
+
+
+        <form id="walletAddForm">
+
+
+            <div class="wallet-form-group">
+
+                <label for="walletAmount">
+
+                    💵 Payment Amount (₹)
+
+                </label>
+
+                <input
+                    type="number"
+                    id="walletAmount"
+                    name="amount"
+                    min="200"
+                    step="1"
+                    placeholder="उदा. 200"
+                    required
+                >
+
+            </div>
+
+
+            <div class="wallet-form-group">
+
+                <label for="walletUtr">
+
+                    🔢 UTR / Transaction Number
+
+                </label>
+
+                <input
+                    type="text"
+                    id="walletUtr"
+                    name="utr"
+                    minlength="6"
+                    maxlength="50"
+                    placeholder="Payment झाल्यानंतर UTR Number टाका"
+                    autocomplete="off"
+                    required
+                >
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="wallet-submit-btn"
+                id="walletSubmitBtn"
+            >
+
+                📤 Send Payment Request
+
+            </button>
+
+
+            <div
+                class="wallet-status"
+                id="walletStatus"
+            >
+            </div>
+
+
+        </form>
+
+
+    </div>
+
+</div>
+
 
 <!-- =======================================================
      MESSAGE
@@ -1870,11 +2474,6 @@ body.customer-logged-in .customer-header{
 
 <div id="message"></div>
 
-
-
-<!-- =======================================================
-     JAVASCRIPT
-======================================================== -->
 
 <script>
 
@@ -1905,28 +2504,224 @@ function showMessage(text){
 
 
 /* =========================================================
-   LOAD CUSTOMER
-   LOGIN STATUS CHECK
+   OPEN WALLET MODAL
 ========================================================= */
 
-async function loadCustomer(){
+function openWalletModal(event){
+
+    if(event){
+        event.stopPropagation();
+    }
+
+    const modal =
+        document.getElementById("walletModal");
+
+    if(!modal){
+        return;
+    }
+
+    modal.classList.add("show");
+
+    modal.setAttribute(
+        "aria-hidden",
+        "false"
+    );
+
+    const status =
+        document.getElementById("walletStatus");
+
+    if(status){
+
+        status.className =
+            "wallet-status";
+
+        status.textContent = "";
+
+    }
+
+    const amount =
+        document.getElementById("walletAmount");
+
+    if(amount){
+
+        setTimeout(function(){
+
+            amount.focus();
+
+        },100);
+
+    }
+
+}
+
+
+/* =========================================================
+   CLOSE WALLET MODAL
+========================================================= */
+
+function closeWalletModal(){
+
+    const modal =
+        document.getElementById("walletModal");
+
+    if(!modal){
+        return;
+    }
+
+    modal.classList.remove("show");
+
+    modal.setAttribute(
+        "aria-hidden",
+        "true"
+    );
+
+}
+
+
+/* =========================================================
+   WALLET STATUS
+========================================================= */
+
+function showWalletStatus(
+    text,
+    type
+){
+
+    const status =
+        document.getElementById("walletStatus");
+
+    if(!status){
+        return;
+    }
+
+    status.textContent = text;
+
+    status.className =
+        "wallet-status " +
+        (
+            type === "success"
+                ? "success"
+                : "error"
+        );
+
+}
+
+
+/* =========================================================
+   SUBMIT WALLET REQUEST
+========================================================= */
+
+async function submitWalletRequest(event){
+
+    event.preventDefault();
+
+    const amountInput =
+        document.getElementById("walletAmount");
+
+    const utrInput =
+        document.getElementById("walletUtr");
+
+    const submitButton =
+        document.getElementById("walletSubmitBtn");
+
+    if(
+        !amountInput ||
+        !utrInput ||
+        !submitButton
+    ){
+        return;
+    }
+
+    const amount =
+        Number(amountInput.value);
+
+    const utr =
+        String(
+            utrInput.value || ""
+        ).trim();
+
+
+    if(
+        !Number.isInteger(amount) ||
+        amount < 200
+    ){
+
+        showWalletStatus(
+            "❌ किमान ₹200 रक्कम टाका.",
+            "error"
+        );
+
+        amountInput.focus();
+
+        return;
+
+    }
+
+
+    if(
+        utr.length < 6
+    ){
+
+        showWalletStatus(
+            "❌ कृपया योग्य UTR Number टाका.",
+            "error"
+        );
+
+        utrInput.focus();
+
+        return;
+
+    }
+
+
+    submitButton.disabled = true;
+
+    submitButton.textContent =
+        "Request पाठवत आहे...";
+
+
+    showWalletStatus(
+        "⏳ Request पाठवत आहे...",
+        "success"
+    );
+
 
     try{
 
         const response =
-            await fetch("/api/me",{
+            await fetch(
+                "/api/wallet/add-request",
+                {
 
-                method:"GET",
+                    method:"POST",
 
-                credentials:"include",
+                    credentials:"include",
 
-                cache:"no-store",
+                    cache:"no-store",
 
-                headers:{
-                    "Accept":"application/json"
+                    headers:{
+
+                        "Accept":
+                            "application/json",
+
+                        "Content-Type":
+                            "application/json"
+
+                    },
+
+                    body:
+                        JSON.stringify({
+
+                            amount:
+                                amount,
+
+                            utr:
+                                utr
+
+                        })
+
                 }
-
-            });
+            );
 
 
         let data = null;
@@ -1936,22 +2731,160 @@ async function loadCustomer(){
             data =
                 await response.json();
 
-        }catch(error){
+        }
+        catch(error){
 
             data = null;
 
         }
 
 
-        /*
-         * LOGIN SUCCESS
-         */
+        if(
+            !response.ok ||
+            !data ||
+            !data.success
+        ){
+
+            throw new Error(
+
+                data &&
+                (
+                    data.message ||
+                    data.error
+                )
+
+                    ?
+
+                    (
+                        data.message ||
+                        data.error
+                    )
+
+                    :
+
+                    "Wallet request failed."
+
+            );
+
+        }
+
+
+        showWalletStatus(
+
+            data.message ||
+
+            "✅ Payment Request यशस्वीपणे पाठवली आहे. Admin verification नंतर Points जमा होतील.",
+
+            "success"
+
+        );
+
+
+        amountInput.value = "";
+
+        utrInput.value = "";
+
+
+        setTimeout(
+
+            function(){
+
+                closeWalletModal();
+
+            },
+
+            2500
+
+        );
+
+
+    }
+    catch(error){
+
+        console.error(
+            "Wallet request error:",
+            error
+        );
+
+
+        showWalletStatus(
+
+            "❌ " +
+            (
+                error.message ||
+                "Wallet request पाठवताना समस्या आली."
+            ),
+
+            "error"
+
+        );
+
+    }
+    finally{
+
+        submitButton.disabled = false;
+
+        submitButton.textContent =
+            "📤 Send Payment Request";
+
+    }
+
+}
+
+
+/* =========================================================
+   CUSTOMER LOGIN CHECK
+========================================================= */
+
+async function loadCustomer(){
+
+    try{
+
+        const response =
+            await fetch(
+                "/api/me",
+                {
+
+                    method:"GET",
+
+                    credentials:"include",
+
+                    cache:"no-store",
+
+                    headers:{
+                        "Accept":
+                            "application/json"
+                    }
+
+                }
+            );
+
+
+        let data = null;
+
+        try{
+
+            data =
+                await response.json();
+
+        }
+        catch(error){
+
+            data = null;
+
+        }
+
 
         if(
+
             response.ok &&
+
             data &&
+
             data.success &&
+
             data.user
+
         ){
 
             document.body.classList.add(
@@ -1959,11 +2892,8 @@ async function loadCustomer(){
             );
 
 
-            /*
-             * Wallet points
-             */
-
             const points =
+
                 data.user.points ??
                 data.user.wallet ??
                 data.user.walletPoints ??
@@ -1979,14 +2909,12 @@ async function loadCustomer(){
             if(headerWallet){
 
                 headerWallet.textContent =
-                    Number(points).toLocaleString("en-IN");
+
+                    Number(points)
+                    .toLocaleString("en-IN");
 
             }
 
-
-            /*
-             * Customer header show
-             */
 
             const customerHeader =
                 document.getElementById(
@@ -2001,10 +2929,6 @@ async function loadCustomer(){
 
             }
 
-
-            /*
-             * Guest buttons hide
-             */
 
             const guestButtons =
                 document.getElementById(
@@ -2025,10 +2949,6 @@ async function loadCustomer(){
         }
 
 
-        /*
-         * NOT LOGGED IN
-         */
-
         document.body.classList.remove(
             "customer-logged-in"
         );
@@ -2062,51 +2982,438 @@ async function loadCustomer(){
         }
 
 
-    }catch(error){
+    }
+    catch(error){
 
         console.error(
             "Customer check error:",
             error
         );
 
-
-        /*
-         * Error झाल्यास guest mode
-         */
-
         document.body.classList.remove(
             "customer-logged-in"
         );
 
+    }
 
-        const customerHeader =
-            document.getElementById(
-                "customerHeader"
+}
+
+
+/* =========================================================
+   DYNAMIC SERVICES
+========================================================= */
+
+async function loadServices(){
+
+    const grid =
+        document.getElementById(
+            "servicesGrid"
+        );
+
+    const heroList =
+        document.getElementById(
+            "heroServiceList"
+        );
+
+    const footerServices =
+        document.getElementById(
+            "footerServices"
+        );
+
+
+    if(!grid){
+        return;
+    }
+
+
+    try{
+
+        const response =
+            await fetch(
+                "/api/services",
+                {
+
+                    method:"GET",
+
+                    credentials:"include",
+
+                    cache:"no-store",
+
+                    headers:{
+                        "Accept":
+                            "application/json"
+                    }
+
+                }
             );
 
 
-        if(customerHeader){
+        const data =
+            await response.json();
 
-            customerHeader.style.display =
-                "none";
+
+        if(
+            !response.ok ||
+            !data ||
+            !data.success
+        ){
+
+            throw new Error(
+                data?.message ||
+                "Services load failed."
+            );
 
         }
 
 
-        const guestButtons =
-            document.getElementById(
-                "guestButtons"
-            );
+        const services =
+            Array.isArray(data.services)
+                ? data.services
+                : [];
 
 
-        if(guestButtons){
+        grid.innerHTML = "";
 
-            guestButtons.style.display =
-                "flex";
+
+        /* =================================================
+           NO SERVICES
+        ================================================= */
+
+        if(services.length === 0){
+
+            grid.innerHTML = `
+
+                <div class="services-empty">
+
+                    📭 सध्या कोणतीही सेवा उपलब्ध नाही.
+
+                    <br><br>
+
+                    कृपया Admin कडून सेवा Active करा.
+
+                </div>
+
+            `;
+
+            if(heroList){
+
+                heroList.innerHTML = `
+
+                    <li>
+                        सध्या सेवा उपलब्ध नाही
+                    </li>
+
+                `;
+
+            }
+
+            if(footerServices){
+
+                footerServices.innerHTML = `
+
+                    <span style="color:#cbd5e1;">
+                        सध्या सेवा उपलब्ध नाही
+                    </span>
+
+                `;
+
+            }
+
+            return;
 
         }
+
+
+        /* =================================================
+           CUSTOMER SERVICE CARDS
+        ================================================= */
+
+        services.forEach(function(service){
+
+            const card =
+                document.createElement("a");
+
+
+            let page =
+                String(
+                    service.page || ""
+                ).trim();
+
+
+            /*
+             * जर Admin ने Page दिले नसेल
+             * तर internal dynamic service URL तयार होईल.
+             */
+
+            if(!page){
+
+                const key =
+                    String(
+                        service.key || ""
+                    ).trim();
+
+                if(key){
+
+                    page =
+                        "/services/" +
+                        encodeURIComponent(key) +
+                        "/";
+
+                }
+
+            }
+
+
+            if(!page){
+                page = "#";
+            }
+
+
+            card.href = page;
+
+            card.className =
+                "service-card";
+
+
+            const icon =
+                String(
+                    service.icon || "📄"
+                );
+
+
+            const name =
+                String(
+                    service.name || "Service"
+                );
+
+
+            const description =
+                String(
+                    service.description || ""
+                );
+
+
+            const cost =
+                Number(
+                    service.cost || 0
+                );
+
+
+            card.innerHTML = `
+
+                <div class="service-icon">
+
+                    ${escapeHtml(icon)}
+
+                </div>
+
+
+                <h3>
+
+                    ${escapeHtml(name)}
+
+                </h3>
+
+
+                <p>
+
+                    ${escapeHtml(description)}
+
+                </p>
+
+
+                ${
+                    cost > 0
+
+                    ?
+
+                    `
+                    <span class="service-cost">
+
+                        💰 ${cost} Points
+
+                    </span>
+                    `
+
+                    :
+
+                    `
+                    <span class="service-cost">
+
+                        Free / माहिती
+
+                    </span>
+                    `
+                }
+
+            `;
+
+
+            grid.appendChild(card);
+
+        });
+
+
+        /* =================================================
+           HERO SERVICES
+        ================================================= */
+
+        if(heroList){
+
+            heroList.innerHTML = "";
+
+            const heroServices =
+                services.slice(0,6);
+
+
+            heroServices.forEach(
+                function(service){
+
+                    const li =
+                        document.createElement("li");
+
+
+                    li.textContent =
+                        (
+                            service.icon ||
+                            "📄"
+                        ) +
+                        " " +
+                        (
+                            service.name ||
+                            "Service"
+                        );
+
+
+                    heroList.appendChild(li);
+
+                }
+            );
+
+        }
+
+
+        /* =================================================
+           FOOTER SERVICES
+        ================================================= */
+
+        if(footerServices){
+
+            footerServices.innerHTML = "";
+
+
+            services
+                .slice(0,6)
+                .forEach(function(service){
+
+                    const link =
+                        document.createElement("a");
+
+
+                    let page =
+                        String(
+                            service.page || ""
+                        ).trim();
+
+
+                    if(!page){
+
+                        const key =
+                            String(
+                                service.key || ""
+                            ).trim();
+
+
+                        if(key){
+
+                            page =
+                                "/services/" +
+                                encodeURIComponent(key) +
+                                "/";
+
+                        }
+
+                    }
+
+
+                    link.href =
+                        page || "#";
+
+
+                    link.textContent =
+                        service.name ||
+                        "Service";
+
+
+                    footerServices.appendChild(
+                        link
+                    );
+
+                });
+
+        }
+
 
     }
+    catch(error){
+
+        console.error(
+            "Dynamic services error:",
+            error
+        );
+
+
+        grid.innerHTML = `
+
+            <div class="services-empty">
+
+                ❌ सेवा Load करता आली नाही.
+
+                <br><br>
+
+                कृपया Page Refresh करा.
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+/* =========================================================
+   HTML ESCAPE
+========================================================= */
+
+function escapeHtml(value){
+
+    return String(value)
+
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+
+        .replace(
+            /</g,
+            "&lt;"
+        )
+
+        .replace(
+            />/g,
+            "&gt;"
+        )
+
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+
+        .replace(
+            /'/g,
+            "&#039;"
+        );
 
 }
 
@@ -2123,10 +3430,6 @@ async function logout(){
         );
 
 
-    /*
-     * Button disabled
-     */
-
     if(logoutButton){
 
         logoutButton.disabled = true;
@@ -2139,8 +3442,9 @@ async function logout(){
 
     try{
 
-        const response =
-            await fetch("/api/logout",{
+        await fetch(
+            "/api/logout",
+            {
 
                 method:"POST",
 
@@ -2149,33 +3453,34 @@ async function logout(){
                 cache:"no-store",
 
                 headers:{
-                    "Accept":"application/json",
-                    "Content-Type":"application/json"
+
+                    "Accept":
+                        "application/json",
+
+                    "Content-Type":
+                        "application/json"
+
                 },
 
-                body:JSON.stringify({})
+                body:
+                    JSON.stringify({})
 
-            });
+            }
+        );
 
-
-        /*
-         * Local login state remove
-         */
 
         document.body.classList.remove(
             "customer-logged-in"
         );
 
 
-        /*
-         * Login page वर न जाता
-         * थेट HOME page वर
-         */
-
-        window.location.replace("/home/");
+        window.location.replace(
+            "/home/"
+        );
 
 
-    }catch(error){
+    }
+    catch(error){
 
         console.error(
             "Logout error:",
@@ -2183,15 +3488,14 @@ async function logout(){
         );
 
 
-        /*
-         * API error आला तरी home वर पाठवा
-         */
-
         document.body.classList.remove(
             "customer-logged-in"
         );
 
-        window.location.replace("/home/");
+
+        window.location.replace(
+            "/home/"
+        );
 
     }
 
@@ -2204,101 +3508,160 @@ async function logout(){
 
 function scrollToWallet(){
 
-    /*
-     * Dashboard काढले असल्यामुळे
-     * wallet section नसल्यास काहीही करू नका.
-     */
-
-    const wallet =
-        document.getElementById(
-            "walletSection"
-        );
-
-
-    if(wallet){
-
-        wallet.scrollIntoView({
-            behavior:"smooth",
-            block:"center"
-        });
-
-        return;
-
-    }
-
-
-    /*
-     * Wallet section नाही तर message
-     */
-
-    showMessage(
-        "Wallet सध्या उपलब्ध नाही."
-    );
+    openWalletModal();
 
 }
 
 
 /* =========================================================
-   LOGIN REDIRECT CHECK
-========================================================= */
-
-function checkLoginPage(){
-
-    /*
-     * जर login page वरून home वर आले असतील
-     * तर customer status पुन्हा check होईल.
-     */
-
-    loadCustomer();
-
-}
-
-
-/* =========================================================
-   PAGE LOAD
+   DOM CONTENT LOADED
 ========================================================= */
 
 document.addEventListener(
+
     "DOMContentLoaded",
+
     function(){
 
-        checkLoginPage();
+
+        /* ================================================
+           CUSTOMER
+        ================================================ */
+
+        loadCustomer();
+
+
+        /* ================================================
+           DYNAMIC SERVICES
+        ================================================ */
+
+        loadServices();
+
+
+        /* ================================================
+           WALLET FORM
+        ================================================ */
+
+        const walletForm =
+            document.getElementById(
+                "walletAddForm"
+            );
+
+
+        if(walletForm){
+
+            walletForm.addEventListener(
+                "submit",
+                submitWalletRequest
+            );
+
+        }
+
+
+        /* ================================================
+           MODAL BACKGROUND
+        ================================================ */
+
+        const walletModal =
+            document.getElementById(
+                "walletModal"
+            );
+
+
+        if(walletModal){
+
+            walletModal.addEventListener(
+
+                "click",
+
+                function(event){
+
+                    if(
+                        event.target ===
+                        walletModal
+                    ){
+
+                        closeWalletModal();
+
+                    }
+
+                }
+
+            );
+
+        }
+
+
+        /* ================================================
+           ESC
+        ================================================ */
+
+        document.addEventListener(
+
+            "keydown",
+
+            function(event){
+
+                if(
+                    event.key ===
+                    "Escape"
+                ){
+
+                    closeWalletModal();
+
+                }
+
+            }
+
+        );
 
     }
+
 );
 
 
 /* =========================================================
-   PAGE TAB वर परत आल्यावर status check
+   PAGE VISIBILITY
 ========================================================= */
 
 document.addEventListener(
+
     "visibilitychange",
+
     function(){
 
         if(
-            document.visibilityState === "visible"
+            document.visibilityState ===
+            "visible"
         ){
 
             loadCustomer();
 
+            loadServices();
+
         }
 
     }
+
 );
 
 
 /* =========================================================
-   BACK/FORWARD CACHE FIX
+   BACK / FORWARD CACHE
 ========================================================= */
 
 window.addEventListener(
+
     "pageshow",
+
     function(){
 
         loadCustomer();
 
+        loadServices();
+
     }
+
 );
 
 </script>

@@ -11,50 +11,34 @@
     <title>आधार कार्ड सेवा | अपनी ONLINE SARKAR</title>
 
     <meta name="description"
-        content="आधार कार्ड संबंधित विविध ऑनलाइन सेवा - अपनी ONLINE SARKAR">
+        content="आधार कार्ड संबंधित ऑनलाइन सेवा - अपनी ONLINE SARKAR">
 
     <link rel="stylesheet" href="style.css">
 
     <style>
 
         /* =====================================================
-           SERVICE PRICE / POINTS
+           SERVICE PRICE
         ====================================================== */
 
         .service-price {
-
             display: inline-flex;
-
             align-items: center;
-
             justify-content: center;
-
             gap: 6px;
-
             margin-top: 12px;
-
             padding: 7px 14px;
-
             border-radius: 20px;
-
             background: #fff7df;
-
             border: 1px solid #f1d58a;
-
             color: #9a6700;
-
             font-size: 14px;
-
             font-weight: 700;
-
         }
 
         .service-price .points {
-
             color: #d97706;
-
             font-weight: 800;
-
         }
 
 
@@ -63,22 +47,12 @@
         ====================================================== */
 
         .aadhaar-card button {
-
             margin-top: 16px;
-
         }
 
-
-        /* =====================================================
-           BUTTON LOADING
-        ====================================================== */
-
         .aadhaar-card button.loading {
-
             opacity: 0.7;
-
             cursor: wait;
-
         }
 
 
@@ -87,19 +61,13 @@
         ====================================================== */
 
         #serviceMessage {
-
             position: fixed;
-
             top: 20px;
-
             left: 50%;
-
             transform: translateX(-50%);
-
             z-index: 99999;
 
             width: calc(100% - 30px);
-
             max-width: 500px;
 
             display: none;
@@ -109,41 +77,71 @@
             border-radius: 12px;
 
             font-size: 15px;
-
             font-weight: 700;
 
             text-align: center;
 
             box-shadow:
-                0 8px 30px
-                rgba(0,0,0,0.15);
-
+                0 8px 30px rgba(0,0,0,0.15);
         }
+
 
         #serviceMessage.success {
-
             display: block;
-
             background: #e8fff1;
-
             border: 1px solid #83dca4;
-
             color: #137333;
-
         }
+
 
         #serviceMessage.error {
-
             display: block;
-
             background: #fff0f0;
-
             border: 1px solid #f0a0a0;
-
             color: #b42318;
-
         }
 
+
+        /* =====================================================
+           SERVICE GRID
+        ====================================================== */
+
+        .aadhaar-service-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+
+            gap: 18px;
+
+            max-width: 1100px;
+
+            margin: 0 auto;
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ====================================================== */
+
+        @media (max-width: 900px) {
+
+            .aadhaar-service-grid {
+
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+            }
+        }
+
+
+        @media (max-width: 600px) {
+
+            .aadhaar-service-grid {
+
+                grid-template-columns: 1fr;
+            }
+        }
 
     </style>
 
@@ -162,232 +160,27 @@
 
 
     <!-- =====================================================
-         TOP BAR
-    ====================================================== -->
-
-    <div class="topbar">
-
-        <div class="topbar-left">
-
-            <span>
-                📞 +91 98765 43210
-            </span>
-
-            <span>
-                ✉️ support@apanionlinesarkar.in
-            </span>
-
-        </div>
-
-
-        <div class="topbar-right">
-
-            <span>
-                🇮🇳 डिजिटल सेवा केंद्र
-            </span>
-
-            <span>
-                मराठी
-            </span>
-
-            <span>
-                हिंदी
-            </span>
-
-        </div>
-
-    </div>
-
-
-
-    <!-- =====================================================
-         HEADER
-    ====================================================== -->
-
-    <header class="main-header">
-
-
-        <a href="/home/" class="brand">
-
-
-            <div class="logo-circle">
-
-                <img
-                    src="../../assets/logo/apani-online-sarkar-logo.png"
-                    alt="अपनी ONLINE SARKAR Logo"
-                    onerror="this.style.display='none'; this.parentElement.classList.add('logo-fallback');"
-                >
-
-                <span class="logo-fallback-icon">
-                    🏛️
-                </span>
-
-            </div>
-
-
-            <div class="brand-text">
-
-                <h1>
-                    अपनी <span>ONLINE SARKAR</span>
-                </h1>
-
-                <p>
-                    सर्व ऑनलाइन सेवा एकाच ठिकाणी
-                </p>
-
-            </div>
-
-
-        </a>
-
-
-
-        <nav class="navbar">
-
-            <a href="/home/">
-                होम
-            </a>
-
-            <a href="/home/#services">
-                सेवा
-            </a>
-
-            <a href="/home/#about">
-                आमच्याबद्दल
-            </a>
-
-            <a href="/home/#status">
-                अर्ज स्थिती
-            </a>
-
-            <a href="/home/#contact">
-                संपर्क
-            </a>
-
-            <a href="/login/" class="login-button">
-                👤 Login / Register
-            </a>
-
-        </nav>
-
-
-        <button
-            class="menu-button"
-            onclick="toggleMenu()">
-
-            ☰
-
-        </button>
-
-
-    </header>
-
-
-
-    <!-- =====================================================
-         BREADCRUMB
-    ====================================================== -->
-
-    <div class="breadcrumb-section">
-
-        <div class="breadcrumb">
-
-            <a href="/home/">
-                होम
-            </a>
-
-            <span>
-                /
-            </span>
-
-            <span>
-                आधार कार्ड सेवा
-            </span>
-
-        </div>
-
-    </div>
-
-
-
-    <!-- =====================================================
-         PAGE HERO
-    ====================================================== -->
-
-    <section class="page-hero">
-
-
-        <div class="page-hero-content">
-
-
-            <div class="aadhaar-big-icon">
-
-                🪪
-
-            </div>
-
-
-            <div>
-
-                <span class="page-small-title">
-
-                    डिजिटल सेवा
-
-                </span>
-
-
-                <h2>
-
-                    आधार कार्ड सेवा
-
-                </h2>
-
-
-                <p>
-
-                    आधार कार्ड संबंधित उपलब्ध सेवा
-                    निवडा आणि पुढील प्रक्रियेसाठी
-                    अर्ज करा.
-
-                </p>
-
-            </div>
-
-
-        </div>
-
-
-    </section>
-
-
-
-    <!-- =====================================================
          SERVICES
-    ===================================================== -->
+    ====================================================== -->
 
     <main class="services-section">
 
 
         <div class="section-title">
 
-
             <span>
                 Aadhaar Services
             </span>
-
 
             <h2>
                 आधार कार्ड संबंधित सेवा
             </h2>
 
-
             <div class="title-line"></div>
-
 
             <p>
                 तुम्हाला आवश्यक असलेली सेवा निवडा.
             </p>
-
 
         </div>
 
@@ -398,26 +191,22 @@
 
 
             <!-- =================================================
-                 SERVICE 1
+                 01 - नवीन आधार नोंदणी
             ================================================== -->
 
             <div class="aadhaar-card">
-
 
                 <div class="service-number">
                     01
                 </div>
 
-
                 <div class="service-icon">
                     🪪
                 </div>
 
-
                 <h3>
                     नवीन आधार नोंदणी
                 </h3>
-
 
                 <p>
                     नवीन आधार कार्ड नोंदणीसाठी
@@ -425,22 +214,17 @@
                     डिजिटल सहाय्य.
                 </p>
 
-
                 <div class="service-price">
-
                     💰 सेवा शुल्क:
-
                     <span class="points">
-                        2 Points
+                        5 Points
                     </span>
-
                 </div>
-
 
                 <button
                     onclick="applyService(
-                        'aadhaar',
-                        'https://myaadhaar.uidai.gov.in/en_IN',
+                        'aadhaar_new',
+                        null,
                         this
                     )">
 
@@ -449,53 +233,43 @@
 
                 </button>
 
-
             </div>
 
 
 
             <!-- =================================================
-                 SERVICE 2
+                 02 - आधार अपडेट
             ================================================== -->
 
             <div class="aadhaar-card">
-
 
                 <div class="service-number">
                     02
                 </div>
 
-
                 <div class="service-icon">
                     ✏️
                 </div>
 
-
                 <h3>
                     आधार अपडेट
                 </h3>
-
 
                 <p>
                     आधार कार्डमधील उपलब्ध माहिती
                     अपडेट करण्यासाठी सहाय्य.
                 </p>
 
-
                 <div class="service-price">
-
                     💰 सेवा शुल्क:
-
                     <span class="points">
-                        2 Points
+                        5 Points
                     </span>
-
                 </div>
-
 
                 <button
                     onclick="applyService(
-                        'aadhaar',
+                        'aadhaar_update',
                         'https://tathya.uidai.gov.in/access/login?role=resident',
                         this
                     )">
@@ -505,54 +279,44 @@
 
                 </button>
 
-
             </div>
 
 
 
             <!-- =================================================
-                 SERVICE 3
+                 03 - नाव दुरुस्ती
             ================================================== -->
 
             <div class="aadhaar-card">
-
 
                 <div class="service-number">
                     03
                 </div>
 
-
                 <div class="service-icon">
                     👤
                 </div>
 
-
                 <h3>
                     नाव दुरुस्ती
                 </h3>
-
 
                 <p>
                     आधार कार्डवरील नावामध्ये
                     आवश्यक दुरुस्ती करण्यासाठी सहाय्य.
                 </p>
 
-
                 <div class="service-price">
-
                     💰 सेवा शुल्क:
-
                     <span class="points">
-                        2 Points
+                        5 Points
                     </span>
-
                 </div>
-
 
                 <button
                     onclick="applyService(
-                        'aadhaar',
-                        null,
+                        'aadhaar_name',
+                        'https://tathya.uidai.gov.in/access/login?role=resident',
                         this
                     )">
 
@@ -561,54 +325,44 @@
 
                 </button>
 
-
             </div>
 
 
 
             <!-- =================================================
-                 SERVICE 4
+                 04 - जन्मतारीख दुरुस्ती
             ================================================== -->
 
             <div class="aadhaar-card">
-
 
                 <div class="service-number">
                     04
                 </div>
 
-
                 <div class="service-icon">
                     🎂
                 </div>
 
-
                 <h3>
                     जन्मतारीख दुरुस्ती
                 </h3>
-
 
                 <p>
                     आधारमधील जन्मतारीख संबंधित
                     उपलब्ध दुरुस्ती प्रक्रियेचे सहाय्य.
                 </p>
 
-
                 <div class="service-price">
-
                     💰 सेवा शुल्क:
-
                     <span class="points">
-                        2 Points
+                        5 Points
                     </span>
-
                 </div>
-
 
                 <button
                     onclick="applyService(
-                        'aadhaar',
-                        null,
+                        'aadhaar_dob',
+                        'https://tathya.uidai.gov.in/access/login?role=resident',
                         this
                     )">
 
@@ -617,53 +371,43 @@
 
                 </button>
 
-
             </div>
 
 
 
             <!-- =================================================
-                 SERVICE 5
+                 05 - पत्ता अपडेट
             ================================================== -->
 
             <div class="aadhaar-card">
-
 
                 <div class="service-number">
                     05
                 </div>
 
-
                 <div class="service-icon">
                     📍
                 </div>
 
-
                 <h3>
                     पत्ता अपडेट
                 </h3>
-
 
                 <p>
                     आधार कार्डमधील पत्ता अपडेट
                     करण्यासाठी उपलब्ध सहाय्य.
                 </p>
 
-
                 <div class="service-price">
-
                     💰 सेवा शुल्क:
-
                     <span class="points">
-                        2 Points
+                        5 Points
                     </span>
-
                 </div>
-
 
                 <button
                     onclick="applyService(
-                        'aadhaar',
+                        'aadhaar_address',
                         null,
                         this
                     )">
@@ -673,53 +417,43 @@
 
                 </button>
 
-
             </div>
 
 
 
             <!-- =================================================
-                 SERVICE 6
+                 06 - मोबाईल नंबर अपडेट
             ================================================== -->
 
             <div class="aadhaar-card">
-
 
                 <div class="service-number">
                     06
                 </div>
 
-
                 <div class="service-icon">
                     📱
                 </div>
 
-
                 <h3>
                     मोबाईल नंबर अपडेट
                 </h3>
-
 
                 <p>
                     आधारशी संबंधित मोबाईल नंबर
                     सेवेसाठी आवश्यक मार्गदर्शन.
                 </p>
 
-
                 <div class="service-price">
-
                     💰 सेवा शुल्क:
-
                     <span class="points">
-                        2 Points
+                        5 Points
                     </span>
-
                 </div>
-
 
                 <button
                     onclick="applyService(
-                        'aadhaar',
+                        'aadhaar_mobile',
                         'https://myaadhaar.uidai.gov.in/check-aadhaar-validity/en',
                         this
                     )">
@@ -729,53 +463,43 @@
 
                 </button>
 
-
             </div>
 
 
 
             <!-- =================================================
-                 SERVICE 7
+                 07 - आधार डाउनलोड
             ================================================== -->
 
             <div class="aadhaar-card">
-
 
                 <div class="service-number">
                     07
                 </div>
 
-
                 <div class="service-icon">
                     📥
                 </div>
 
-
                 <h3>
                     आधार डाउनलोड
                 </h3>
-
 
                 <p>
                     उपलब्ध अधिकृत प्रक्रियेद्वारे
                     आधार डाउनलोड करण्यासाठी सहाय्य.
                 </p>
 
-
                 <div class="service-price">
-
                     💰 सेवा शुल्क:
-
                     <span class="points">
-                        2 Points
+                        5 Points
                     </span>
-
                 </div>
-
 
                 <button
                     onclick="applyService(
-                        'aadhaar',
+                        'aadhaar_download',
                         'https://myaadhaar.uidai.gov.in/genricDownloadAadhaar/en',
                         this
                     )">
@@ -785,54 +509,44 @@
 
                 </button>
 
-
             </div>
 
 
 
             <!-- =================================================
-                 SERVICE 8
+                 08 - PVC आधार कार्ड
             ================================================== -->
 
             <div class="aadhaar-card">
-
 
                 <div class="service-number">
                     08
                 </div>
 
-
                 <div class="service-icon">
                     💳
                 </div>
 
-
                 <h3>
                     PVC आधार कार्ड
                 </h3>
-
 
                 <p>
                     PVC आधार कार्ड संबंधित
                     उपलब्ध सेवा व सहाय्य.
                 </p>
 
-
                 <div class="service-price">
-
                     💰 सेवा शुल्क:
-
                     <span class="points">
-                        2 Points
+                        5 Points
                     </span>
-
                 </div>
-
 
                 <button
                     onclick="applyService(
-                        'aadhaar',
-                        'https://myaadhaar.uidai.gov.in/checkStatus/en',
+                        'aadhaar_pvc',
+                        'https://tathya.uidai.gov.in/access/login?role=resident',
                         this
                     )">
 
@@ -840,55 +554,45 @@
                     <span>→</span>
 
                 </button>
-
 
             </div>
 
 
 
             <!-- =================================================
-                 SERVICE 9
+                 09 - आधार प्रिंट
             ================================================== -->
 
             <div class="aadhaar-card">
-
 
                 <div class="service-number">
                     09
                 </div>
 
-
                 <div class="service-icon">
                     🖨️
                 </div>
 
-
                 <h3>
                     आधार प्रिंट
                 </h3>
-
 
                 <p>
                     आधारची प्रत / प्रिंट संबंधित
                     डिजिटल सहाय्य.
                 </p>
 
-
                 <div class="service-price">
-
                     💰 सेवा शुल्क:
-
                     <span class="points">
-                        2 Points
+                        5 Points
                     </span>
-
                 </div>
-
 
                 <button
                     onclick="applyService(
-                        'aadhaar',
-                        null,
+                        'aadhaar_print',
+                        'https://myaadhaar.uidai.gov.in/genricDownloadAadhaar/en',
                         this
                     )">
 
@@ -897,204 +601,25 @@
 
                 </button>
 
-
             </div>
 
 
-
         </div>
-
 
     </main>
 
 
 
     <!-- =====================================================
-         INFORMATION SECTION
-    ===================================================== -->
-
-    <section class="info-section">
-
-
-        <div class="info-container">
-
-
-            <div class="info-icon">
-                ℹ️
-            </div>
-
-
-            <div>
-
-                <h3>
-                    महत्त्वाची सूचना
-                </h3>
-
-
-                <p>
-
-                    आधारशी संबंधित सेवा उपलब्ध
-                    अधिकृत नियम व प्रक्रियेनुसार
-                    केल्या जातील. आवश्यक कागदपत्रे
-                    आणि प्रत्यक्ष पडताळणीची आवश्यकता
-                    सेवेनुसार बदलू शकते.
-
-                </p>
-
-            </div>
-
-
-        </div>
-
-
-    </section>
-
-
-
-    <!-- =====================================================
-         FOOTER
-    ===================================================== -->
-
-    <footer>
-
-
-        <div class="footer-container">
-
-
-            <div class="footer-brand-column">
-
-
-                <div class="footer-brand">
-
-
-                    <div class="footer-logo">
-
-                        <img
-                            src="../../assets/logo/apani-online-sarkar-logo.png"
-                            alt="अपनी ONLINE SARKAR Logo">
-
-                    </div>
-
-
-                    <h3>
-                        अपनी ONLINE SARKAR
-                    </h3>
-
-
-                </div>
-
-
-                <p>
-
-                    विविध ऑनलाइन सेवांसाठी
-                    अर्ज व डिजिटल सहाय्य.
-
-                </p>
-
-
-            </div>
-
-
-
-            <div class="footer-column">
-
-                <h3>
-                    Quick Links
-                </h3>
-
-                <a href="/home/">
-                    होम
-                </a>
-
-                <a href="/home/#services">
-                    सेवा
-                </a>
-
-                <a href="/home/#status">
-                    अर्ज स्थिती
-                </a>
-
-            </div>
-
-
-
-            <div class="footer-column">
-
-                <h3>
-                    सेवा
-                </h3>
-
-                <a href="/services/aadhaar/">
-                    Aadhaar
-                </a>
-
-                <a href="#">
-                    PAN Card
-                </a>
-
-                <a href="#">
-                    Farmer ID
-                </a>
-
-            </div>
-
-
-
-            <div class="footer-column">
-
-                <h3>
-                    संपर्क
-                </h3>
-
-                <p>
-                    📞 +91 98765 43210
-                </p>
-
-                <p>
-                    ✉️ support@apanionlinesarkar.in
-                </p>
-
-            </div>
-
-
-        </div>
-
-
-
-        <div class="footer-bottom">
-
-            © 2026 अपनी ONLINE SARKAR.
-            All Rights Reserved.
-
-            <br>
-
-            <strong>
-                सूचना:
-            </strong>
-
-            अपनी ONLINE SARKAR ही स्वतंत्र
-            खाजगी ऑनलाइन सेवा आहे.
-            ही भारत सरकारची अधिकृत वेबसाइट नाही.
-
-        </div>
-
-
-    </footer>
-
-
-
-    <!-- =====================================================
          MAIN SCRIPT
-    ===================================================== -->
-
-    <script src="script.js"></script>
-
+    ====================================================== -->
 
     <script>
 
-        // =====================================================
-        // SHOW MESSAGE
-        // =====================================================
+
+        /* =====================================================
+           SHOW MESSAGE
+        ====================================================== */
 
         function showServiceMessage(
             message,
@@ -1115,6 +640,7 @@
             box.style.display =
                 "block";
 
+
             setTimeout(
                 () => {
 
@@ -1124,25 +650,18 @@
                 },
                 4000
             );
-
         }
 
 
 
-        // =====================================================
-        // APPLY SERVICE
-        // =====================================================
-        //
-        // FLOW:
-        //
-        // 1. Button click
-        // 2. /api/service/use API
-        // 3. Server wallet check
-        // 4. 2 Points deduction
-        // 5. Transaction history entry
-        // 6. Success असल्यास website open
-        //
-        // =====================================================
+        /* =====================================================
+           APPLY SERVICE
+
+           प्रत्येक Service = 5 POINTS
+
+           LINK CLICK केल्यावर नवीन tab लगेच तयार होईल.
+           त्यानंतर wallet/payment API तपासली जाईल.
+        ====================================================== */
 
         async function applyService(
             serviceKey,
@@ -1150,9 +669,10 @@
             button
         ) {
 
-            // -------------------------------------------------
-            // PREVENT DOUBLE CLICK
-            // -------------------------------------------------
+
+            /* =================================================
+               PREVENT DOUBLE CLICK
+            ================================================= */
 
             if (
                 button &&
@@ -1160,7 +680,6 @@
             ) {
 
                 return;
-
             }
 
 
@@ -1178,21 +697,19 @@
 
                 button.innerHTML =
                     "⏳ तपासत आहे...";
-
             }
 
 
 
-            // -------------------------------------------------
-            // OPEN BLANK WINDOW FIRST
-            // -------------------------------------------------
-            //
-            // Browser popup blocker टाळण्यासाठी
-            // click च्या वेळी blank tab तयार केली जाते.
-            //
-            // -------------------------------------------------
+            /* =================================================
+               OPEN LINK IMMEDIATELY
+
+               Browser popup blocker टाळण्यासाठी
+               click च्या वेळीच blank tab उघडतो.
+            ================================================= */
 
             let newWindow = null;
+
 
             if (serviceUrl) {
 
@@ -1205,36 +722,30 @@
                         );
 
                 }
-
                 catch (error) {
 
-                    newWindow =
-                        null;
-
+                    newWindow = null;
                 }
-
             }
 
 
 
             try {
 
-                // -------------------------------------------------
-                // SERVER PAYMENT API
-                // -------------------------------------------------
+
+                /* =================================================
+                   WALLET / SERVICE PAYMENT API
+                ================================================= */
 
                 const response =
                     await fetch(
                         "/api/service/use",
                         {
-
                             method: "POST",
 
                             headers: {
-
                                 "Content-Type":
                                     "application/json"
-
                             },
 
                             credentials:
@@ -1244,19 +755,22 @@
                                 JSON.stringify({
 
                                     service:
-                                        serviceKey
+                                        serviceKey,
 
+                                    points:
+                                        5
                                 })
-
                         }
                     );
 
 
-                // -------------------------------------------------
-                // RESPONSE
-                // -------------------------------------------------
+
+                /* =================================================
+                   READ RESPONSE
+                ================================================= */
 
                 let data;
+
 
                 try {
 
@@ -1264,7 +778,6 @@
                         await response.json();
 
                 }
-
                 catch (jsonError) {
 
                     data = {
@@ -1273,23 +786,24 @@
 
                         message:
                             "Server कडून योग्य response मिळाला नाही."
-
                     };
-
                 }
 
 
 
-                // -------------------------------------------------
-                // PAYMENT FAILED
-                // -------------------------------------------------
+                /* =================================================
+                   PAYMENT FAILED
+                ================================================= */
 
                 if (
                     !response.ok ||
                     !data.success
                 ) {
 
-                    // Blank window बंद करा
+
+                    /* -----------------------------------------
+                       CLOSE BLANK WINDOW
+                    ----------------------------------------- */
 
                     if (
                         newWindow &&
@@ -1297,13 +811,13 @@
                     ) {
 
                         newWindow.close();
-
                     }
 
 
-                    // ------------------------------------------------
-                    // LOGIN REQUIRED
-                    // ------------------------------------------------
+
+                    /* -----------------------------------------
+                       LOGIN REQUIRED
+                    ----------------------------------------- */
 
                     if (
                         data.loginRequired
@@ -1313,6 +827,7 @@
                             "कृपया आधी Login करा.",
                             "error"
                         );
+
 
                         setTimeout(
                             () => {
@@ -1325,13 +840,13 @@
                         );
 
                         return;
-
                     }
 
 
-                    // ------------------------------------------------
-                    // INSUFFICIENT WALLET
-                    // ------------------------------------------------
+
+                    /* -----------------------------------------
+                       INSUFFICIENT WALLET
+                    ----------------------------------------- */
 
                     if (
                         data.error ===
@@ -1340,25 +855,29 @@
 
                         showServiceMessage(
 
-                            `❌ Wallet मध्ये पुरेसे Points नाहीत. आवश्यक: ${data.required} Points | उपलब्ध: ${data.wallet} Points`,
+                            `❌ Wallet मध्ये पुरेसे Points नाहीत.
+                            आवश्यक: 5 Points |
+                            उपलब्ध: ${data.wallet || 0} Points`,
 
                             "error"
-
                         );
+
 
                         setTimeout(
                             () => {
 
                                 const go =
                                     confirm(
-                                        "Wallet मध्ये Points कमी आहेत.\n\nAdd Money करण्यासाठी Dashboard उघडायचा आहे का?"
+
+                                        "Wallet मध्ये Points कमी आहेत.\n\n" +
+                                        "Add Money करण्यासाठी Dashboard उघडायचा आहे का?"
                                     );
+
 
                                 if (go) {
 
                                     window.location.href =
                                         "/dashboard/";
-
                                 }
 
                             },
@@ -1366,13 +885,13 @@
                         );
 
                         return;
-
                     }
 
 
-                    // ------------------------------------------------
-                    // OTHER ERROR
-                    // ------------------------------------------------
+
+                    /* -----------------------------------------
+                       OTHER ERROR
+                    ----------------------------------------- */
 
                     showServiceMessage(
 
@@ -1380,47 +899,47 @@
                         "Service वापरता आली नाही.",
 
                         "error"
-
                     );
 
                     return;
-
                 }
 
 
 
-                // -------------------------------------------------
-                // PAYMENT SUCCESS
-                // -------------------------------------------------
+                /* =================================================
+                   PAYMENT SUCCESS
+                ================================================= */
 
                 showServiceMessage(
 
-                    `✅ ${data.serviceName} साठी ${data.deducted} Points कट झाले. उर्वरित Wallet: ${data.wallet} Points`,
+                    `✅ ${data.serviceName || "Service"} साठी 5 Points कट झाले. उर्वरित Wallet: ${data.wallet} Points`,
 
                     "success"
-
                 );
 
 
 
-                // -------------------------------------------------
-                // UPDATE BUTTON
-                // -------------------------------------------------
+                /* =================================================
+                   BUTTON SUCCESS
+                ================================================= */
 
                 if (button) {
 
                     button.innerHTML =
                         "✅ Payment झाले";
-
                 }
 
 
 
-                // -------------------------------------------------
-                // OPEN SERVICE WEBSITE
-                // -------------------------------------------------
+                /* =================================================
+                   OPEN UIDAI SERVICE
+
+                   Payment successful झाल्यावर
+                   आधी तयार केलेल्या tab मध्ये link उघडतो.
+                ================================================= */
 
                 if (serviceUrl) {
+
 
                     if (
                         newWindow &&
@@ -1431,47 +950,44 @@
                             serviceUrl;
 
                     }
-
                     else {
 
                         window.open(
                             serviceUrl,
                             "_blank"
                         );
-
                     }
 
                 }
-
                 else {
 
-                    // ------------------------------------------------
-                    // सध्या या service साठी external URL नाही
-                    // ------------------------------------------------
+
+                    /* =================================================
+                       LINK AVAILABLE नाही
+                    ================================================= */
 
                     setTimeout(
                         () => {
 
                             alert(
 
-                                "✅ अर्जाची Service Payment यशस्वी झाली.\n\n" +
+                                "✅ Service Payment यशस्वी झाली.\n\n" +
 
-                                `${data.deducted} Points Wallet मधून कट झाले.\n\n` +
+                                "5 Points Wallet मधून कट झाले.\n\n" +
 
-                                "ही सेवा पुढील प्रक्रियेसाठी लवकरच उपलब्ध केली जाईल."
-
+                                "या सेवेसाठी सध्या External Link उपलब्ध नाही."
                             );
 
                         },
                         300
                     );
-
                 }
 
 
-            }
 
+            }
             catch (error) {
+
 
                 console.error(
                     "SERVICE PAYMENT ERROR:",
@@ -1479,7 +995,9 @@
                 );
 
 
-                // Blank window बंद करा
+                /* =================================================
+                   CLOSE BLANK WINDOW
+                ================================================= */
 
                 if (
                     newWindow &&
@@ -1487,7 +1005,6 @@
                 ) {
 
                     newWindow.close();
-
                 }
 
 
@@ -1496,17 +1013,18 @@
                     "❌ Server शी संपर्क होऊ शकला नाही. कृपया पुन्हा प्रयत्न करा.",
 
                     "error"
-
                 );
 
             }
 
 
+
             finally {
 
-                // -------------------------------------------------
-                // BUTTON RESET
-                // -------------------------------------------------
+
+                /* =================================================
+                   RESET BUTTON
+                ================================================= */
 
                 if (button) {
 
@@ -1517,8 +1035,6 @@
                         "loading"
                     );
 
-
-                    // 3 सेकंदाने original button
 
                     setTimeout(
                         () => {
@@ -1531,41 +1047,13 @@
                                 button.innerHTML =
                                     button.dataset.originalText ||
                                     "अर्ज करा →";
-
                             }
 
                         },
                         3000
                     );
-
                 }
-
             }
-
-        }
-
-
-
-        // =====================================================
-        // MOBILE MENU
-        // =====================================================
-
-        function toggleMenu() {
-
-            const navbar =
-                document.querySelector(
-                    ".navbar"
-                );
-
-            if (!navbar) {
-
-                return;
-
-            }
-
-            navbar.classList.toggle(
-                "active"
-            );
 
         }
 
