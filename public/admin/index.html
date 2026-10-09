@@ -1,2933 +1,1035 @@
+
 <!DOCTYPE html>
 <html lang="mr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APANI ONLINE SARKAR - Admin Panel</title>
 
-<title>APANI SARKAR - Admin Panel</title>
-
-<style>
-*{
-    box-sizing:border-box;
-}
-
-body{
-    margin:0;
-    font-family:Arial,"Noto Sans Devanagari",sans-serif;
-    background:#f3f6fa;
-    color:#222;
-}
-
-button,
-input,
-select,
-textarea{
-    font-family:inherit;
-}
-
-.login{
-    min-height:100vh;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    background:linear-gradient(135deg,#0d47a1,#1976d2);
-}
-
-.login-box{
-    width:390px;
-    max-width:94%;
-    background:white;
-    padding:30px;
-    border-radius:18px;
-    box-shadow:0 20px 50px rgba(0,0,0,.25);
-}
-
-.login-box h1{
-    margin:0;
-    text-align:center;
-    color:#0d47a1;
-}
-
-.login-box p{
-    text-align:center;
-    color:#777;
-}
-
-.input,
-.form-control{
-    width:100%;
-    padding:12px;
-    border:1px solid #d7dce2;
-    border-radius:8px;
-    outline:none;
-    font-size:14px;
-}
-
-.input:focus,
-.form-control:focus{
-    border-color:#1976d2;
-}
-
-.btn{
-    border:0;
-    border-radius:8px;
-    padding:10px 15px;
-    cursor:pointer;
-    font-weight:bold;
-}
-
-.btn-primary{background:#1976d2;color:white;}
-.btn-success{background:#2e7d32;color:white;}
-.btn-danger{background:#d32f2f;color:white;}
-.btn-warning{background:#f9a825;color:#111;}
-.btn-info{background:#0288d1;color:white;}
-.btn-dark{background:#263238;color:white;}
-.btn-light{background:#eceff1;color:#222;}
-
-.btn:hover{
-    opacity:.85;
-}
-
-#adminPage{
-    display:none;
-}
-
-.header{
-    background:#0d47a1;
-    color:white;
-    padding:14px 22px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    position:sticky;
-    top:0;
-    z-index:100;
-}
-
-.header h2{
-    margin:0;
-    font-size:21px;
-}
-
-.header-right{
-    display:flex;
-    align-items:center;
-    gap:10px;
-}
-
-.container{
-    width:96%;
-    max-width:1500px;
-    margin:20px auto;
-}
-
-.menu{
-    display:flex;
-    gap:10px;
-    flex-wrap:wrap;
-    margin-bottom:20px;
-}
-
-.menu button{
-    border:0;
-    background:white;
-    padding:12px 16px;
-    border-radius:9px;
-    cursor:pointer;
-    box-shadow:0 2px 8px rgba(0,0,0,.08);
-    font-weight:bold;
-}
-
-.menu button.active{
-    background:#1976d2;
-    color:white;
-}
-
-.stats{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:15px;
-    margin-bottom:20px;
-}
-
-.stat{
-    background:white;
-    padding:20px;
-    border-radius:12px;
-    box-shadow:0 2px 8px rgba(0,0,0,.07);
-}
-
-.stat small{
-    color:#777;
-}
-
-.stat h2{
-    margin:8px 0 0;
-    color:#0d47a1;
-}
-
-.section{
-    display:none;
-    background:white;
-    padding:20px;
-    border-radius:12px;
-    box-shadow:0 2px 8px rgba(0,0,0,.07);
-    margin-bottom:20px;
-}
-
-.section.active{
-    display:block;
-}
-
-.section-head{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:10px;
-    flex-wrap:wrap;
-    margin-bottom:18px;
-}
-
-.section-head h2{
-    margin:0;
-    color:#0d47a1;
-}
-
-.form-grid{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:15px;
-}
-
-.form-group{
-    display:flex;
-    flex-direction:column;
-    gap:6px;
-}
-
-.form-group label{
-    font-weight:bold;
-    font-size:14px;
-}
-
-.full{
-    grid-column:1/-1;
-}
-
-textarea{
-    min-height:90px;
-    resize:vertical;
-}
-
-.form-actions{
-    display:flex;
-    gap:10px;
-    margin-top:15px;
-}
-
-.service-form{
-    background:#f7f9fc;
-    padding:20px;
-    border-radius:12px;
-    margin-bottom:25px;
-}
-
-.search{
-    width:300px;
-    max-width:100%;
-    padding:11px;
-    border:1px solid #ddd;
-    border-radius:8px;
-}
-
-.table-wrap{
-    overflow-x:auto;
-}
-
-table{
-    width:100%;
-    border-collapse:collapse;
-    min-width:850px;
-}
-
-th{
-    background:#0d47a1;
-    color:white;
-    padding:11px;
-    text-align:left;
-}
-
-td{
-    padding:11px;
-    border-bottom:1px solid #eee;
-}
-
-tr:hover{
-    background:#f8fbff;
-}
-
-.badge{
-    display:inline-block;
-    padding:5px 9px;
-    border-radius:20px;
-    font-size:12px;
-    font-weight:bold;
-}
-
-.active-badge{
-    background:#d9f6df;
-    color:#16742b;
-}
-
-.inactive-badge{
-    background:#fde0e0;
-    color:#a00000;
-}
-
-.pending-badge{
-    background:#fff0c4;
-    color:#795b00;
-}
-
-.processing-badge{
-    background:#d9ebff;
-    color:#07589e;
-}
-
-.completed-badge{
-    background:#d9f6df;
-    color:#16742b;
-}
-
-.rejected-badge{
-    background:#fde0e0;
-    color:#a00000;
-}
-
-.actions{
-    display:flex;
-    flex-wrap:wrap;
-    gap:5px;
-}
-
-.actions button{
-    padding:7px 9px;
-    font-size:12px;
-}
-
-.toast{
-    position:fixed;
-    right:20px;
-    bottom:20px;
-    background:#222;
-    color:white;
-    padding:14px 18px;
-    border-radius:9px;
-    display:none;
-    z-index:9999;
-}
-
-.toast.show{
-    display:block;
-}
-
-.toast.success{
-    background:#2e7d32;
-}
-
-.toast.error{
-    background:#c62828;
-}
-
-@media(max-width:900px){
-
-    .stats{
-        grid-template-columns:repeat(2,1fr);
+  <style>
+    * {
+      box-sizing: border-box;
     }
 
-    .form-grid{
-        grid-template-columns:1fr;
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #172033;
     }
 
-    .full{
-        grid-column:auto;
-    }
-}
-
-@media(max-width:600px){
-
-    .header{
-        flex-direction:column;
-        align-items:flex-start;
-        gap:10px;
+    button, input, select, textarea {
+      font: inherit;
     }
 
-    .stats{
-        grid-template-columns:1fr;
+    button {
+      cursor: pointer;
+      border: 0;
+      border-radius: 6px;
+      padding: 9px 12px;
+      color: white;
+      background: #2563eb;
     }
 
-    .menu{
-        display:grid;
-        grid-template-columns:1fr 1fr;
+    button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
     }
 
-    .section{
-        padding:14px;
+    .hidden {
+      display: none !important;
     }
-}
-</style>
+
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 390px;
+      background: white;
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 8px 30px #00000012;
+    }
+
+    .login-card h1 {
+      font-size: 23px;
+      text-align: center;
+      color: #1d4ed8;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px;
+      margin: 6px 0 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: white;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .primary {
+      background: #2563eb;
+    }
+
+    .success {
+      background: #15803d;
+    }
+
+    .danger {
+      background: #dc2626;
+    }
+
+    .warning {
+      background: #d97706;
+    }
+
+    .secondary {
+      background: #475569;
+    }
+
+    .login-card button {
+      width: 100%;
+    }
+
+    .error {
+      color: #dc2626;
+      font-size: 13px;
+      margin-top: 12px;
+    }
+
+    .topbar {
+      background: #0f172a;
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .topbar h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .layout {
+      display: flex;
+      min-height: calc(100vh - 60px);
+    }
+
+    .sidebar {
+      width: 230px;
+      background: #1e293b;
+      padding: 15px;
+      flex-shrink: 0;
+    }
+
+    .nav-button {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      padding: 12px;
+      margin-bottom: 5px;
+      border-radius: 7px;
+    }
+
+    .nav-button:hover,
+    .nav-button.active {
+      background: #334155;
+    }
+
+    .main {
+      padding: 22px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(150px, 1fr));
+      gap: 15px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card, .panel {
+      background: white;
+      border-radius: 10px;
+      padding: 18px;
+      box-shadow: 0 2px 10px #00000008;
+    }
+
+    .stat-card p {
+      color: #64748b;
+      margin: 0 0 8px;
+      font-size: 13px;
+    }
+
+    .stat-card h3 {
+      margin: 0;
+      font-size: 26px;
+    }
+
+    .panel {
+      margin-bottom: 20px;
+    }
+
+    .panel h3 {
+      margin-top: 0;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 650px;
+    }
+
+    th, td {
+      padding: 11px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 13px;
+    }
+
+    th {
+      background: #f8fafc;
+    }
+
+    td button {
+      margin: 2px;
+      font-size: 12px;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 20px;
+      background: #e2e8f0;
+      font-size: 12px;
+    }
+
+    .status.active {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .status.pending {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .message {
+      margin-bottom: 15px;
+      padding: 11px;
+      border-radius: 6px;
+      display: none;
+    }
+
+    .message.show {
+      display: block;
+    }
+
+    .message.ok {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .message.bad {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .form-grid .full {
+      grid-column: 1 / -1;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .muted {
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+      .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .layout {
+        display: block;
+      }
+
+      .sidebar {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px;
+      }
+
+      .nav-button {
+        margin: 0;
+      }
+
+      .main {
+        padding: 14px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .stat-card {
+        padding: 12px;
+      }
+
+      .stat-card h3 {
+        font-size: 21px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid .full {
+        grid-column: auto;
+      }
+    }
+  </style>
 </head>
 
 <body>
+  <section id="loginScreen" class="login-wrapper">
+    <div class="login-card">
+      <h1>APANI ONLINE SARKAR</h1>
+      <p style="text-align:center">Admin Login Panel</p>
 
-<!-- ==============================
-     LOGIN
-================================ -->
+      <form id="loginForm">
+        <label for="username">Admin Username</label>
+        <input id="username" name="username" autocomplete="username"
+               required placeholder="Admin username">
 
-<div id="loginPage" class="login">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password"
+               autocomplete="current-password" required
+               placeholder="Admin password">
 
-    <div class="login-box">
-
-        <h1>APANI SARKAR</h1>
-
-        <p>Admin Panel Login</p>
-
-        <input
-            id="username"
-            class="input"
-            type="text"
-            placeholder="Admin Username"
-        >
-
-        <br><br>
-
-        <input
-            id="password"
-            class="input"
-            type="password"
-            placeholder="Password"
-        >
-
-        <br><br>
-
-        <button
-            class="btn btn-primary"
-            style="width:100%;"
-            onclick="login()"
-        >
-            LOGIN
+        <button type="submit" class="primary" id="loginButton">
+          Login
         </button>
+      </form>
 
+      <div id="loginError" class="error"></div>
     </div>
-
-</div>
-
-
-<!-- ==============================
-     ADMIN PAGE
-================================ -->
-
-<div id="adminPage">
-
-<header class="header">
-
-    <h2>APANI SARKAR - ADMIN</h2>
-
-    <div class="header-right">
-
-        <span id="adminName">
-            Admin
-        </span>
-
-        <button
-            class="btn btn-danger"
-            onclick="logout()"
-        >
-            Logout
-        </button>
-
-    </div>
-
-</header>
-
-
-<div class="container">
-
-
-<!-- ==============================
-     MENU
-================================ -->
-
-<div class="menu">
-
-    <button
-        class="active"
-        onclick="openSection('dashboard',this)"
-    >
-        🏠 Dashboard
-    </button>
-
-    <button
-        onclick="openSection('newUsers',this)"
-    >
-        👤 New Users
-    </button>
-
-    <button
-        onclick="openSection('recharge',this)"
-    >
-        💰 Recharge
-    </button>
-
-    <button
-        onclick="openSection('requests',this)"
-    >
-        📋 Service Requests
-    </button>
-
-    <button
-        onclick="openSection('customers',this)"
-    >
-        👥 Customers
-    </button>
-
-    <button
-        onclick="openSection('services',this)"
-    >
-        ⚙️ Services
-    </button>
-
-</div>
-
-
-<!-- ==============================
-     STATS
-================================ -->
-
-<div class="stats">
-
-    <div class="stat">
-        <small>Total Customers</small>
-        <h2 id="totalCustomers">0</h2>
-    </div>
-
-    <div class="stat">
-        <small>Pending Recharge</small>
-        <h2 id="pendingRecharge">0</h2>
-    </div>
-
-    <div class="stat">
-        <small>Pending Services</small>
-        <h2 id="pendingServices">0</h2>
-    </div>
-
-    <div class="stat">
-        <small>Total Services</small>
-        <h2 id="totalServices">0</h2>
-    </div>
-
-</div>
-
-
-<!-- ==============================
-     DASHBOARD
-================================ -->
-
-<section
-    id="dashboard"
-    class="section active"
->
-
-    <div class="section-head">
-
-        <h2>🏠 Dashboard</h2>
-
-        <button
-            class="btn btn-info"
-            onclick="refreshAll()"
-        >
-            🔄 Refresh
-        </button>
-
-    </div>
-
-    <p>
-        APANI SARKAR Admin Panel मध्ये आपले स्वागत आहे.
-    </p>
-
-    <p>
-        येथे Customer, Recharge, Service Requests
-        आणि Services manage करू शकता.
-    </p>
-
-</section>
-
-
-<!-- ==============================
-     NEW USERS
-================================ -->
-
-<section
-    id="newUsers"
-    class="section"
->
-
-    <div class="section-head">
-
-        <h2>👤 New User Requests</h2>
-
-        <button
-            class="btn btn-info"
-            onclick="loadNewUsers()"
-        >
-            Refresh
-        </button>
-
-    </div>
-
-    <div class="table-wrap">
-
-        <table>
-
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Mobile</th>
-                    <th>Date</th>
-                    <th>Status</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
-
-            <tbody id="newUsersTable">
-
-                <tr>
-                    <td colspan="5">
-                        Loading...
-                    </td>
-                </tr>
-
-            </tbody>
-
-        </table>
-
-    </div>
-
-</section>
-
-
-<!-- ==============================
-     RECHARGE
-================================ -->
-
-<section
-    id="recharge"
-    class="section"
->
-
-    <div class="section-head">
-
-        <h2>💰 Recharge Requests</h2>
-
-        <button
-            class="btn btn-info"
-            onclick="loadRecharge()"
-        >
-            Refresh
-        </button>
-
-    </div>
-
-    <div class="table-wrap">
-
-        <table>
-
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Customer</th>
-                    <th>Amount</th>
-                    <th>UTR</th>
-                    <th>Date</th>
-                    <th>Status</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
-
-            <tbody id="rechargeTable">
-
-                <tr>
-                    <td colspan="7">
-                        Loading...
-                    </td>
-                </tr>
-
-            </tbody>
-
-        </table>
-
-    </div>
-
-</section>
-
-
-<!-- ==============================
-     SERVICE REQUESTS
-================================ -->
-
-<section
-    id="requests"
-    class="section"
->
-
-    <div class="section-head">
-
-        <h2>📋 Service Requests</h2>
-
-        <button
-            class="btn btn-info"
-            onclick="loadRequests()"
-        >
-            Refresh
-        </button>
-
-    </div>
-
-    <div class="table-wrap">
-
-        <table>
-
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Customer</th>
-                    <th>Service</th>
-                    <th>Points</th>
-                    <th>Date</th>
-                    <th>Status</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
-
-            <tbody id="requestsTable">
-
-                <tr>
-                    <td colspan="7">
-                        Loading...
-                    </td>
-                </tr>
-
-            </tbody>
-
-        </table>
-
-    </div>
-
-</section>
-
-
-<!-- ==============================
-     CUSTOMERS
-================================ -->
-
-<section
-    id="customers"
-    class="section"
->
-
-    <div class="section-head">
-
-        <h2>👥 Customers</h2>
-
-        <input
-            id="customerSearch"
-            class="search"
-            placeholder="Search Mobile..."
-            oninput="filterCustomers()"
-        >
-
-    </div>
-
-    <div class="table-wrap">
-
-        <table>
-
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Mobile</th>
-                    <th>Wallet</th>
-                    <th>Created</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
-
-            <tbody id="customersTable">
-
-                <tr>
-                    <td colspan="5">
-                        Loading...
-                    </td>
-                </tr>
-
-            </tbody>
-
-        </table>
-
-    </div>
-
-</section>
-
-
-<!-- ==============================
-     SERVICES
-================================ -->
-
-<section
-    id="services"
-    class="section"
->
-
-    <div class="section-head">
-
-        <h2>⚙️ Service Management</h2>
-
-        <button
-            class="btn btn-info"
-            onclick="loadServices()"
-        >
-            🔄 Refresh
-        </button>
-
-    </div>
-
-
-    <!-- SERVICE FORM -->
-
-    <div class="service-form">
-
-        <h3 id="serviceTitle">
-            ➕ Add New Service
-        </h3>
-
-
-        <input
-            type="hidden"
-            id="editServiceId"
-        >
-
-
-        <div class="form-grid">
-
-
-            <!-- NAME -->
-
-            <div class="form-group">
-
-                <label>
-                    Service Name *
-                </label>
-
-                <input
-                    id="serviceName"
-                    class="form-control"
-                    placeholder="उदा. Aadhaar Update"
-                >
-
+  </section>
+
+  <section id="adminScreen" class="hidden">
+    <header class="topbar">
+      <h2>APANI ONLINE SARKAR</h2>
+      <div>
+        <span id="adminName">Admin</span>
+        <button class="danger" id="logoutButton">Logout</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <button class="nav-button active" data-page="dashboard">Dashboard</button>
+        <button class="nav-button" data-page="newCustomers">New Customer Approval</button>
+        <button class="nav-button" data-page="customers">All Customers</button>
+        <button class="nav-button" data-page="wallet">Wallet / Recharge</button>
+        <button class="nav-button" data-page="requests">Service Requests</button>
+        <button class="nav-button" data-page="services">Service Management</button>
+      </aside>
+
+      <main class="main">
+        <div id="globalMessage" class="message"></div>
+
+        <section id="page-dashboard" class="page">
+          <h2>Dashboard</h2>
+
+          <div class="stats">
+            <div class="stat-card">
+              <p>Total Customers</p>
+              <h3 id="totalCustomers">0</h3>
             </div>
-
-
-            <!-- ICON -->
-
-            <div class="form-group">
-
-                <label>
-                    Icon
-                </label>
-
-                <input
-                    id="serviceIcon"
-                    class="form-control"
-                    value="📄"
-                    placeholder="📄"
-                >
-
+            <div class="stat-card">
+              <p>New Customers</p>
+              <h3 id="newCustomersCount">0</h3>
             </div>
-
-
-            <!-- COST -->
-
-            <div class="form-group">
-
-                <label>
-                    Cost / Points *
-                </label>
-
-                <input
-                    id="serviceCost"
-                    class="form-control"
-                    type="number"
-                    min="0"
-                    value="0"
-                    placeholder="20"
-                >
-
+            <div class="stat-card">
+              <p>Pending Recharge</p>
+              <h3 id="pendingRecharge">0</h3>
             </div>
-
-
-            <!-- ORDER -->
-
-            <div class="form-group">
-
-                <label>
-                    Display Order
-                </label>
-
-                <input
-                    id="serviceOrder"
-                    class="form-control"
-                    type="number"
-                    min="0"
-                    value="0"
-                >
-
+            <div class="stat-card">
+              <p>Service Requests</p>
+              <h3 id="pendingServices">0</h3>
             </div>
+          </div>
 
+          <div class="panel">
+            <h3>Admin Panel Status</h3>
+            <p><span class="status active">ONLINE</span></p>
+            <p class="muted">Dashboard माहिती सर्व्हरवरून घेतली जाते.</p>
+            <button onclick="refreshAll()" class="primary">Refresh Data</button>
+          </div>
+        </section>
 
-            <!-- DESCRIPTION -->
-
-            <div class="form-group full">
-
-                <label>
-                    Description
-                </label>
-
-                <textarea
-                    id="serviceDescription"
-                    class="form-control"
-                    placeholder="Service माहिती..."
-                ></textarea>
-
+        <section id="page-newCustomers" class="page hidden">
+          <div class="panel">
+            <h3>New Customer Approval</h3>
+            <p class="muted">नवीन ग्राहकांच्या नोंदी येथे तपासा.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th><th>Mobile</th><th>Created At</th><th>Status</th><th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="newCustomersBody"></tbody>
+              </table>
             </div>
+          </div>
+        </section>
 
-
-            <!-- PAGE -->
-
-            <div class="form-group">
-
-                <label>
-                    Service Page
-                </label>
-
-                <input
-                    id="servicePage"
-                    class="form-control"
-                    placeholder="/services/service-name/"
-                >
-
+        <section id="page-customers" class="page hidden">
+          <div class="panel">
+            <h3>All Customers</h3>
+            <input id="customerSearch" placeholder="Search by ID or mobile number">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th><th>Mobile</th><th>Wallet</th><th>Created At</th><th>Add Points</th>
+                  </tr>
+                </thead>
+                <tbody id="customersBody"></tbody>
+              </table>
             </div>
+          </div>
+        </section>
 
-
-            <!-- STATUS -->
-
-            <div class="form-group">
-
-                <label>
-                    Status
-                </label>
-
-                <select
-                    id="serviceStatus"
-                    class="form-control"
-                >
-
-                    <option value="active">
-                        Active
-                    </option>
-
-                    <option value="inactive">
-                        Inactive
-                    </option>
-
-                </select>
-
+        <section id="page-wallet" class="page hidden">
+          <div class="panel">
+            <h3>Wallet / Recharge Requests</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th><th>User ID</th><th>Amount</th><th>Status</th><th>Created At</th><th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="walletBody"></tbody>
+              </table>
             </div>
+          </div>
+        </section>
 
-        </div>
+        <section id="page-requests" class="page hidden">
+          <div class="panel">
+            <h3>Service Requests</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th><th>Customer</th><th>Service</th><th>Details</th><th>Status</th><th>Created At</th><th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="requestsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
 
+        <section id="page-services" class="page hidden">
+          <div class="panel">
+            <h3 id="serviceFormTitle">Add New Service</h3>
 
-        <div class="form-actions">
+            <form id="serviceForm">
+              <input type="hidden" id="serviceId">
 
-            <button
-                id="saveServiceBtn"
-                class="btn btn-success"
-                onclick="saveService()"
-            >
-                ➕ Add Service
-            </button>
+              <div class="form-grid">
+                <div>
+                  <label for="serviceName">Service Name</label>
+                  <input id="serviceName" required maxlength="120">
+                </div>
 
-            <button
-                id="cancelEditBtn"
-                class="btn btn-light"
-                onclick="cancelEdit()"
-                style="display:none;"
-            >
-                Cancel
-            </button>
+                <div>
+                  <label for="serviceIcon">Icon / Logo</label>
+                  <input id="serviceIcon" placeholder="📄 or logo URL">
+                </div>
 
-        </div>
+                <div>
+                  <label for="serviceCost">Points / Cost</label>
+                  <input id="serviceCost" type="number" min="0" step="1" value="0" required>
+                </div>
 
+                <div>
+                  <label for="serviceStatus">Status</label>
+                  <select id="serviceStatus">
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                  </select>
+                </div>
+
+                <div class="full">
+                  <label for="serviceDescription">Description</label>
+                  <textarea id="serviceDescription" rows="3"></textarea>
+                </div>
+
+                <div class="full">
+                  <label for="servicePage">Service Page URL (optional)</label>
+                  <input id="servicePage" placeholder="/services/example.html">
+                </div>
+              </div>
+
+              <div class="actions">
+                <button class="success" type="submit" id="saveServiceButton">Save Service</button>
+                <button class="secondary" type="button" id="cancelEditButton">Clear Form</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel">
+            <h3>All Services</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th><th>Name</th><th>Description</th><th>Points</th><th>Status</th><th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="servicesBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </main>
     </div>
+  </section>
 
+  <script>
+    "use strict";
 
-    <!-- SERVICE SEARCH -->
+    const $ = id => document.getElementById(id);
 
-    <div class="section-head">
+    let customersCache = [];
+    let servicesCache = [];
+    let refreshTimer = null;
 
-        <h3>
-            📋 All Services
-        </h3>
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[char]);
+    }
 
-        <input
-            id="serviceSearch"
-            class="search"
-            placeholder="Search Service..."
-            oninput="filterServices()"
-        >
+    function formatDate(value) {
+      if (!value) return "-";
+      const date = new Date(value);
+      return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleString("en-IN");
+    }
 
-    </div>
+    function showMessage(message, isError = false) {
+      const box = $("globalMessage");
+      box.textContent = message;
+      box.className = "message show " + (isError ? "bad" : "ok");
+      window.clearTimeout(showMessage.timer);
+      showMessage.timer = window.setTimeout(() => {
+        box.className = "message";
+      }, 5000);
+    }
 
+    async function api(url, options = {}) {
+      const config = {
+        credentials: "same-origin",
+        ...options,
+        headers: {
+          ...(options.body ? { "Content-Type": "application/json" } : {}),
+          ...(options.headers || {})
+        }
+      };
 
-    <!-- SERVICE TABLE -->
+      const response = await fetch(url, config);
+      const raw = await response.text();
+      let data = {};
 
-    <div class="table-wrap">
+      try {
+        data = raw ? JSON.parse(raw) : {};
+      } catch {
+        data = { message: raw || "Invalid server response" };
+      }
 
-        <table>
+      if (response.status === 401 || response.status === 403) {
+        if (url !== "/api/admin/login") {
+          showLogin();
+        }
+      }
 
-            <thead>
+      if (!response.ok) {
+        throw new Error(data.message || data.error || `Request failed (${response.status})`);
+      }
 
-                <tr>
+      return data;
+    }
 
-                    <th>ID</th>
-                    <th>Icon</th>
-                    <th>Name</th>
-                    <th>Description</th>
-                    <th>Cost</th>
-                    <th>Page</th>
-                    <th>Status</th>
-                    <th>Action</th>
+    function showLogin() {
+      $("loginScreen").classList.remove("hidden");
+      $("adminScreen").classList.add("hidden");
 
-                </tr>
+      if (refreshTimer) {
+        clearInterval(refreshTimer);
+        refreshTimer = null;
+      }
+    }
 
-            </thead>
+    function showAdmin(name = "Admin") {
+      $("loginScreen").classList.add("hidden");
+      $("adminScreen").classList.remove("hidden");
+      $("adminName").textContent = name;
+      refreshAll();
 
-            <tbody id="servicesTable">
+      if (refreshTimer) clearInterval(refreshTimer);
+      refreshTimer = setInterval(refreshAll, 30000);
+    }
 
-                <tr>
-                    <td colspan="8">
-                        Loading...
-                    </td>
-                </tr>
+    function setPage(page) {
+      document.querySelectorAll(".page").forEach(section => {
+        section.classList.add("hidden");
+      });
 
-            </tbody>
+      const target = $("page-" + page);
+      if (target) target.classList.remove("hidden");
 
-        </table>
+      document.querySelectorAll(".nav-button").forEach(button => {
+        button.classList.toggle("active", button.dataset.page === page);
+      });
 
-    </div>
+      const loaders = {
+        dashboard: loadDashboard,
+        newCustomers: loadNewCustomers,
+        customers: loadCustomers,
+        wallet: loadWallet,
+        requests: loadRequests,
+        services: loadServices
+      };
 
-</section>
+      if (loaders[page]) {
+        loaders[page]().catch(error => showMessage(error.message, true));
+      }
+    }
 
+    document.querySelectorAll(".nav-button").forEach(button => {
+      button.addEventListener("click", () => setPage(button.dataset.page));
+    });
 
-</div>
+    $("loginForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      $("loginError").textContent = "";
+      $("loginButton").disabled = true;
 
-</div>
-
-
-<div id="toast" class="toast"></div>
-
-
-<script>
-
-let services = [];
-let customers = [];
-
-
-/* ============================
-   TOAST
-============================ */
-
-function toast(message,type="success"){
-
-    const box =
-        document.getElementById("toast");
-
-    box.innerText = message;
-
-    box.className =
-        "toast show " + type;
-
-    setTimeout(()=>{
-        box.className="toast";
-    },3000);
-
-}
-
-
-/* ============================
-   API
-============================ */
-
-async function api(url,options={}){
-
-    const response =
-        await fetch(url,{
-            credentials:"include",
-            ...options,
-            headers:{
-                "Content-Type":"application/json",
-                ...(options.headers || {})
-            }
+      try {
+        const result = await api("/api/admin/login", {
+          method: "POST",
+          body: JSON.stringify({
+            username: $("username").value.trim(),
+            password: $("password").value
+          })
         });
 
+        showAdmin(result.admin?.username || result.username || "Admin");
+      } catch (error) {
+        $("loginError").textContent = error.message;
+      } finally {
+        $("loginButton").disabled = false;
+      }
+    });
 
-    const data =
-        await response.json()
-        .catch(()=>({}));
+    $("logoutButton").addEventListener("click", async () => {
+      try {
+        await api("/api/admin/logout", { method: "POST" });
+      } catch (error) {
+        console.error(error);
+      }
+      showLogin();
+    });
 
-
-    if(response.status===401){
-
+    async function checkSession() {
+      try {
+        const result = await api("/api/admin/me");
+        showAdmin(result.admin?.username || result.username || "Admin");
+      } catch {
         showLogin();
-
-        throw new Error(
-            "Admin login required"
-        );
-
+      }
     }
 
+    async function refreshAll() {
+      const tasks = [
+        loadDashboard,
+        loadNewCustomers,
+        loadCustomers,
+        loadWallet,
+        loadRequests,
+        loadServices
+      ];
 
-    if(!response.ok){
+      const results = await Promise.allSettled(tasks.map(fn => fn()));
 
-        throw new Error(
-            data.message ||
-            data.error ||
-            "Request failed"
-        );
-
+      const failed = results.find(result => result.status === "rejected");
+      if (failed) {
+        console.warn("Some dashboard data could not be refreshed:", failed.reason);
+      }
     }
 
+    async function loadDashboard() {
+      try {
+        const result = await api("/api/admin/dashboard");
+        const data = result.stats || result;
 
-    return data;
+        $("totalCustomers").textContent =
+          data.totalCustomers ?? data.total_customers ?? data.users ?? 0;
 
-}
+        $("newCustomersCount").textContent =
+          data.newCustomers ?? data.new_customers ?? data.pendingUsers ?? 0;
 
+        $("pendingRecharge").textContent =
+          data.pendingRecharge ?? data.pending_recharge ?? data.pendingWalletRequests ?? 0;
 
-/* ============================
-   LOGIN
-============================ */
+        $("pendingServices").textContent =
+          data.pendingServices ?? data.pending_services ?? 0;
+      } catch (error) {
+        console.warn("Dashboard stats unavailable:", error.message);
+      }
+    }
 
-async function login(){
+    async function loadNewCustomers() {
+      const result = await api("/api/admin/new-customers");
+      const list = Array.isArray(result) ? result : (result.users || result.customers || []);
 
-    const username =
-        document.getElementById(
-            "username"
-        ).value.trim();
+      $("newCustomersBody").innerHTML = list.length ? list.map(user => `
+        <tr>
+          <td>${escapeHTML(user.id)}</td>
+          <td>${escapeHTML(user.mobile || user.phone || "-")}</td>
+          <td>${escapeHTML(formatDate(user.created_at))}</td>
+          <td><span class="status pending">${escapeHTML(user.status || "Pending")}</span></td>
+          <td>
+            <button class="success" data-action="approve-user" data-id="${escapeHTML(user.id)}">Approve</button>
+            <button class="danger" data-action="reject-user" data-id="${escapeHTML(user.id)}">Reject</button>
+          </td>
+        </tr>
+      `).join("") : '<tr><td colspan="5">No new customers found.</td></tr>';
+    }
 
-    const password =
-        document.getElementById(
-            "password"
-        ).value;
+    async function loadCustomers() {
+      const result = await api("/api/admin/users");
+      customersCache = Array.isArray(result) ? result : (result.users || result.customers || []);
+      renderCustomers();
+    }
 
+    function renderCustomers() {
+      const query = $("customerSearch").value.trim().toLowerCase();
+      const list = customersCache.filter(user =>
+        String(user.id ?? "").toLowerCase().includes(query) ||
+        String(user.mobile ?? user.phone ?? "").toLowerCase().includes(query)
+      );
 
-    if(!username || !password){
+      $("customersBody").innerHTML = list.length ? list.map(user => `
+        <tr>
+          <td>${escapeHTML(user.id)}</td>
+          <td>${escapeHTML(user.mobile || user.phone || "-")}</td>
+          <td>${escapeHTML(user.wallet ?? user.points ?? 0)}</td>
+          <td>${escapeHTML(formatDate(user.created_at))}</td>
+          <td>
+            <button data-action="add-points" data-id="${escapeHTML(user.id)}" class="primary">
+              Add Points
+            </button>
+          </td>
+        </tr>
+      `).join("") : '<tr><td colspan="5">No customers found.</td></tr>';
+    }
 
-        toast(
-            "Username आणि Password टाका",
-            "error"
-        );
+    $("customerSearch").addEventListener("input", renderCustomers);
 
+    async function loadWallet() {
+      const result = await api("/api/admin/wallet-requests");
+      const list = Array.isArray(result) ? result : (result.requests || result.walletRequests || []);
+
+      $("walletBody").innerHTML = list.length ? list.map(item => `
+        <tr>
+          <td>${escapeHTML(item.id)}</td>
+          <td>${escapeHTML(item.user_id ?? item.userId ?? "-")}</td>
+          <td>${escapeHTML(item.amount ?? item.points ?? 0)}</td>
+          <td><span class="status ${String(item.status).toLowerCase() === "approved" ? "active" : "pending"}">${escapeHTML(item.status || "Pending")}</span></td>
+          <td>${escapeHTML(formatDate(item.created_at))}</td>
+          <td>
+            ${String(item.status).toLowerCase() === "pending" ? `
+              <button class="success" data-action="approve-wallet" data-id="${escapeHTML(item.id)}">Approve</button>
+              <button class="danger" data-action="reject-wallet" data-id="${escapeHTML(item.id)}">Reject</button>
+            ` : "-"}
+          </td>
+        </tr>
+      `).join("") : '<tr><td colspan="6">No recharge requests found.</td></tr>';
+    }
+
+    async function loadRequests() {
+      const result = await api("/api/admin/service-requests");
+      const list = Array.isArray(result) ? result : (result.requests || result.serviceRequests || []);
+
+      $("requestsBody").innerHTML = list.length ? list.map(item => `
+        <tr>
+          <td>${escapeHTML(item.id)}</td>
+          <td>${escapeHTML(item.user_id ?? item.mobile ?? "-")}</td>
+          <td>${escapeHTML(item.service_name ?? item.service ?? "-")}</td>
+          <td>${escapeHTML(item.details ?? item.description ?? "-")}</td>
+          <td><span class="status pending">${escapeHTML(item.status || "Pending")}</span></td>
+          <td>${escapeHTML(formatDate(item.created_at))}</td>
+          <td>
+            <button class="warning" data-action="process-request" data-id="${escapeHTML(item.id)}">Process</button>
+            <button class="success" data-action="complete-request" data-id="${escapeHTML(item.id)}">Complete</button>
+            <button class="danger" data-action="reject-request" data-id="${escapeHTML(item.id)}">Reject</button>
+          </td>
+        </tr>
+      `).join("") : '<tr><td colspan="7">No service requests found.</td></tr>';
+    }
+
+    async function loadServices() {
+      const result = await api("/api/admin/services");
+      servicesCache = Array.isArray(result) ? result : (result.services || []);
+      $("servicesBody").innerHTML = servicesCache.length ? servicesCache.map(service => `
+        <tr>
+          <td>${escapeHTML(service.id)}</td>
+          <td>${escapeHTML(service.icon || "")} ${escapeHTML(service.name || "")}</td>
+          <td>${escapeHTML(service.description || "-")}</td>
+          <td>${escapeHTML(service.cost ?? service.points ?? 0)}</td>
+          <td>
+            <span class="status ${String(service.status).toLowerCase() === "active" ? "active" : ""}">
+              ${escapeHTML(service.status || "inactive")}
+            </span>
+          </td>
+          <td>
+            <button class="primary" data-action="edit-service" data-id="${escapeHTML(service.id)}">Edit</button>
+            <button class="warning" data-action="toggle-service" data-id="${escapeHTML(service.id)}">Toggle</button>
+            <button class="danger" data-action="delete-service" data-id="${escapeHTML(service.id)}">Delete</button>
+          </td>
+        </tr>
+      `).join("") : '<tr><td colspan="6">No services found.</td></tr>';
+    }
+
+    document.body.addEventListener("click", async event => {
+      const button = event.target.closest("button[data-action]");
+      if (!button) return;
+
+      const action = button.dataset.action;
+      const id = button.dataset.id;
+
+      if (!id) return;
+
+      try {
+        button.disabled = true;
+
+        if (action === "approve-user" || action === "reject-user") {
+          const approved = action === "approve-user";
+          if (!confirm(`${approved ? "Approve" : "Reject"} customer #${id}?`)) return;
+
+          await api(`/api/admin/new-customers/${encodeURIComponent(id)}/${approved ? "approve" : "reject"}`, {
+            method: "POST"
+          });
+
+          showMessage(approved ? "Customer approved." : "Customer rejected.");
+          await loadNewCustomers();
+          await loadCustomers();
+          await loadDashboard();
+        }
+
+        if (action === "approve-wallet" || action === "reject-wallet") {
+          const approved = action === "approve-wallet";
+          if (!confirm(`${approved ? "Approve" : "Reject"} recharge #${id}?`)) return;
+
+          await api(`/api/admin/wallet-requests/${encodeURIComponent(id)}/${approved ? "approve" : "reject"}`, {
+            method: "POST"
+          });
+
+          showMessage(approved ? "Recharge approved." : "Recharge rejected.");
+          await loadWallet();
+          await loadDashboard();
+          await loadCustomers();
+        }
+
+        if (action === "process-request" || action === "complete-request" || action === "reject-request") {
+          const endpoint = {
+            "process-request": "process",
+            "complete-request": "complete",
+            "reject-request": "reject"
+          }[action];
+
+          if (!confirm(`Update service request #${id}?`)) return;
+
+          await api(`/api/admin/service-requests/${encodeURIComponent(id)}/${endpoint}`, {
+            method: "POST"
+          });
+
+          showMessage("Service request updated.");
+          await loadRequests();
+          await loadDashboard();
+        }
+
+        if (action === "add-points") {
+          const amountText = prompt("Enter points to add:");
+          if (amountText === null) return;
+
+          const amount = Number(amountText);
+          if (!Number.isSafeInteger(amount) || amount <= 0) {
+            showMessage("Enter a valid positive whole number.", true);
+            return;
+          }
+
+          if (!confirm(`Add ${amount} points to customer #${id}?`)) return;
+
+          await api("/api/admin/add-points", {
+            method: "POST",
+            body: JSON.stringify({ userId: Number(id), amount })
+          });
+
+          showMessage("Points added successfully.");
+          await loadCustomers();
+          await loadDashboard();
+        }
+
+        if (action === "edit-service") {
+          const service = servicesCache.find(item => String(item.id) === String(id));
+          if (!service) throw new Error("Service not found.");
+
+          $("serviceId").value = service.id;
+          $("serviceName").value = service.name || "";
+          $("serviceIcon").value = service.icon || "";
+          $("serviceCost").value = service.cost ?? service.points ?? 0;
+          $("serviceStatus").value = String(service.status).toLowerCase() === "active" ? "active" : "inactive";
+          $("serviceDescription").value = service.description || "";
+          $("servicePage").value = service.page || service.page_url || "";
+          $("serviceFormTitle").textContent = "Edit Service";
+          $("saveServiceButton").textContent = "Update Service";
+          setPage("services");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        if (action === "toggle-service") {
+          if (!confirm("Change this service's status?")) return;
+
+          await api(`/api/admin/services/${encodeURIComponent(id)}/toggle`, {
+            method: "POST"
+          });
+
+          showMessage("Service status updated.");
+          await loadServices();
+        }
+
+        if (action === "delete-service") {
+          if (!confirm("Delete this service permanently?")) return;
+
+          await api(`/api/admin/services/${encodeURIComponent(id)}`, {
+            method: "DELETE"
+          });
+
+          showMessage("Service deleted.");
+          await loadServices();
+        }
+      } catch (error) {
+        showMessage(error.message, true);
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    $("serviceForm").addEventListener("submit", async event => {
+      event.preventDefault();
+
+      const id = $("serviceId").value;
+      const cost = Number($("serviceCost").value);
+
+      if (!Number.isSafeInteger(cost) || cost < 0) {
+        showMessage("Points must be a non-negative whole number.", true);
         return;
-    }
+      }
 
+      const payload = {
+        name: $("serviceName").value.trim(),
+        icon: $("serviceIcon").value.trim(),
+        cost,
+        points: cost,
+        status: $("serviceStatus").value,
+        active: $("serviceStatus").value === "active",
+        description: $("serviceDescription").value.trim(),
+        page: $("servicePage").value.trim(),
+        page_url: $("servicePage").value.trim()
+      };
 
-    try{
+      if (!payload.name) {
+        showMessage("Service name is required.", true);
+        return;
+      }
 
-        const data =
-            await api(
-                "/api/admin/login",
-                {
-                    method:"POST",
-                    body:JSON.stringify({
-                        username,
-                        password
-                    })
-                }
-            );
+      const saveButton = $("saveServiceButton");
+      saveButton.disabled = true;
 
-
-        if(data.success){
-
-            showAdmin();
-
-            toast(
-                "Login Successful"
-            );
-
-            refreshAll();
-
-        }else{
-
-            toast(
-                data.message ||
-                "Login Failed",
-                "error"
-            );
-
-        }
-
-    }catch(error){
-
-        toast(
-            error.message,
-            "error"
-        );
-
-    }
-
-}
-
-
-/* ============================
-   CHECK LOGIN
-============================ */
-
-async function checkLogin(){
-
-    try{
-
-        const data =
-            await api(
-                "/api/admin/me"
-            );
-
-
-        if(data.success){
-
-            showAdmin();
-
-            if(data.admin){
-
-                document.getElementById(
-                    "adminName"
-                ).innerText =
-                    data.admin.username ||
-                    "Admin";
-
-            }
-
-            refreshAll();
-
-        }else{
-
-            showLogin();
-
-        }
-
-    }catch(error){
-
-        showLogin();
-
-    }
-
-}
-
-
-/* ============================
-   SHOW ADMIN
-============================ */
-
-function showAdmin(){
-
-    document.getElementById(
-        "loginPage"
-    ).style.display="none";
-
-    document.getElementById(
-        "adminPage"
-    ).style.display="block";
-
-}
-
-
-/* ============================
-   SHOW LOGIN
-============================ */
-
-function showLogin(){
-
-    document.getElementById(
-        "loginPage"
-    ).style.display="flex";
-
-    document.getElementById(
-        "adminPage"
-    ).style.display="none";
-
-}
-
-
-/* ============================
-   LOGOUT
-============================ */
-
-async function logout(){
-
-    try{
-
-        await api(
-            "/api/admin/logout",
-            {
-                method:"POST"
-            }
-        );
-
-    }catch(e){}
-
-    showLogin();
-
-}
-
-
-/* ============================
-   SECTIONS
-============================ */
-
-function openSection(id,button){
-
-    document
-        .querySelectorAll(".section")
-        .forEach(x=>{
-            x.classList.remove("active");
+      try {
+        await api(id ? `/api/admin/services/${encodeURIComponent(id)}` : "/api/admin/services", {
+          method: id ? "PUT" : "POST",
+          body: JSON.stringify(payload)
         });
 
-
-    document
-        .getElementById(id)
-        .classList.add("active");
-
-
-    document
-        .querySelectorAll(".menu button")
-        .forEach(x=>{
-            x.classList.remove("active");
-        });
-
-
-    button.classList.add("active");
-
-
-    if(id==="newUsers")
-        loadNewUsers();
-
-    if(id==="recharge")
-        loadRecharge();
-
-    if(id==="requests")
-        loadRequests();
-
-    if(id==="customers")
-        loadCustomers();
-
-    if(id==="services")
-        loadServices();
-
-}
-
-
-/* ============================
-   REFRESH
-============================ */
-
-function refreshAll(){
-
-    loadNewUsers();
-    loadRecharge();
-    loadRequests();
-    loadCustomers();
-    loadServices();
-
-}
-
-
-/* ============================
-   NEW USERS
-============================ */
-
-async function loadNewUsers(){
-
-    const table =
-        document.getElementById(
-            "newUsersTable"
-        );
-
-    try{
-
-        const data =
-            await api(
-                "/api/admin/new-customers"
-            );
-
-
-        const list =
-            data.users ||
-            data.customers ||
-            data.newCustomers ||
-            [];
-
-
-        if(!list.length){
-
-            table.innerHTML=`
-                <tr>
-                    <td colspan="5">
-                        No new requests
-                    </td>
-                </tr>
-            `;
-
-            return;
-
-        }
-
-
-        table.innerHTML =
-            list.map(user=>`
-
-                <tr>
-
-                    <td>${user.id}</td>
-
-                    <td>${user.mobile || ""}</td>
-
-                    <td>${date(user.created_at)}</td>
-
-                    <td>
-                        ${badge(user.status || "pending")}
-                    </td>
-
-                    <td>
-
-                        <div class="actions">
-
-                            <button
-                                class="btn btn-success"
-                                onclick="approveUser(${user.id})"
-                            >
-                                Approve
-                            </button>
-
-                            <button
-                                class="btn btn-danger"
-                                onclick="rejectUser(${user.id})"
-                            >
-                                Reject
-                            </button>
-
-                        </div>
-
-                    </td>
-
-                </tr>
-
-            `).join("");
-
-
-    }catch(error){
-
-        table.innerHTML=`
-            <tr>
-                <td colspan="5">
-                    ${error.message}
-                </td>
-            </tr>
-        `;
-
-    }
-
-}
-
-
-/* ============================
-   APPROVE USER
-============================ */
-
-async function approveUser(id){
-
-    if(!confirm("User approve करायचा?"))
-        return;
-
-
-    try{
-
-        await api(
-            `/api/admin/new-customers/${id}/approve`,
-            {
-                method:"POST"
-            }
-        );
-
-        toast(
-            "User Approved"
-        );
-
-        loadNewUsers();
-        loadCustomers();
-
-    }catch(error){
-
-        toast(
-            error.message,
-            "error"
-        );
-
-    }
-
-}
-
-
-/* ============================
-   REJECT USER
-============================ */
-
-async function rejectUser(id){
-
-    if(!confirm("User reject करायचा?"))
-        return;
-
-
-    try{
-
-        await api(
-            `/api/admin/new-customers/${id}/reject`,
-            {
-                method:"POST"
-            }
-        );
-
-        toast(
-            "User Rejected"
-        );
-
-        loadNewUsers();
-
-    }catch(error){
-
-        toast(
-            error.message,
-            "error"
-        );
-
-    }
-
-}
-
-
-/* ============================
-   RECHARGE
-============================ */
-
-async function loadRecharge(){
-
-    const table =
-        document.getElementById(
-            "rechargeTable"
-        );
-
-
-    try{
-
-        const data =
-            await api(
-                "/api/admin/wallet-requests"
-            );
-
-
-        const list =
-            data.requests || [];
-
-
-        document.getElementById(
-            "pendingRecharge"
-        ).innerText =
-            list.filter(
-                x=>x.status==="pending"
-            ).length;
-
-
-        if(!list.length){
-
-            table.innerHTML=`
-                <tr>
-                    <td colspan="7">
-                        No recharge requests
-                    </td>
-                </tr>
-            `;
-
-            return;
-
-        }
-
-
-        table.innerHTML =
-            list.map(item=>`
-
-                <tr>
-
-                    <td>${item.id}</td>
-
-                    <td>
-                        ${item.mobile ||
-                          item.user_mobile ||
-                          item.user_id ||
-                          ""}
-                    </td>
-
-                    <td>
-                        ₹${Number(item.amount || 0)}
-                    </td>
-
-                    <td>
-                        ${item.utr || "-"}
-                    </td>
-
-                    <td>
-                        ${date(item.created_at)}
-                    </td>
-
-                    <td>
-                        ${badge(item.status)}
-                    </td>
-
-                    <td>
-
-                        ${
-                            item.status==="pending"
-                            ?
-                            `
-                            <div class="actions">
-
-                                <button
-                                    class="btn btn-success"
-                                    onclick="approveRecharge(${item.id})"
-                                >
-                                    Approve
-                                </button>
-
-                                <button
-                                    class="btn btn-danger"
-                                    onclick="rejectRecharge(${item.id})"
-                                >
-                                    Reject
-                                </button>
-
-                            </div>
-                            `
-                            :
-                            "-"
-                        }
-
-                    </td>
-
-                </tr>
-
-            `).join("");
-
-
-    }catch(error){
-
-        table.innerHTML=`
-            <tr>
-                <td colspan="7">
-                    ${error.message}
-                </td>
-            </tr>
-        `;
-
-    }
-
-}
-
-
-/* ============================
-   APPROVE RECHARGE
-============================ */
-
-async function approveRecharge(id){
-
-    try{
-
-        await api(
-            `/api/admin/wallet-requests/${id}/approve`,
-            {
-                method:"POST"
-            }
-        );
-
-        toast(
-            "Recharge Approved"
-        );
-
-        loadRecharge();
-        loadCustomers();
-
-    }catch(error){
-
-        toast(
-            error.message,
-            "error"
-        );
-
-    }
-
-}
-
-
-/* ============================
-   REJECT RECHARGE
-============================ */
-
-async function rejectRecharge(id){
-
-    try{
-
-        await api(
-            `/api/admin/wallet-requests/${id}/reject`,
-            {
-                method:"POST"
-            }
-        );
-
-        toast(
-            "Recharge Rejected"
-        );
-
-        loadRecharge();
-
-    }catch(error){
-
-        toast(
-            error.message,
-            "error"
-        );
-
-    }
-
-}
-
-
-/* ============================
-   SERVICE REQUESTS
-============================ */
-
-async function loadRequests(){
-
-    const table =
-        document.getElementById(
-            "requestsTable"
-        );
-
-
-    try{
-
-        const data =
-            await api(
-                "/api/admin/service-requests"
-            );
-
-
-        const list =
-            data.requests || [];
-
-
-        document.getElementById(
-            "pendingServices"
-        ).innerText =
-            list.filter(
-                x=>x.status==="pending"
-            ).length;
-
-
-        if(!list.length){
-
-            table.innerHTML=`
-                <tr>
-                    <td colspan="7">
-                        No service requests
-                    </td>
-                </tr>
-            `;
-
-            return;
-
-        }
-
-
-        table.innerHTML =
-            list.map(item=>`
-
-                <tr>
-
-                    <td>${item.id}</td>
-
-                    <td>
-                        ${item.mobile ||
-                          item.user_mobile ||
-                          item.user_id ||
-                          ""}
-                    </td>
-
-                    <td>
-                        ${item.service_name || "-"}
-                    </td>
-
-                    <td>
-                        ${item.points ||
-                          item.cost ||
-                          0}
-                    </td>
-
-                    <td>
-                        ${date(item.created_at)}
-                    </td>
-
-                    <td>
-                        ${badge(item.status)}
-                    </td>
-
-                    <td>
-
-                        <div class="actions">
-
-                            ${
-                                item.status==="pending"
-                                ?
-                                `
-                                <button
-                                    class="btn btn-warning"
-                                    onclick="processRequest(${item.id})"
-                                >
-                                    Process
-                                </button>
-                                `
-                                :
-                                ""
-                            }
-
-                            ${
-                                item.status==="processing"
-                                ?
-                                `
-                                <button
-                                    class="btn btn-success"
-                                    onclick="completeRequest(${item.id})"
-                                >
-                                    Complete
-                                </button>
-                                `
-                                :
-                                ""
-                            }
-
-                            ${
-                                item.status==="pending" ||
-                                item.status==="processing"
-                                ?
-                                `
-                                <button
-                                    class="btn btn-danger"
-                                    onclick="rejectRequest(${item.id})"
-                                >
-                                    Reject
-                                </button>
-                                `
-                                :
-                                ""
-                            }
-
-                        </div>
-
-                    </td>
-
-                </tr>
-
-            `).join("");
-
-
-    }catch(error){
-
-        table.innerHTML=`
-            <tr>
-                <td colspan="7">
-                    ${error.message}
-                </td>
-            </tr>
-        `;
-
-    }
-
-}
-
-
-/* ============================
-   SERVICE PROCESS
-============================ */
-
-async function processRequest(id){
-
-    try{
-
-        await api(
-            `/api/admin/service-requests/${id}/process`,
-            {
-                method:"POST"
-            }
-        );
-
-        toast(
-            "Service Processing"
-        );
-
-        loadRequests();
-
-    }catch(error){
-
-        toast(
-            error.message,
-            "error"
-        );
-
-    }
-
-}
-
-
-/* ============================
-   SERVICE COMPLETE
-============================ */
-
-async function completeRequest(id){
-
-    try{
-
-        await api(
-            `/api/admin/service-requests/${id}/complete`,
-            {
-                method:"POST"
-            }
-        );
-
-        toast(
-            "Service Completed"
-        );
-
-        loadRequests();
-
-    }catch(error){
-
-        toast(
-            error.message,
-            "error"
-        );
-
-    }
-
-}
-
-
-/* ============================
-   SERVICE REJECT
-============================ */
-
-async function rejectRequest(id){
-
-    try{
-
-        await api(
-            `/api/admin/service-requests/${id}/reject`,
-            {
-                method:"POST"
-            }
-        );
-
-        toast(
-            "Service Rejected"
-        );
-
-        loadRequests();
-
-    }catch(error){
-
-        toast(
-            error.message,
-            "error"
-        );
-
-    }
-
-}
-
-
-/* ============================
-   CUSTOMERS
-============================ */
-
-async function loadCustomers(){
-
-    const table =
-        document.getElementById(
-            "customersTable"
-        );
-
-
-    try{
-
-        const data =
-            await api(
-                "/api/admin/users"
-            );
-
-
-        customers =
-            data.users ||
-            data.customers ||
-            [];
-
-
-        document.getElementById(
-            "totalCustomers"
-        ).innerText =
-            customers.length;
-
-
-        renderCustomers(
-            customers
-        );
-
-
-    }catch(error){
-
-        table.innerHTML=`
-            <tr>
-                <td colspan="5">
-                    ${error.message}
-                </td>
-            </tr>
-        `;
-
-    }
-
-}
-
-
-/* ============================
-   RENDER CUSTOMERS
-============================ */
-
-function renderCustomers(list){
-
-    const table =
-        document.getElementById(
-            "customersTable"
-        );
-
-
-    if(!list.length){
-
-        table.innerHTML=`
-            <tr>
-                <td colspan="5">
-                    No customers
-                </td>
-            </tr>
-        `;
-
-        return;
-
-    }
-
-
-    table.innerHTML =
-        list.map(user=>`
-
-            <tr>
-
-                <td>${user.id}</td>
-
-                <td>${user.mobile || ""}</td>
-
-                <td>
-                    ₹${Number(user.wallet || 0)}
-                </td>
-
-                <td>
-                    ${date(user.created_at)}
-                </td>
-
-                <td>
-
-                    <button
-                        class="btn btn-success"
-                        onclick="addPoints(${user.id})"
-                    >
-                        + Points
-                    </button>
-
-                </td>
-
-            </tr>
-
-        `).join("");
-
-}
-
-
-/* ============================
-   SEARCH CUSTOMERS
-============================ */
-
-function filterCustomers(){
-
-    const value =
-        document.getElementById(
-            "customerSearch"
-        ).value
-        .toLowerCase();
-
-
-    const list =
-        customers.filter(user=>
-            String(
-                user.mobile || ""
-            )
-            .toLowerCase()
-            .includes(value)
-        );
-
-
-    renderCustomers(list);
-
-}
-
-
-/* ============================
-   ADD POINTS
-============================ */
-
-async function addPoints(userId){
-
-    const amount =
-        prompt(
-            "किती Points add करायचे?"
-        );
-
-
-    if(amount===null)
-        return;
-
-
-    const points =
-        Number(amount);
-
-
-    if(!points || points<=0){
-
-        toast(
-            "Valid points टाका",
-            "error"
-        );
-
-        return;
-
-    }
-
-
-    try{
-
-        await api(
-            "/api/admin/add-points",
-            {
-                method:"POST",
-                body:JSON.stringify({
-                    user_id:userId,
-                    amount:points
-                })
-            }
-        );
-
-
-        toast(
-            "Points Added"
-        );
-
-        loadCustomers();
-
-    }catch(error){
-
-        toast(
-            error.message,
-            "error"
-        );
-
-    }
-
-}
-
-
-/* =====================================================
-   SERVICE MANAGEMENT
-===================================================== */
-
-async function loadServices(){
-
-    const table =
-        document.getElementById(
-            "servicesTable"
-        );
-
-
-    try{
-
-        const data =
-            await api(
-                "/api/admin/services"
-            );
-
-
-        services =
-            data.services || [];
-
-
-        document.getElementById(
-            "totalServices"
-        ).innerText =
-            services.length;
-
-
-        renderServices(
-            services
-        );
-
-
-    }catch(error){
-
-        table.innerHTML=`
-            <tr>
-                <td colspan="8">
-                    ${error.message}
-                </td>
-            </tr>
-        `;
-
-    }
-
-}
-
-
-/* ============================
-   RENDER SERVICES
-============================ */
-
-function renderServices(list){
-
-    const table =
-        document.getElementById(
-            "servicesTable"
-        );
-
-
-    if(!list.length){
-
-        table.innerHTML=`
-            <tr>
-                <td colspan="8">
-                    कोणतीही Service नाही.
-                </td>
-            </tr>
-        `;
-
-        return;
-
-    }
-
-
-    table.innerHTML =
-        list.map(service=>`
-
-            <tr>
-
-                <td>
-                    ${service.id}
-                </td>
-
-                <td style="font-size:24px;">
-                    ${service.icon || "📄"}
-                </td>
-
-                <td>
-                    <b>
-                        ${escapeHtml(
-                            service.name
-                        )}
-                    </b>
-                </td>
-
-                <td>
-                    ${escapeHtml(
-                        service.description || "-"
-                    )}
-                </td>
-
-                <td>
-                    <b>
-                        ${Number(
-                            service.cost ??
-                            service.points ??
-                            0
-                        )}
-                    </b>
-                </td>
-
-                <td>
-                    ${escapeHtml(
-                        service.page ||
-                        service.page_url ||
-                        "-"
-                    )}
-                </td>
-
-                <td>
-
-                    ${
-                        service.status==="active"
-                        ?
-                        `
-                        <span class="badge active-badge">
-                            ACTIVE
-                        </span>
-                        `
-                        :
-                        `
-                        <span class="badge inactive-badge">
-                            INACTIVE
-                        </span>
-                        `
-                    }
-
-                </td>
-
-                <td>
-
-                    <div class="actions">
-
-                        <button
-                            class="btn btn-warning"
-                            onclick="editService(${service.id})"
-                        >
-                            ✏️ Edit
-                        </button>
-
-                        <button
-                            class="btn btn-info"
-                            onclick="toggleService(
-                                ${service.id},
-                                '${service.status}'
-                            )"
-                        >
-                            ${
-                                service.status==="active"
-                                ? "Disable"
-                                : "Enable"
-                            }
-                        </button>
-
-                        <button
-                            class="btn btn-danger"
-                            onclick="deleteService(${service.id})"
-                        >
-                            Delete
-                        </button>
-
-                    </div>
-
-                </td>
-
-            </tr>
-
-        `).join("");
-
-}
-
-
-/* ============================
-   FILTER SERVICES
-============================ */
-
-function filterServices(){
-
-    const value =
-        document.getElementById(
-            "serviceSearch"
-        ).value
-        .toLowerCase();
-
-
-    const list =
-        services.filter(service=>{
-
-            const name =
-                String(
-                    service.name || ""
-                ).toLowerCase();
-
-
-            const description =
-                String(
-                    service.description || ""
-                ).toLowerCase();
-
-
-            return (
-                name.includes(value) ||
-                description.includes(value)
-            );
-
-        });
-
-
-    renderServices(list);
-
-}
-
-
-/* =====================================================
-   SAVE SERVICE
-===================================================== */
-
-async function saveService(){
-
-    const editId =
-        document.getElementById(
-            "editServiceId"
-        ).value;
-
-
-    const name =
-        document.getElementById(
-            "serviceName"
-        ).value.trim();
-
-
-    const icon =
-        document.getElementById(
-            "serviceIcon"
-        ).value.trim() ||
-        "📄";
-
-
-    const cost =
-        Number(
-            document.getElementById(
-                "serviceCost"
-            ).value
-        ) || 0;
-
-
-    const description =
-        document.getElementById(
-            "serviceDescription"
-        ).value.trim();
-
-
-    const page =
-        document.getElementById(
-            "servicePage"
-        ).value.trim();
-
-
-    const display_order =
-        Number(
-            document.getElementById(
-                "serviceOrder"
-            ).value
-        ) || 0;
-
-
-    const status =
-        document.getElementById(
-            "serviceStatus"
-        ).value;
-
-
-    if(!name){
-
-        toast(
-            "Service Name टाका",
-            "error"
-        );
-
-        return;
-
-    }
-
-
-    /*
-       IMPORTANT
-
-       येथे service_key नाही.
-
-       Backend स्वतः key तयार करेल.
-    */
-
-
-    const payload = {
-
-        name:name,
-
-        icon:icon,
-
-        cost:cost,
-
-        description:description,
-
-        page:page,
-
-        display_order:display_order,
-
-        status:status
-
-    };
-
-
-    try{
-
-        if(editId){
-
-            await api(
-                `/api/admin/services/${editId}`,
-                {
-                    method:"PUT",
-                    body:JSON.stringify(payload)
-                }
-            );
-
-            toast(
-                "Service Updated"
-            );
-
-        }else{
-
-            await api(
-                "/api/admin/services",
-                {
-                    method:"POST",
-                    body:JSON.stringify(payload)
-                }
-            );
-
-            toast(
-                "New Service Added"
-            );
-
-        }
-
-
-        /*
-           लगेच नवीन Service load
-        */
-
-        cancelEdit();
-
+        showMessage(id ? "Service updated." : "Service added.");
+        clearServiceForm();
         await loadServices();
+      } catch (error) {
+        showMessage(error.message, true);
+      } finally {
+        saveButton.disabled = false;
+      }
+    });
 
-
-    }catch(error){
-
-        toast(
-            error.message,
-            "error"
-        );
-
+    function clearServiceForm() {
+      $("serviceForm").reset();
+      $("serviceId").value = "";
+      $("serviceCost").value = 0;
+      $("serviceStatus").value = "active";
+      $("serviceFormTitle").textContent = "Add New Service";
+      $("saveServiceButton").textContent = "Save Service";
     }
 
-}
+    $("cancelEditButton").addEventListener("click", clearServiceForm);
 
-
-/* ============================
-   EDIT SERVICE
-============================ */
-
-function editService(id){
-
-    const service =
-        services.find(
-            x=>Number(x.id)===Number(id)
-        );
-
-
-    if(!service)
-        return;
-
-
-    document.getElementById(
-        "editServiceId"
-    ).value =
-        service.id;
-
-
-    document.getElementById(
-        "serviceName"
-    ).value =
-        service.name || "";
-
-
-    document.getElementById(
-        "serviceIcon"
-    ).value =
-        service.icon || "📄";
-
-
-    document.getElementById(
-        "serviceCost"
-    ).value =
-        service.cost ??
-        service.points ??
-        0;
-
-
-    document.getElementById(
-        "serviceDescription"
-    ).value =
-        service.description || "";
-
-
-    document.getElementById(
-        "servicePage"
-    ).value =
-        service.page ||
-        service.page_url ||
-        "";
-
-
-    document.getElementById(
-        "serviceOrder"
-    ).value =
-        service.display_order || 0;
-
-
-    document.getElementById(
-        "serviceStatus"
-    ).value =
-        service.status || "active";
-
-
-    document.getElementById(
-        "serviceTitle"
-    ).innerText =
-        "✏️ Edit Service";
-
-
-    document.getElementById(
-        "saveServiceBtn"
-    ).innerText =
-        "💾 Update Service";
-
-
-    document.getElementById(
-        "cancelEditBtn"
-    ).style.display =
-        "inline-block";
-
-
-    document.getElementById(
-        "serviceName"
-    ).focus();
-
-}
-
-
-/* ============================
-   CANCEL EDIT
-============================ */
-
-function cancelEdit(){
-
-    document.getElementById(
-        "editServiceId"
-    ).value="";
-
-
-    document.getElementById(
-        "serviceName"
-    ).value="";
-
-
-    document.getElementById(
-        "serviceIcon"
-    ).value="📄";
-
-
-    document.getElementById(
-        "serviceCost"
-    ).value="0";
-
-
-    document.getElementById(
-        "serviceDescription"
-    ).value="";
-
-
-    document.getElementById(
-        "servicePage"
-    ).value="";
-
-
-    document.getElementById(
-        "serviceOrder"
-    ).value="0";
-
-
-    document.getElementById(
-        "serviceStatus"
-    ).value="active";
-
-
-    document.getElementById(
-        "serviceTitle"
-    ).innerText =
-        "➕ Add New Service";
-
-
-    document.getElementById(
-        "saveServiceBtn"
-    ).innerText =
-        "➕ Add Service";
-
-
-    document.getElementById(
-        "cancelEditBtn"
-    ).style.display =
-        "none";
-
-}
-
-
-/* ============================
-   TOGGLE SERVICE
-============================ */
-
-async function toggleService(id,status){
-
-    const newStatus =
-        status==="active"
-        ? "inactive"
-        : "active";
-
-
-    try{
-
-        await api(
-            `/api/admin/services/${id}/toggle`,
-            {
-                method:"POST",
-                body:JSON.stringify({
-                    status:newStatus,
-                    active:
-                        newStatus==="active"
-                })
-            }
-        );
-
-
-        toast(
-            newStatus==="active"
-            ? "Service Enabled"
-            : "Service Disabled"
-        );
-
-
-        loadServices();
-
-    }catch(error){
-
-        toast(
-            error.message,
-            "error"
-        );
-
-    }
-
-}
-
-
-/* ============================
-   DELETE SERVICE
-============================ */
-
-async function deleteService(id){
-
-    if(!confirm(
-        "ही Service कायमची Delete करायची?"
-    ))
-        return;
-
-
-    try{
-
-        await api(
-            `/api/admin/services/${id}`,
-            {
-                method:"DELETE"
-            }
-        );
-
-
-        toast(
-            "Service Deleted"
-        );
-
-
-        loadServices();
-
-    }catch(error){
-
-        toast(
-            error.message,
-            "error"
-        );
-
-    }
-
-}
-
-
-/* ============================
-   BADGE
-============================ */
-
-function badge(status){
-
-    status =
-        String(
-            status || "pending"
-        ).toLowerCase();
-
-
-    let cls =
-        "pending-badge";
-
-
-    if(
-        status==="active" ||
-        status==="approved"
-    )
-        cls="active-badge";
-
-
-    if(
-        status==="inactive" ||
-        status==="rejected"
-    )
-        cls="rejected-badge";
-
-
-    if(status==="processing")
-        cls="processing-badge";
-
-
-    if(status==="completed")
-        cls="completed-badge";
-
-
-    return `
-        <span class="badge ${cls}">
-            ${status.toUpperCase()}
-        </span>
-    `;
-
-}
-
-
-/* ============================
-   DATE
-============================ */
-
-function date(value){
-
-    if(!value)
-        return "-";
-
-
-    try{
-
-        return new Date(
-            value
-        ).toLocaleString("en-IN");
-
-    }catch(e){
-
-        return value;
-
-    }
-
-}
-
-
-/* ============================
-   ESCAPE
-============================ */
-
-function escapeHtml(value){
-
-    return String(value ?? "")
-        .replace(/&/g,"&amp;")
-        .replace(/</g,"&lt;")
-        .replace(/>/g,"&gt;")
-        .replace(/"/g,"&quot;")
-        .replace(/'/g,"&#039;");
-
-}
-
-
-/* ============================
-   START
-============================ */
-
-checkLogin();
-
-
-/* ============================
-   AUTO REFRESH
-============================ */
-
-setInterval(()=>{
-
-    if(
-        document.getElementById(
-            "adminPage"
-        ).style.display!=="none"
-    ){
-
-        loadServices();
-        loadRecharge();
-        loadRequests();
-        loadCustomers();
-
-    }
-
-},30000);
-
-</script>
-
+    checkSession();
+  </script>
 </body>
 </html>
